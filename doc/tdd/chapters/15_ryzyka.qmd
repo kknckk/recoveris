@@ -1,0 +1,33 @@
+# Rejestr ryzyk
+
+Prawdopodobieństwo (P) i wpływ (W) w skali: wysokie (W), średnie (Ś), niskie (N). Postępowanie: CP oznacza warunek przed wypłatą, ZP zobowiązanie poinwestycyjne, KPI wskaźnik drugiej transzy.
+
+| ID | Obszar | Ryzyko | P | W | Podstawa | Postępowanie |
+|------------|-----------------|---------------------------------------------|------------|------------|------------------------|------------------------------------------|
+| R01 | AI, model | automatyzacja nie osiągnie poziomu potrzebnego do obsłużenia planowanego wolumenu (8,2x na śledczego) | W | W | rozdz. o modelu i AI | test ewaluacyjny przed wypłatą; KPI automatyzacji |
+| R02 | dane | licencje dostawców zabraniają łączenia danych i trenowania modeli; AURA i CoTrace niezgodne z licencjami | Ś | W | publiczne wzorce Chainalysis i TRM | CP: umowy i zgody dostawców |
+| R03 | zespół | brak lidera technologii; trzech nowych inżynierów w Polsce bez kierownictwa | W | W | dokumenty nie wskazują CTO | CP: wskazanie osoby lub plan rekrutacji z terminem |
+| R04 | IP | kod kontraktorów sprzed 07.2026 i kod spoza spółki bez cesji | Ś | W | prawne DD, model zatrudnienia | CP: cesje od wszystkich autorów |
+| R05 | zespół, IP | roszczenia Token Recovery lub jej właścicieli (klienci, narzędzia, zakaz konkurencji) | Ś | Ś | historia założycieli | CP: oświadczenia i dokumenty dotyczące Token Recovery |
+| R06 | przychody | koncentracja na Cybera/Coinbase; Coinbase ma innego partnera aftercare | W | W | BP, Coinbase Help Center | rozmowa referencyjna z Cybera; umowy |
+| R07 | płynność | gotówka niewystarczająca do czasu pozyskania rundy; środki Invento potrzebne na bieżące koszty w Szwajcarii | W | W | deck, BP | CP: wyciągi i prognoza przepływów |
+| R08 | wiarygodność | deklaracje w BP mocniejsze niż źródła (Coinfirm, Coinbase, UBS, Argentyna) | W | Ś | rozdz. o zespole i produkcie | oświadczenia i zapewnienia w umowie inwestycyjnej |
+| R09 | konflikt interesów | rola R. Biedy w Cybera; inwestorzy będący partnerami handlowymi | Ś | Ś | The Org, BTCS, VerifyVASP | ujawnienie i zasady w umowie |
+| R10 | konkurencja | agenci AI Chainalysis i TRM odbierają wartość CoTrace | W | W | premiery z 03.2026 | test porównawczy; zmiana pozycjonowania |
+| R11 | dostawcy | dostawca uzna Recoveris za konkurenta i wypowie licencję | Ś | W | wzorce umów, pozycjonowanie | plan awaryjny; dywersyfikacja |
+| R12 | bezpieczeństwo | raport SOC 2 o wąskim zakresie lub z wyjątkami; brak testów penetracyjnych | Ś | Ś | brak szczegółów | CP: raport SOC 2 i pentest |
+| R13 | bezpieczeństwo | kompromitacja rozszerzenia Tracker lub Intake Portal | N | W | architektura nieznana | przegląd kodu i uprawnień |
+| R14 | dane osobowe | brak podstawy z art. 10 RODO dla przetwarzania danych o przestępstwach | Ś | W | charakter działalności | opinia prawna |
+| R15 | dane osobowe | trenowanie modeli na danych ofiar i klientów bez podstawy prawnej | Ś | W | deklaracje o fine-tuningu | DPIA, rejestr zbiorów treningowych |
+| R16 | regulacje AI | CoTrace dla organów ścigania w kategorii wysokiego ryzyka AI Act od 12.2027 | Ś | Ś | zał. III pkt 6 | plan zgodności, budżet |
+| R17 | regulacje | brak wymaganych licencji na działalność dochodzeniową w części jurysdykcji | Ś | Ś | cel statutowy | opinia prawna |
+| R18 | spory | roszczenia po publicznych analizach (Zondacrypto) lub błędnych atrybucjach | N | Ś | publikacje 04.2026 | rejestr sporów, polisa OC |
+| R19 | struktura | spór co do własności IP między Recoveris AG a spółką polską; wydatki poza Polską | Ś | Ś | wymóg FENG | umowa wewnątrzgrupowa przed wypłatą |
+| R20 | ład korporacyjny | jedyny członek zarządu z jednoosobową reprezentacją; brak biegłego rewidenta | W | Ś | rejestr | prawa informacyjne, obserwator, badanie sprawozdania |
+| R21 | zespół | odejście kluczowych śledczych z wiedzą metodyczną | Ś | W | koncentracja wiedzy | program motywacyjny z vestingiem; dokumentacja metodyki |
+| R22 | koszty | koszt licencji danych i modeli AI na sprawę wyższy niż wynika z marży 90% | W | Ś | brak danych o kosztach | faktury dostawców; model kosztu jednostkowego |
+| R23 | reputacja | historia zawodowa w ekosystemie BSV i niewyjaśniona pozycja „Arbitrade” w agregatorze | N | Ś | źródła jawne | wyjaśnienie na spotkaniu |
+| R24 | sprzedaż | wymogi DORA i bezpieczeństwa banków wydłużą sprzedaż BIMS | W | Ś | cykl 3–12 miesięcy | wzór umowy zgodnej z DORA |
+| R25 | znaki | kolizja oznaczenia AURA z istniejącymi znakami | Ś | N | powszechność oznaczenia | badanie znaków |
+| R26 | roadmapa | opóźnienia produktu (co-pilot z 3Q2026 w alfie w 11.2026) | W | Ś | deck a BP | harmonogram z kamieniami milowymi w umowie |
+| R27 | dowody | raporty nieodtwarzalne po zmianie atrybucji u dostawców | Ś | Ś | charakter danych | wersjonowanie i zapis stanu atrybucji |

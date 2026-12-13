@@ -1,0 +1,64 @@
+# Ochrona danych i regulacje
+
+Ocena wstępna: **wymaga wyjaśnienia**. Ustalenia mają charakter identyfikacji ryzyka technicznego i wymagają oceny prawnika.
+
+## Dane przetwarzane w działalności
+
+| Kategoria | Przykład | Charakter |
+|-----------------|---------------------------------------------|-------------------------------------------|
+| dane ofiar | tożsamość, dokumenty, korespondencja ze sprawcą, historia transakcji | dane osobowe, często finansowe; dotyczą przestępstw |
+| dane podejrzanych | adresy portfeli powiązane z osobami, profile w mediach, dane z giełd | dane dotyczące czynów zabronionych i podejrzeń |
+| dane klientów SoF | majątek, źródła dochodu, historia transakcji | dane finansowe klientów banków |
+| dane z organów ścigania | materiały z postępowań w pilotażach i sprawach | dane objęte tajemnicą postępowania |
+| dane z sieci VerifyVASP | dane Travel Rule | dane osobowe nadawców i odbiorców przelewów |
+
+## RODO
+
+Recoveris AG ma siedzibę w Szwajcarii, ale oferuje usługi osobom w UE (Intake Portal) i analizuje zachowania osób w UE, więc podlega RODO. Po utworzeniu spółki zależnej w Polsce przetwarzanie w Polsce będzie podlegać RODO bezpośrednio.[^r1]
+
+Art. 10 RODO dopuszcza przetwarzanie danych osobowych dotyczących wyroków skazujących oraz czynów zabronionych tylko pod nadzorem władzy publicznej lub gdy zezwala na to prawo Unii lub państwa członkowskiego.[^r2] Prywatna firma dochodzeniowa musi wskazać konkretny przepis krajowy, który pozwala jej przetwarzać takie dane, w każdym państwie, w którym działa. Do ustalenia: podstawa prawna przetwarzania w Polsce, Włoszech, Hiszpanii i innych państwach, w których pracują śledczy lub mieszkają ofiary.
+
+Pozostałe zagadnienia: rola spółki (administrator czy podmiot przetwarzający) dla każdej usługi; umowy powierzenia z bankami i kancelariami; ocena skutków dla ochrony danych dla dochodzeń, Intake Portal i trenowania modeli; przekazywanie danych do USA (Coinbase, organy USA, dostawcy chmury i modeli AI); obsługa praw osób, których dane dotyczą, w tym podejrzanych; okresy retencji; przedstawiciel w UE do czasu utworzenia spółki polskiej.
+
+## Szwajcarska ustawa o ochronie danych
+
+Dane o postępowaniach i sankcjach administracyjnych i karnych są w prawie szwajcarskim danymi szczególnie chronionymi.[^r3] Wymaga to m.in. oceny skutków dla ochrony danych przy przetwarzaniu wysokiego ryzyka i spełnienia warunków przekazywania danych za granicę.
+
+## AI Act
+
+| Obowiązek | Dotyczy | Od kiedy |
+|---------------------------------------------|-------------------------------------|--------------------------|
+| informowanie użytkownika, że rozmawia z systemem AI | asystent AI w Intake Portal | 2.08.2026 (art. 50 ust. 1)[^r4] |
+| wymogi dla systemów wysokiego ryzyka z załącznika III | CoTrace i inne narzędzia AI oferowane organom ścigania do oceny dowodów lub profilowania | 2.12.2027[^r5] |
+| obowiązki podmiotu stosującego modele ogólnego przeznaczenia | użycie zewnętrznych modeli językowych | obecnie, w zakresie przejrzystości i umów z dostawcą |
+
+## DORA
+
+Banki i inne podmioty finansowe z UE muszą zawierać z dostawcami usług ICT umowy z treścią wymaganą przez DORA, w tym prawa audytu, plany wyjścia, warunki podwykonawstwa i lokalizację danych.[^r6] Sprzedaż BIMS i AURA bankom z UE oznacza takie wymagania w każdej umowie. Biznesplan podaje cykl sprzedaży 3–12 miesięcy, ale nie opisuje gotowości dokumentacyjnej. Do sprawdzenia: wzór umowy, rejestr podwykonawców, plan wyjścia dla klienta.
+
+## Działalność dochodzeniowa
+
+Cel statutowy obejmuje prywatne dochodzenia.[^r7] W części państw działalność detektywistyczna wymaga licencji lub wpisu do rejestru, a w Szwajcarii wymogi zależą od kantonu. Do ustalenia: czy spółka i jej śledczy działają na podstawie wymaganych zezwoleń w Szwajcarii, Polsce, Włoszech, Hiszpanii i Wielkiej Brytanii, oraz czy spółka polska będzie prowadzić czynności dochodzeniowe.
+
+## Status raportów jako dowodu
+
+Raporty mają być „witness-grade” i służyć w sądach.[^r8] Ich wartość zależy od odtwarzalności metody, udokumentowania źródeł danych i licencji pozwalających przedstawić dane dostawców w sądzie. Wzorzec umowy Chainalysis daje ograniczoną licencję na przedstawianie sądom grafów, a nie wszystkich danych.[^r9] Do ustalenia: w ilu sprawach raporty Recoveris lub opinie jej ekspertów zostały przyjęte przez sąd, w jakich jurysdykcjach i czy były kwestionowane.
+
+## Ryzyka sporów
+
+| Źródło | Ryzyko | Do ustalenia |
+|------------------------------|---------------------------------------------|--------------------------------------------|
+| publiczne analizy (Zondacrypto) | roszczenia o naruszenie dóbr osobistych lub nieuczciwą konkurencję | pisma przedsądowe, pozwy, opinie prawne przed publikacją |
+| błędna atrybucja w sprawie | roszczenia osób, których środki zamrożono | rejestr reklamacji, polisy |
+| byli kontraktorzy | roszczenia o ustalenie stosunku pracy i świadczenia | wyniki prawnego due diligence z 07.2026 |
+| Token Recovery, Coinfirm/Lukka | naruszenie zakazów konkurencji lub tajemnicy | umowy założycieli z poprzednimi pracodawcami |
+
+[^r1]: Zob. [@rodo, art. 3].
+[^r2]: Zob. [@rodo, art. 10].
+[^r3]: Zob. [@fadp, art. 5 lit. c].
+[^r4]: Zob. [@ai_act, art. 50; @fpf_omnibus].
+[^r5]: Zob. [@ai_act, zał. III pkt 6; @whitecase_omnibus].
+[^r6]: Zob. [@dora, art. 28–30].
+[^r7]: Zob. [@moneyhouse_recoveris].
+[^r8]: Zob. [@circle_recoveris; @finews_secret2025].
+[^r9]: Zob. [@chainalysis_msa].

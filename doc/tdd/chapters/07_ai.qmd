@@ -1,0 +1,83 @@
+# Sztuczna inteligencja
+
+Ocena wstępna: **istotne ryzyko** (teza AI-native bez dowodów; prawa do danych treningowych niejasne).
+
+## Deklaracje
+
+| Deklaracja | Źródło |
+|---------------------------------------------|------------|
+| etap 1: pozyskanie jak największej liczby świeżych danych ze spraw do trenowania modelu | deck, s. 5 |
+| etap 2: co-pilot, dokładność modelu 84–95%, wdrożenie 3Q2026 | deck, s. 5 |
+| etap 3: „Digital Investigator”, dokładność powyżej 95%, 2027 | deck, s. 5 |
+| przewaga: „Unmatched Case Volume”, wyspecjalizowany model zamiast modelu ogólnego | deck, s. 6–7 |
+| CoTrace: wersja alfa dla BTC i ETH, analiza transakcji, identyfikacja powiązań, rekomendacja kolejnych czynności | BP 2.1 |
+| ciągły fine-tuning modelu na danych ze spraw, użycie wewnętrzne i jako produkt | BP 2.5 |
+| asystent AI w Intake Portal zbierający informacje od zgłaszających | BP 2.1 |
+| wzrost produktywności śledczych z 1,0 do 2,2 razy w latach 2026–2030 | BP 1.5 |
+| „agentic tracing”, triage wspomagany przez AI | strona WWW[^ai1] |
+
+## Co znaczy „dokładność 84–95%”
+
+Deklaracja dokładności bez definicji zadania, zbioru testowego i punktu odniesienia nie ma wartości dowodowej. W dochodzeniach blockchain AI może pełnić co najmniej cztery różne funkcje, a każda wymaga innej miary:
+
+| Funkcja | Właściwa miara | Koszt błędu |
+|--------------------------------------------|---------------------------------------------|---------------------------------------------|
+| przypisanie adresu do podmiotu lub kategorii | precyzja i czułość dla każdej klasy; macierz pomyłek | fałszywe przypisanie może wskazać niewinną osobę lub giełdę i prowadzić do bezpodstawnego zamrożenia |
+| wybór kolejnego kroku śledzenia (np. przez mikser, most, giełdę) | odsetek ścieżek doprowadzonych do znanego punktu wypłaty; odsetek propozycji przyjętych przez śledczego | pominięcie ścieżki oznacza utratę szansy na odzysk |
+| ocena ryzyka adresu lub transakcji | kalibracja; zgodność z ocenami dostawców i z wynikiem sprawy | błędna decyzja compliance w banku |
+| redagowanie raportu | odsetek twierdzeń bez oparcia w danych; kompletność | raport podważony w sądzie lub przez regulatora |
+
+Przedział 84–95% nie jest celem, tylko szerokim zakresem. Różnica między 84% a 95% przy przypisaniu adresów to kilkukrotnie więcej błędów, które muszą wychwycić ludzie. Od tej liczby zależy, ilu śledczych potrzeba, czyli marża w modelu finansowym.
+
+## Dane treningowe
+
+**Wolumen.** Plan na 2026 r. to 55 dochodzeń i 8 raportów SoF; spółka wystawiła 120 faktur za dochodzenia od założenia. Chainalysis ogłosiła w marcu 2026 r. agentów AI zbudowanych na ponad 10 milionach dochodzeń prowadzonych w Reactor.[^ai2] Twierdzenie o „bezkonkurencyjnym wolumenie spraw” nie wytrzymuje porównania ilościowego. Przewaga może leżeć w jakości oznaczeń (sprawy zakończone z wiedzą o wyniku), ale to wymaga wykazania.
+
+**Prawa do danych.** Dane ze spraw powstają na trzech warstwach, każda z innym właścicielem:
+
+| Warstwa | Właściciel lub źródło | Ograniczenia |
+|---------------------------------------------|------------------------------------|---------------------------------------------|
+| dane od klienta (dokumenty, korespondencja, zgłoszenia ofiar) | klient, ofiara | umowa z klientem, tajemnica, RODO i szwajcarska ustawa o ochronie danych; dane o przestępstwach (art. 10 RODO) |
+| wyniki narzędzi analitycznych (atrybucje, oceny ryzyka, grafy) | dostawcy: Chainalysis, TRM, Elliptic, Crystal, Merkle Science | publiczne wzorce umów zabraniają łączenia danych z innymi zbiorami albo trenowania modeli (rozdział o danych zewnętrznych) |
+| praca śledczych (oznaczenia, wnioski, raporty) | Recoveris, o ile ma cesje od twórców | cesje od kontraktorów i od osób spoza spółki |
+
+Model trenowany na danych, do których spółka nie ma praw, jest aktywem obciążonym. W skrajnym przypadku dostawca danych lub klient może żądać usunięcia modelu albo zakazać jego użycia.
+
+**Dane osobowe w trenowaniu.** Dane ofiar i podejrzanych zebrane do konkretnej sprawy mogą być użyte do trenowania modelu tylko przy odrębnej podstawie prawnej i zgodności celów. Należy otrzymać ocenę skutków dla ochrony danych (DPIA) dla procesu trenowania, jeżeli istnieje.
+
+## Architektura rozwiązania AI
+
+Dokumenty nie mówią, czy CoTrace to własny model, model ogólny dostrojony na danych spółki, czy model ogólny z narzędziami i pamięcią kontekstową (agent z RAG). Każda z tych opcji oznacza inne koszty, ryzyka i przewagi:
+
+| Wariant | Co oznacza dla TDD |
+|---------------------------------------------|---------------------------------------------|
+| zewnętrzny model językowy z narzędziami (agent) | najszybszy do zbudowania; łatwy do powtórzenia przez konkurencję; dane spraw wychodzą do dostawcy modelu |
+| dostrojony model otwarty, hostowany przez spółkę | wymaga zespołu ML, infrastruktury GPU i ewaluacji; daje kontrolę nad danymi |
+| własne klasyfikatory (np. heurystyki śledzenia, klasyfikacja adresów) | trwalsza przewaga, jeżeli dane są własne; wymaga udokumentowanych eksperymentów |
+
+Do ustalenia: dostawca i wersja modeli, miejsce przetwarzania, umowy powierzenia i zakaz trenowania po stronie dostawcy, koszt na sprawę, sposób zapisu promptów i odpowiedzi (ścieżka audytowa), zabezpieczenia przed wstrzyknięciem poleceń z danych zewnętrznych (np. z treści stron lub dokumentów przesłanych przez ofiary).
+
+## Nadzór człowieka i wartość dowodowa
+
+Raporty Recoveris mają służyć jako dowód w sądzie i jako podstawa decyzji banków. Każdy wynik wygenerowany lub zaproponowany przez AI musi być odtwarzalny i podpisany przez śledczego, który rozumie podstawę wniosku. Etap 3 („Digital Investigator”) w decku sugeruje autonomię, która w tym zastosowaniu jest trudna do pogodzenia z wymogami dowodowymi. Należy ustalić, jak spółka rozdziela odpowiedzialność za wynik między system a człowieka i jak to opisuje klientom.
+
+## AI Act
+
+Systemy AI przeznaczone do użycia przez organy ścigania lub w ich imieniu, m.in. do oceny wiarygodności dowodów i do profilowania osób fizycznych w toku wykrywania i ścigania przestępstw, należą do systemów wysokiego ryzyka z załącznika III pkt 6 AI Act.[^ai3] CoTrace oferowany organom ścigania (pilotaż z Guardia di Finanza, bezpłatny Tracker dla LE) może podlegać tej kategorii. Po zmianach z pakietu Digital Omnibus obowiązki dla systemów z załącznika III stosuje się od 2.12.2027 r.[^ai4] Dostawca systemu wysokiego ryzyka musi m.in. wdrożyć system zarządzania ryzykiem, zarządzanie danymi treningowymi, dokumentację techniczną, rejestrowanie zdarzeń, nadzór człowieka, wymogi dokładności i odporności oraz ocenę zgodności. Dla spółki z kilkuosobowym zespołem inżynierskim to istotny koszt, którego biznesplan nie uwzględnia.
+
+## Pomiar produktywności
+
+Deklarowany wzrost produktywności z 1,0 do 2,2 razy wymaga punktu wyjścia. Należy ustalić, czy spółka mierzy czas pracy na sprawę według typu sprawy (dochodzenie, SoF, aftercare) i czy ma te dane od początku działalności. Bez nich deklaracje o wpływie CoTrace na koszt sprawy nie są weryfikowalne, a KPI drugiej transzy nie da się sformułować.
+
+## Proponowany test ewaluacyjny
+
+1. Spółka wybiera 30–50 zamkniętych spraw z udokumentowanym wynikiem (np. zamrożenie na wskazanej giełdzie, potwierdzona atrybucja). Lista trafia do badającego przed testem.
+2. Badający losuje z niej zbiór testowy; spółka potwierdza na piśmie, że te sprawy nie były używane do trenowania ani dostrajania.
+3. CoTrace pracuje na danych wejściowych ze stanu z dnia zgłoszenia sprawy, bez dostępu do wyniku.
+4. Mierzymy: odsetek ścieżek doprowadzonych do znanego punktu wypłaty, precyzję przypisań, odsetek twierdzeń bez oparcia w danych w wygenerowanym tekście, czas pracy śledczego z narzędziem i bez niego na parach podobnych spraw.
+5. Wyniki i logi z testu stają się punktem odniesienia dla KPI drugiej transzy.
+
+[^ai1]: Zob. [@recoveris_www].
+[^ai2]: Zob. [@theblock_chainalysis_agents].
+[^ai3]: Zob. [@ai_act, zał. III pkt 6 lit. c i e].
+[^ai4]: Zob. [@whitecase_omnibus; @fpf_omnibus].

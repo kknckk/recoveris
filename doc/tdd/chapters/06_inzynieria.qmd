@@ -1,0 +1,46 @@
+# Inżynieria oprogramowania
+
+Ocena wstępna: **wymaga wyjaśnienia** (brak informacji).
+
+## Stan wiedzy
+
+Dokumenty nie opisują procesu wytwarzania oprogramowania, narzędzi, repozytoriów, testów ani odpowiedzialności za kod. Tracker ma numer wersji 1.11.0, co sugeruje regularne wydania, ale nie mówi nic o procesie.[^i1] Sam deck stawia tezę, że koszt krańcowy oprogramowania zmierza do zera, a produktem są dane i wyniki.[^i2] Jeżeli tak, kod Recoveris nie jest źródłem przewagi, a wartość tkwi w danych ze spraw i w prawie do ich użycia. To przesuwa ciężar TDD z jakości kodu na prawa do danych (rozdział o danych zewnętrznych i o IP).
+
+## Zakres przeglądu kodu
+
+Przegląd wymaga dostępu tylko do odczytu do wszystkich repozytoriów, w tym archiwalnych i forków, oraz do systemu CI/CD.
+
+| Badanie | Narzędzie lub metoda | Co pokaże |
+|-----------------|---------------------------------------------|---------------------------------------------|
+| historia commitów | analiza autorów w czasie | kto napisał kod; udział kontraktorów, software house'ów i osób spoza spółki; kod sprzed 02.06.2025 (możliwy z Token Recovery) |
+| współczynnik autobusowy | rozkład zmian na autorów w kluczowych modułach | zależność od jednej lub dwóch osób |
+| testy | pokrycie, obecność testów integracyjnych, uruchamianie w CI | zdolność do bezpiecznych zmian |
+| zależności | skaner podatności SCA (np. OSV-Scanner, Trivy) | podatności w bibliotekach |
+| sekrety | skaner sekretów w historii (np. gitleaks) | klucze API dostawców danych i modeli AI w kodzie |
+| licencje | skaner licencji (np. ScanCode) | komponenty GPL/AGPL w produkcie sprzedawanym jako SaaS lub on-premise |
+| analiza statyczna | SAST (np. Semgrep) | typowe błędy bezpieczeństwa w aplikacji webowej i rozszerzeniu |
+| jakość | złożoność, duplikacja, zgodność ze standardami | dług techniczny |
+| dokumentacja | README, opis architektury, ADR, instrukcje wdrożenia | możliwość przejęcia kodu przez nowy zespół |
+| proces | przeglądy kodu (pull requesty z akceptacją), ochrona gałęzi, podpisy commitów | kontrola zmian wymagana w SOC 2 |
+| wydania | wersjonowanie, changelog, procedura wycofania | dojrzałość operacyjna |
+| kod generowany przez AI | deklaracja zespołu, polityka użycia asystentów | ryzyko licencyjne i jakościowe |
+
+## Wskaźniki do zebrania
+
+| Wskaźnik | Wartość oczekiwana dla zespołu tej wielkości |
+|---------------------------------------------|----------------------------------|
+| liczba aktywnych autorów w ostatnich 90 dniach | zbliżona do deklarowanych 6–7 osób |
+| udział commitów jednej osoby w kluczowym module | poniżej 60% |
+| częstotliwość wdrożeń produkcyjnych | co najmniej co dwa tygodnie |
+| średni czas od zgłoszenia błędu krytycznego do poprawki | poniżej 7 dni |
+| podatności krytyczne w zależnościach | zero nienaprawionych starszych niż 30 dni |
+
+## Pytania wynikające z modelu biznesowego
+
+- Czy BIMS jest własnym kodem, czy konfiguracją gotowego systemu (CRM, low-code, platforma do zarządzania sprawami)? Odpowiedź zmienia ocenę IP i przewagi.
+- Czy kod Intake Portal dla partnerów jest jedną bazą kodu z konfiguracją, czy osobnymi kopiami?
+- Kto utrzymuje rozszerzenie Tracker i jak szybko reaguje na zmiany interfejsów narzędzi, z których pobiera dane?
+- Jaka część pracy zespołu inżynierskiego idzie na rozwój produktu, a jaka na obsługę spraw (skrypty, raporty, integracje jednorazowe)?
+
+[^i1]: Zob. [@bp2026, rozdz. 1.2 i 2.1].
+[^i2]: Zob. [@deck2026, s. 7].

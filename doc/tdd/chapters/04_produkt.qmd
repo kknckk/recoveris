@@ -1,0 +1,88 @@
+# Produkt i technologia
+
+Ocena wstępna: **wymaga wyjaśnienia**.
+
+## Inwentarz komponentów
+
+| Komponent | Status wg BP (11.2026) | Wg decku (06.2026) | Ślad publiczny | Poziom |
+|---------------------|---------------------------------------------|---------------------------------------------|---------------------------------------------|--------------|
+| BIMS: Intake Portal | produkcja (my.recoveris.io); portale współbrandowane i white-label; asystent AI zbiera informacje | brak nazwy | strona WWW wymienia „BIMS (Case Management and Intake Portal)”[^p1] | D |
+| BIMS: Case Management Workspace | produkcja; stopniowe wdrożenia instytucjonalne | brak nazwy | jak wyżej | D |
+| AURA | MVP / API; trzech zintegrowanych dostawców | „Data and Tool agnostic” jako element przewagi | nie występuje na stronie WWW | D |
+| Tracker | produkcja; rozszerzenie Chrome v1.11.0 w Chrome Web Store; ponad 7 narzędzi analitycznych; testowany przez 4 klientów | brak | strona WWW: „Tracker (free seats for law enforcement)”; wpisu w Chrome Web Store nie odnaleziono wyszukiwarką | N |
+| CoTrace | wersja alfa dla Bitcoina i Ethereum; testy wewnętrzne | etap 2 „Co-pilot Integration”, wdrożenie 3Q2026, dokładność 84–95% | nie występuje na stronie WWW | D |
+| Model AI do dochodzeń | rozwijany równolegle; fine-tuning na danych ze spraw | etap 3 „Digital Investigator”, 2027, dokładność powyżej 95% | brak | D |
+| Inne nazwy na stronie WWW | brak w BP | brak | „Predictive Threat Intelligence”, „AI Investigation”, „Wallet Risk Intelligence”[^p1] | N |
+
+Nazewnictwo produktów różni się między biznesplanem, deckiem i stroną WWW. AURA i CoTrace, na które Invento ma przeznaczyć pierwszą transzę, nie występują w komunikacji publicznej. W biznesplanie pojawia się też „Recoveris AI Copilot” jako przedmiot pierwszej transzy obok AURA; nie wiadomo, czy to CoTrace.
+
+## Dojrzałość
+
+Skala dojrzałości oprogramowania stosowana w tym raporcie:
+
+| Poziom | Opis |
+|--------------|-------------------------------------------|
+| 1 | koncepcja, makiety |
+| 2 | prototyp działający na danych testowych |
+| 3 | MVP używany wewnętrznie przez własny zespół |
+| 4 | produkt używany przez zewnętrznych użytkowników w produkcji |
+| 5 | produkt wielodostępny, skalowalny, z umowami SLA i przychodem powtarzalnym |
+
+| Komponent | Poziom deklarowany | Poziom wykazany dokumentami | Co podniesie ocenę |
+|-----------------|---------------|---------------|---------------------------------------------|
+| Intake Portal | 4 | 3 | demonstracja portalu partnera (Global Ledger), dane o liczbie zgłoszeń i ich konwersji na płatne sprawy, umowa white-label |
+| Case Management Workspace | 4 | 3 | demonstracja na sprawie testowej, liczba użytkowników zewnętrznych, logi audytowe |
+| AURA | 3 | 2–3 | demonstracja uzgadniania wyników co najmniej dwóch dostawców na tym samym adresie, dokumentacja API, umowy z dostawcami |
+| Tracker | 4 | 2–3 | identyfikator rozszerzenia, lista uprawnień, liczba instalacji, opis przepływu danych |
+| CoTrace | 2–3 | 2 | ewaluacja na zbiorze referencyjnym (rozdział o AI), demonstracja na nowej sprawie |
+| przychód z oprogramowania | brak | 0 klientów platformy w 2026 r. wg BP | pierwsza umowa licencyjna |
+
+Biznesplan podaje, że w 2026 r. spółka ma zero klientów platformy BIMS w modelu Enterprise i zero klientów „usług zarządzanych wspieranych technologią”. Przychód z oprogramowania w 2026 r. wynosi zero.[^p2]
+
+## Roadmapa a wykonanie
+
+| Zapowiedź (deck, 06.2026) | Stan (BP, 11.2026) | Ocena |
+|---------------------------------------------|---------------------------------------|--------------------------------|
+| Etap 1 „Foundation”: pozyskanie danych ze spraw do trenowania modelu | brak informacji o wielkości i oznaczeniu zbioru | niewykazane |
+| Etap 2 „Co-pilot Integration”: wdrożenie w 3Q2026, dokładność 84–95% | CoTrace w wersji alfa, testy wewnętrzne | opóźnienie co najmniej o kwartał |
+| Etap 3 „Digital Investigator”: 2027, dokładność powyżej 95% | brak zmian w harmonogramie | niewiarygodne bez wyników etapu 2 |
+
+## Deklaracje dotyczące klientów i wdrożeń
+
+| Deklaracja | Źródło | Ustalenie | Poziom |
+|---------------------------------------------|------------|---------------------------------------------|--------------|
+| „pierwszy na świecie” program Incident Response i Aftercare dla aktywów cyfrowych, realizowany wspólnie z Coinbase | BP 1.2 | Coinbase wskazuje zeroShadow jako partnera programu aftercare dla klientów dotkniętych oszustwami;[^p3] zeroShadow założyli wiosną 2024 r. byli śledczy Chainalysis, przed powstaniem Recoveris;[^p4] BP łączy przychód z Coinbase z Cybera („Cybera (Coinbase)”) | S |
+| Coinbase jako największy kontrakt, 480 tys. USD rocznie | deck | brak umowy; prawdopodobnie podwykonawstwo przez Cybera | D |
+| kontrakty Aftercare z Coinbase i OKX | BP 3.4 | BP w tabeli KPI podaje jednego klienta Aftercare w 2026 r. | S |
+| „USD 38M laundering disrupted (Upbit)” | strona WWW | kradzież z Upbit w listopadzie 2025 r. szacowano na 30–38 mln USD; do 8.12.2025 Upbit zamroził 1,77 mln USD przy użyciu własnego systemu śledzenia;[^p5] rola Recoveris nieopisana | N |
+| UBS wśród logotypów „Trusted by” | deck | BP: „UBS (w ocenie przez EY i PwC)”, czyli nie jest klientem | S |
+| umowa ramowa z EY Szwajcaria, pierwsze zlecenia w 06.2026 | BP 1.2 | brak źródła | D |
+| onboarding w Deloitte UK oraz PwC w Austrii i Niemczech | BP 1.4 | brak źródła; onboarding dostawcy nie oznacza zleceń | D |
+| zaawansowane rozmowy ze Standard Chartered i DBS | BP 1.4 | brak źródła | D |
+| pilotaż BIMS z Guardia di Finanza; negocjacje blacklistingu za ok. 54 tys. CHF rocznie | BP 1.2, 3.4 | brak źródła | D |
+| Global Ledger: ok. 400 zgłoszeń w pierwszym miesiącu przez Intake Portal | BP 2.5 | brak źródła | D |
+| 20 aktywnych partnerstw z kancelariami | BP 1.2 | brak listy | D |
+| 120 faktur za dochodzenia | BP 3.4 | brak zestawienia | D |
+| współpraca z US Secret Service | finews, 09.2025 | tytuł artykułu mówi o kliencie, treść o wspólnym zamrożeniu środków ofiary[^p6] | S |
+| analiza on-chain Zondacrypto z „globalnym pokryciem medialnym” | BP 1.2 | analiza cytowana przez Forbes Polska i Comparic;[^p7] relacje dotyczą rynku polskiego, zasięg „globalny” niepotwierdzony | P |
+
+Wydarzenie Zondacrypto pokazuje kompetencje analityczne zespołu i ma wartość marketingową. Niesie też ryzyko: publiczne wnioski o niewypłacalności giełdy wobec działających organów ścigania mogą rodzić roszczenia. Należy zapytać o ewentualne pisma przedsądowe lub pozwy.
+
+## Plan weryfikacji na spotkaniu
+
+Prosimy o demonstrację na żywo, na koncie testowym, w następującej kolejności:
+
+1. Zgłoszenie sprawy w Intake Portal partnera white-label i jej pojawienie się w Case Management Workspace u Recoveris; pokazanie separacji danych partnerów.
+2. Analiza jednego adresu BTC i jednego ETH w AURA: wyniki co najmniej dwóch dostawców, rozbieżność ocen ryzyka i sposób jej uzgodnienia; wskazanie, które dane pochodzą od którego dostawcy.
+3. Praca w Trackerze: lista uprawnień rozszerzenia, sposób pobierania danych z siedmiu narzędzi, miejsce zapisu wyników.
+4. CoTrace na sprawie, której nie użyto do trenowania: propozycja kolejnych kroków, uzasadnienie, ścieżka audytowa, porównanie z wynikiem śledczego.
+5. Wygenerowanie raportu SoF i raportu dowodowego: szablon, wersjonowanie, podpis, łańcuch dowodowy.
+6. Panel administracyjny: role, logi dostępu, retencja.
+
+[^p1]: Zob. [@recoveris_www].
+[^p2]: Zob. [@bp2026, rozdz. 1.4 tabela KPI i rozdz. 4.6].
+[^p3]: Zob. [@coinbase_zeroshadow].
+[^p4]: Zob. [@sci_ir2026].
+[^p5]: Zob. [@coingape_upbit].
+[^p6]: Zob. [@finews_secret2025].
+[^p7]: Zob. [@forbes_zonda2026; @comparic_zonda].

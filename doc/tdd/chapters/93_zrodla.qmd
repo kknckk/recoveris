@@ -1,0 +1,21 @@
+# Ocena źródeł i bibliografia
+
+## Ocena źródeł
+
+| Źródło | Charakter | Interes wydawcy | Jak użyto |
+|---------------------------------------------|-----------------------------------|------------------|---------------------------------------------|
+| biznesplan Invento (11.2026) | dokument przygotowany dla funduszu na podstawie danych spółki | spółka i fundusz zainteresowane transakcją | punkt wyjścia; każda liczba traktowana jako deklaracja |
+| deck spółki (06.2026) | materiał sprzedażowy dla inwestorów | spółka | zestawienie z biznesplanem; wykrywanie zmian |
+| Moneyhouse | komercyjny przedruk rejestru handlowego i SHAB | brak | dane rejestrowe; do potwierdzenia wyciągiem urzędowym |
+| komunikaty prasowe (PR Newswire, BTCS, VerifyVASP, Token Recovery, Bitcoin Association) | oświadczenia wydawców | wydawcy | dowód tego, co ogłoszono, z datą |
+| strony instytucji (Coinbase Help Center, ESMA, SEC, prokuratura Buenos Aires, Venturelab) | źródła pierwotne | niski w zakresie użytych faktów | potwierdzenia faktów |
+| media (finews, Forbes Polska, The Block, Comparic, CoinGape) | relacje dziennikarskie | zależny od tytułu | potwierdzenia zdarzeń; cytaty przypisane osobom z Recoveris jako ich wypowiedzi |
+| agregatory (CB Insights, Dealroom, Seedtable, The Org, CryptoSlate) | dane zbierane automatycznie lub przez użytkowników | handlowy | wskazówki do weryfikacji; nie rozstrzygają |
+| wzorce umów dostawców danych | dokumenty publiczne dostawców | dostawcy | identyfikacja typowych ograniczeń; nie zastępują umów Recoveris |
+| akty prawne i omówienia kancelarii | źródła prawa i komentarze | kancelarie (marketing) | ramy prawne; wymaga oceny prawnika |
+| źródła wtórne o produktach konkurencji (TechFlow/KuCoin) | przedruki | platforma handlowa | informacja uzupełniająca, oznaczona jako wtórna |
+
+## Pozycje cytowane
+
+::: {#refs}
+:::

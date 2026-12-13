@@ -1,0 +1,89 @@
+# Lista żądanych dokumentów i dostępów
+
+Priorytet 1: potrzebne do raportu końcowego i warunków przed wypłatą. Priorytet 2: potrzebne do pełnej oceny.
+
+## Spółka i finanse
+
+| Nr | Dokument | Priorytet |
+|-------------|---------------------------------------------|-----------------|
+| DRL01 | aktualny wyciąg z rejestru handlowego, statut, księga akcji | 1 |
+| DRL02 | wszystkie umowy SAFE (2025, 2026), list intencyjny lub term sheet Invento, pełna cap table z instrumentami | 1 |
+| DRL03 | wyciągi bankowe na 30.11.2026 i prognoza przepływów miesięcznych na 2027 r. | 1 |
+| DRL04 | przychody miesięczne od 06.2025 z podziałem na klientów i linie usług; lista faktur | 1 |
+| DRL05 | sprawozdanie finansowe za 2025 r. i dane zarządcze za 2026 r. | 1 |
+| DRL06 | model finansowy w arkuszu (nie PDF), z założeniami dotyczącymi produktywności i kosztów danych | 1 |
+| DRL07 | raport z prawnego due diligence z 07.2026 | 1 |
+| DRL08 | raport z badania technologicznego z 07.2026 | 1 |
+
+## Klienci i partnerzy
+
+| Nr | Dokument | Priorytet |
+|-------------|---------------------------------------------|-----------------|
+| DRL09 | umowa z Cybera z SOW, w tym SOW2 | 1 |
+| DRL10 | umowy dotyczące Coinbase i OKX lub potwierdzenie ich braku | 1 |
+| DRL11 | umowa ramowa z EY Szwajcaria i zestawienie zleceń | 1 |
+| DRL12 | umowy z Global Ledger, EMM Legal, Guardia di Finanza (pilotaż), DLA Piper | 2 |
+| DRL13 | umowa z BTCS S.A. o pozyskiwaniu klientów | 2 |
+| DRL14 | lista 20 kancelarii partnerskich i wzór umowy partnerskiej | 2 |
+| DRL15 | dokumenty onboardingu jako dostawcy w Deloitte UK i PwC | 2 |
+
+## Dane i licencje
+
+| Nr | Dokument | Priorytet |
+|-------------|---------------------------------------------|-----------------|
+| DRL16 | umowy z każdym dostawcą analityki blockchain z zamówieniami i załącznikami | 1 |
+| DRL17 | korespondencja i zgody dostawców dotyczące AURA, Trackera i trenowania modeli | 1 |
+| DRL18 | faktury dostawców danych, chmury i modeli AI za ostatnie 12 miesięcy | 1 |
+| DRL19 | zasady uczestnictwa w sieci VerifyVASP i umowa z VerifyVASP | 1 |
+| DRL20 | umowy z dostawcami modeli AI (warunki przetwarzania, retencja, zakaz trenowania) | 1 |
+
+## Technologia
+
+| Nr | Dokument lub dostęp | Priorytet |
+|-------------|---------------------------------------------|-----------------|
+| DRL21 | dostęp tylko do odczytu do wszystkich repozytoriów, w tym archiwalnych | 1 |
+| DRL22 | dostęp tylko do odczytu do CI/CD i konsoli chmury (lub zrzuty konfiguracji) | 1 |
+| DRL23 | diagram architektury i przepływu danych | 1 |
+| DRL24 | dokumentacja techniczna BIMS, AURA, Trackera, CoTrace; dokumentacja API | 1 |
+| DRL25 | roadmapa produktu na 2027 r. z kamieniami milowymi | 1 |
+| DRL26 | raporty z ewaluacji CoTrace i modeli; rejestr eksperymentów | 1 |
+| DRL27 | rejestr zbiorów danych treningowych z pochodzeniem i podstawą prawną | 1 |
+| DRL28 | manifest i kod rozszerzenia Tracker; identyfikator w Chrome Web Store; historia wydań | 1 |
+| DRL29 | lista zależności i wyniki skanów (podatności, sekrety, licencje), jeżeli istnieją | 2 |
+| DRL30 | zestawienie czasu pracy na sprawę według typu od 06.2025 | 1 |
+| DRL31 | konto testowe w BIMS z danymi przykładowymi | 1 |
+
+## Bezpieczeństwo
+
+| Nr | Dokument | Priorytet |
+|-------------|-------------------------------------|-----------------|
+| DRL32 | raport SOC 2 Type II i list pomostowy | 1 |
+| DRL33 | raporty z testów penetracyjnych | 1 |
+| DRL34 | polityki bezpieczeństwa (dostęp, zmiany, kopie, incydenty, OPSEC) | 2 |
+| DRL35 | rejestr incydentów od założenia | 1 |
+| DRL36 | plan ciągłości działania i raport z ostatniego testu odtworzenia | 2 |
+| DRL37 | lista podprzetwarzających | 1 |
+| DRL38 | polisy OC zawodowej, cyber i D&O | 1 |
+
+## Dane osobowe i regulacje
+
+| Nr | Dokument | Priorytet |
+|-------------|---------------------------------------------|-----------------|
+| DRL39 | rejestr czynności przetwarzania, DPIA, wzory umów powierzenia | 1 |
+| DRL40 | opinia prawna o podstawie przetwarzania danych o przestępstwach (art. 10 RODO) i o licencjach dochodzeniowych | 1 |
+| DRL41 | polityka prywatności Intake Portal i informacja o asystencie AI | 2 |
+| DRL42 | lista spraw sądowych, w których przedstawiono raporty lub opinie Recoveris | 2 |
+| DRL43 | korespondencja i pisma prawne dotyczące publikacji o Zondacrypto | 1 |
+
+## Zespół i IP
+
+| Nr | Dokument | Priorytet |
+|-------------|---------------------------------------------|-----------------|
+| DRL44 | lista zespołu: rola, kraj, forma zatrudnienia, data rozpoczęcia, autor kodu (tak/nie) | 1 |
+| DRL45 | umowy i cesje IP od wszystkich autorów kodu, modeli i baz od 2024 r. | 1 |
+| DRL46 | umowa z Deel i wzory umów lokalnych | 1 |
+| DRL47 | umowa z Gora & Partners Ltd i dokument przyznania phantom shares | 1 |
+| DRL48 | umowy założycieli z Token Recovery, Coinfirm/Lukka, Bitcoin Association, Cybera (w zakresie zakazów konkurencji, poufności, IP) | 1 |
+| DRL49 | oświadczenia założycieli o sporach, postępowaniach i konfliktach interesów | 1 |
+| DRL50 | zgłoszenia znaków towarowych i rejestracje domen | 2 |
+| DRL51 | projekt umowy wewnątrzgrupowej z polską spółką zależną | 1 |

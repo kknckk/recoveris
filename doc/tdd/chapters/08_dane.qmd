@@ -1,0 +1,64 @@
+# Dane zewnętrzne i licencje dostawców
+
+Ocena wstępna: **istotne ryzyko** do czasu przedstawienia umów.
+
+## Dostawcy i zależności
+
+| Dostawca | Rola wg dokumentów spółki | Źródło |
+|--------------|---------------------------------------------|----------------|
+| Chainalysis | jeden z dostawców analityki; wymagany przez Cybera w zamówieniu SOW2 | strona WWW, BP 2.4[^d1] |
+| Elliptic, Merkle Science, Crystal | dostawcy analityki | strona WWW |
+| TRM Labs | prawdopodobnie jeden z „ponad siedmiu” narzędzi w Trackerze | do potwierdzenia |
+| Global Ledger | partner Intake Portal (white-label); sam jest dostawcą analityki | BP 2.5 |
+| VerifyVASP | dostęp do sieci ponad 190 VASP; inwestor (8%) | BP 2.1, 4.4 |
+| dostawcy modeli AI | nieznani | brak |
+
+AURA w MVP integruje trzech dostawców. Tracker korzysta z ponad siedmiu narzędzi. Biznesplan ocenia zależność od dostawców danych jako ryzyko „niskie do średniego”, a koncentrację na Chainalysis w kontrakcie z Cybera wskazuje osobno.[^d2]
+
+## Ograniczenia w publicznych wzorcach umów
+
+| Dostawca i dokument | Postanowienie istotne dla Recoveris |
+|----------------------------------|---------------------------------------------|
+| Chainalysis, Master Subscription Agreement | licencja na dane Chainalysis wyłącznie w określonym celu; zakaz mieszania lub łączenia danych Chainalysis z innymi zbiorami; zakaz tworzenia produktu lub usługi o funkcjach zasadniczo podobnych do produktów Chainalysis; ograniczona licencja na przedstawianie grafów sądom[^d3] |
+| Chainalysis, Acceptable Use Policy | zakaz udostępniania usług osobom trzecim, w tym w modelu service bureau, chyba że umowa wyraźnie na to pozwala; ograniczenia eksportu danych[^d4] |
+| TRM Labs, regulamin Ardence | zakaz używania do budowy konkurencyjnego produktu, do benchmarkingu i do trenowania lub dostrajania modeli uczenia maszynowego i generatywnej AI[^d5] |
+| Arkham, regulamin API | klient oświadcza, że nie jest powiązany z konkurencyjną firmą analityki blockchain[^d6] |
+
+Wzorce publiczne mogą różnić się od umów zawartych przez Recoveris. Wnioski poniżej są hipotezami do potwierdzenia na umowach.
+
+## Skutki dla produktów
+
+| Produkt lub usługa | Konflikt z typowymi postanowieniami | Wpływ |
+|--------------------------------------------|---------------------------------------------|---------------------------------------------|
+| AURA: agregacja, normalizacja i uzgadnianie wyników kilku dostawców | łączenie danych dostawcy z innymi zbiorami; produkt o funkcjach zbliżonych do produktów dostawcy | rdzeń AURA może naruszać licencje; sprzedaż AURA jako produktu wymaga zgody każdego dostawcy |
+| CoTrace: trenowanie na danych ze spraw | dane ze spraw zawierają wyniki narzędzi dostawców; zakaz trenowania modeli | model może być obciążony prawami dostawców |
+| Tracker: równoległe porównanie atrybucji z siedmiu narzędzi | automatyczny dostęp do interfejsów, łączenie wyników | ryzyko wypowiedzenia dostępu |
+| raporty SoF dla banków i raporty dowodowe | przekazywanie danych dostawcy osobom trzecim | potrzebne licencje pozwalające na przekazywanie wyników klientom |
+| pozycjonowanie „vendor-neutral orchestrator” | dostawcy rozwijają własne agenty AI (rozdział o konkurencji) | rosnące prawdopodobieństwo, że dostawca uzna Recoveris za konkurenta |
+
+Ryzyko maleje, jeżeli AURA działa na licencjach klientów (klient sam łączy swoje dane), jeżeli dostawcy udzielili zgód partnerskich albo jeżeli spółka korzysta z programów partnerskich lub resellerskich. Biznesplan żadnej z tych opcji nie opisuje.
+
+## Koszty danych
+
+Biznesplan nie podaje kosztów licencji. Marża brutto 90,2% w 2030 r. oznacza, że koszt wytworzenia całej działalności, łącznie z wynagrodzeniem 37 śledczych, licencjami danych, infrastrukturą i modelami AI, wynosi około 212 tys. CHF na śledczego rocznie.[^d7] Przy licencjach śledczych liczonych zwykle na stanowisko i przy wielu dostawcach jednocześnie ta kwota jest trudna do osiągnięcia. Należy otrzymać faktury dostawców za ostatnie 12 miesięcy i model kosztu danych na sprawę.
+
+## Sieć VerifyVASP
+
+Dostęp do sieci ponad 190 VASP jest jednym z argumentów przewagi.[^d8] Sieć służy wymianie danych Travel Rule między dostawcami usług. Do ustalenia: na jakiej podstawie Recoveris, który nie jest VASP, uczestniczy w sieci; jakie dane z niej otrzymuje; czy zasady sieci pozwalają używać ich w dochodzeniach na zlecenie osób trzecich; czy dostęp wygasa, jeżeli VerifyVASP przestanie być akcjonariuszem.
+
+## Wymagane dokumenty
+
+- umowy z każdym dostawcą analityki, z załącznikami i zamówieniami;
+- korespondencja z dostawcami o AURA, Trackerze i trenowaniu modeli; ewentualne pisemne zgody;
+- zestawienie licencji (liczba stanowisk, koszt, okres, prawo do przekazywania wyników klientom);
+- umowa z Cybera, w tym SOW2 z wymogiem Chainalysis;
+- zasady uczestnictwa w sieci VerifyVASP.
+
+[^d1]: Zob. [@recoveris_www; @bp2026, rozdz. 2.4].
+[^d2]: Zob. [@bp2026, rozdz. 2.4 i „Kluczowe ryzyka”].
+[^d3]: Zob. [@chainalysis_msa].
+[^d4]: Zob. [@chainalysis_aup].
+[^d5]: Zob. [@trm_ardence_tos]. Regulamin dotyczy produktu Ardence; warunków TRM Forensics nie sprawdzono.
+[^d6]: Zob. [@arkham_tos].
+[^d7]: Przeliczenie w `analysis/model_check_wynik.md`, część B.
+[^d8]: Zob. [@bp2026, rozdz. 2.1 i 4.4].

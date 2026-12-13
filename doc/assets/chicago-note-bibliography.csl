@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0"
+       default-locale="pl-PL"
+       demote-non-dropping-particle="display-and-sort"
+       page-range-format="chicago">
+  <info>
+    <title>Chicago Manual of Style — przypisy i bibliografia (wersja resortowa)</title>
+    <id>http://www.zotero.org/styles/chicago-note-bibliography-mon-pl</id>
+    <link href="http://www.zotero.org/styles/chicago-note-bibliography-mon-pl" rel="self"/>
+    <category citation-format="note"/>
+    <category field="generic-base"/>
+    <summary>Chicago Manual of Style, system Notes and Bibliography. Odmiana przygotowana dla pary
+    dokumentow Strategia / Koncepcja: terminy polskie, przypis pelny przy pierwszym wystapieniu,
+    przypis skrocony przy kazdym kolejnym; przypis identyczny z bezposrednio poprzednim zastepuje "Tamze".</summary>
+    <updated>2026-08-06T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <locale xml:lang="pl">
+    <terms>
+      <term name="accessed">dostęp</term>
+      <term name="and">i</term>
+      <term name="ibid">tamże</term>
+      <term name="and others">i in.</term>
+      <term name="in">w</term>
+      <term name="edition" form="short">wyd.</term>
+      <term name="editor" form="verb-short">red.</term>
+      <term name="translator" form="verb-short">tłum.</term>
+      <term name="issue" form="short">
+        <single>nr</single>
+        <multiple>nr</multiple>
+      </term>
+      <term name="page" form="short">
+        <single>s.</single>
+        <multiple>s.</multiple>
+      </term>
+      <term name="volume" form="short">
+        <single>t.</single>
+        <multiple>t.</multiple>
+      </term>
+    </terms>
+  </locale>
+
+  <!-- ============================================================== -->
+  <!-- AUTORZY                                                        -->
+  <!-- ============================================================== -->
+
+  <macro name="autor-przypis">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="always"/>
+      <label form="short" prefix=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="autor-skrocony">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="autor-bibliografia">
+    <names variable="author">
+      <name name-as-sort-order="first" and="text" sort-separator=", "
+            delimiter=", " delimiter-precedes-last="always"/>
+      <label form="short" prefix=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <!-- ============================================================== -->
+  <!-- TYTULY — CMOS: dzielo samodzielne kursywa, niesamodzielne w cudzyslowie -->
+  <!-- ============================================================== -->
+
+  <macro name="tytul">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper chapter paper-conference webpage post-weblog entry entry-dictionary entry-encyclopedia speech" match="any">
+        <text variable="title" quotes="true"/>
+      </if>
+      <else>
+        <text variable="title" font-style="italic"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="tytul-skrocony">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper chapter paper-conference webpage post-weblog entry entry-dictionary entry-encyclopedia speech" match="any">
+        <text variable="title" form="short" quotes="true"/>
+      </if>
+      <else>
+        <text variable="title" form="short" font-style="italic"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ============================================================== -->
+  <!-- DATA, WYDAWCA, NUMER                                           -->
+  <!-- ============================================================== -->
+
+  <macro name="rok">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="data-dzienna">
+    <date variable="issued" delimiter=" ">
+      <date-part name="day"/>
+      <date-part name="month" form="long"/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="wydawca">
+    <group delimiter=": ">
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+    </group>
+  </macro>
+
+  <macro name="numer-dokumentu">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="none">
+        <text variable="number"/>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- Blok czasopisma: *Tytul* 8, nr 24 (2021) -->
+  <macro name="czasopismo">
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <group delimiter=" ">
+          <text variable="container-title" font-style="italic"/>
+          <text variable="volume"/>
+        </group>
+        <group delimiter=" ">
+          <label variable="issue" form="short"/>
+          <text variable="issue"/>
+        </group>
+      </group>
+      <text macro="rok" prefix="(" suffix=")"/>
+    </group>
+  </macro>
+
+  <macro name="strony">
+    <text variable="page"/>
+  </macro>
+
+  <macro name="lokalizator">
+    <group delimiter=" ">
+      <label variable="locator" form="short"/>
+      <text variable="locator"/>
+    </group>
+  </macro>
+
+  <macro name="dostep">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </if>
+      <else-if variable="URL">
+        <group delimiter=", ">
+          <text variable="URL"/>
+          <group delimiter=" ">
+            <text term="accessed"/>
+            <date variable="accessed" delimiter=" ">
+              <date-part name="day"/>
+              <date-part name="month" form="long"/>
+              <date-part name="year"/>
+            </date>
+          </group>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- ============================================================== -->
+  <!-- PRZYPISY                                                       -->
+  <!-- Pierwsze wystapienie: przypis pelny.                           -->
+  <!-- Kazde kolejne: przypis skrocony (autor, tytul skrocony, strona).-->
+  <!-- Przypis powtorzony bezposrednio po sobie: "Tamze" (z lokalizatorem, -->
+  <!-- jezeli sie rozni). Dzieki temu nie ma dwoch identycznych przypisow  -->
+  <!-- obok siebie.                                                        -->
+  <!-- ============================================================== -->
+
+  <macro name="przypis-pelny">
+    <choose>
+      <!-- artykul w czasopismie: Autor, "Tytul", *Czasopismo* 8, nr 24 (2021): 1-53, DOI. -->
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=", ">
+          <text macro="autor-przypis"/>
+          <text macro="tytul"/>
+          <group>
+            <text macro="czasopismo"/>
+            <text macro="strony" prefix=": "/>
+          </group>
+          <text macro="lokalizator"/>
+          <text macro="dostep"/>
+        </group>
+      </if>
+      <!-- zrodlo sieciowe: Autor, "Tytul", Wydawca, data, URL. -->
+      <else-if type="webpage post-weblog entry entry-dictionary entry-encyclopedia" match="any">
+        <group delimiter=", ">
+          <text macro="autor-przypis"/>
+          <text macro="tytul"/>
+          <text variable="container-title" font-style="italic"/>
+          <text macro="data-dzienna"/>
+          <text macro="lokalizator"/>
+          <text macro="dostep"/>
+        </group>
+      </else-if>
+      <!-- raport, ksiazka, dokument: Autor, *Tytul*, Sygnatura (Miejsce: Wydawca, rok), s. X, URL. -->
+      <else>
+        <group delimiter=", ">
+          <text macro="autor-przypis"/>
+          <group delimiter=" ">
+            <group delimiter=", ">
+              <text macro="tytul"/>
+              <text macro="numer-dokumentu"/>
+            </group>
+            <group prefix="(" suffix=")" delimiter=", ">
+              <text macro="wydawca"/>
+              <text macro="rok"/>
+            </group>
+          </group>
+          <text macro="lokalizator"/>
+          <text macro="dostep"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+
+  <citation et-al-min="4" et-al-use-first="1"
+            disambiguate-add-names="true"
+            disambiguate-add-givenname="true"
+            givenname-disambiguation-rule="primary-name">
+    <layout suffix="." delimiter="; ">
+      <choose>
+        <if position="ibid-with-locator">
+          <group delimiter=", ">
+            <text term="ibid" text-case="capitalize-first"/>
+            <text macro="lokalizator"/>
+          </group>
+        </if>
+        <else-if position="ibid">
+          <text term="ibid" text-case="capitalize-first"/>
+        </else-if>
+        <else-if position="subsequent">
+          <group delimiter=", ">
+            <text macro="autor-skrocony"/>
+            <text macro="tytul-skrocony"/>
+            <text macro="lokalizator"/>
+          </group>
+        </else-if>
+        <else>
+          <text macro="przypis-pelny"/>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+
+  <!-- ============================================================== -->
+  <!-- BIBLIOGRAFIA                                                   -->
+  <!-- ============================================================== -->
+
+  <bibliography hanging-indent="true" et-al-min="11" et-al-use-first="7"
+                entry-spacing="0" line-spacing="1">
+    <sort>
+      <key macro="autor-bibliografia"/>
+      <key macro="rok"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix=".">
+      <choose>
+        <if type="article-journal article-magazine article-newspaper" match="any">
+          <group delimiter=". ">
+            <text macro="autor-bibliografia"/>
+            <text macro="tytul"/>
+            <group>
+              <text macro="czasopismo"/>
+              <text macro="strony" prefix=": "/>
+            </group>
+            <text macro="dostep"/>
+          </group>
+        </if>
+        <else-if type="webpage post-weblog entry entry-dictionary entry-encyclopedia" match="any">
+          <group delimiter=". ">
+            <text macro="autor-bibliografia"/>
+            <text macro="tytul"/>
+            <group delimiter=", ">
+              <text variable="container-title" font-style="italic"/>
+              <text macro="data-dzienna"/>
+            </group>
+            <text macro="dostep"/>
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=". ">
+            <text macro="autor-bibliografia"/>
+            <text macro="tytul"/>
+            <text macro="numer-dokumentu"/>
+            <group delimiter=", ">
+              <text macro="wydawca"/>
+              <text macro="rok"/>
+            </group>
+            <text macro="dostep"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

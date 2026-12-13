@@ -1,0 +1,44 @@
+# Architektura i infrastruktura
+
+Ocena wstępna: **wymaga wyjaśnienia** (brak informacji).
+
+## Stan wiedzy
+
+Dokumenty spółki nie opisują architektury. Strona „Trust & Security” podaje tylko, że dane są szyfrowane w tranzycie i w spoczynku, dostęp jest oparty na rolach z separacją danych klientów i spraw, a lista podprzetwarzających jest dostępna na żądanie. Nie wymienia dostawcy chmury, regionu przechowywania danych, dostawców modeli AI ani okresów retencji.[^a1]
+
+Biznesplan w tabeli ryzyk podaje, że lock-in ograniczają „architektura multi-provider i własne indeksy blockchain”.[^a2] Własne indeksy oznaczają węzły lub indeksatory łańcuchów, czyli istotny koszt infrastruktury i kompetencję inżynierską. Nie opisano ich nigdzie indziej.
+
+## Hipotezy robocze do potwierdzenia
+
+| Element | Hipoteza | Dlaczego ważne |
+|------------------|----------------------------------|---------------------------------------------|
+| Hosting | chmura publiczna, region nieznany | banki szwajcarskie i organy ścigania w UE wymagają znajomości lokalizacji danych; chmura dostawcy z USA podlega prawu USA dotyczącemu dostępu do danych |
+| Wielodostępność | Intake Portal w wersjach white-label działa na wspólnej bazie z separacją logiczną | wyciek między partnerami oznaczałby ujawnienie danych ofiar i kancelarii |
+| Integracje z dostawcami analityki | klucze API na licencjach Recoveris, wyniki zapisywane w bazie BIMS | zgodność z licencjami (rozdział o danych zewnętrznych), koszt zmienny |
+| Modele językowe | zewnętrzne API (dostawca nieznany) | dane ze spraw trafiałyby do podprzetwarzającego, często poza UE i Szwajcarią |
+| Własne indeksy | ograniczone do BTC i ETH | CoTrace w alfie obsługuje tylko te dwa łańcuchy |
+| Wdrożenia dla organów ścigania | wyłącznie SaaS | organy ścigania często wymagają instalacji lokalnej lub chmury suwerennej; brak takiej opcji ogranicza segment LE |
+
+## Lista kontrolna przeglądu
+
+| Obszar | Pytanie | Oczekiwany dowód |
+|-----------------|---------------------------------------------|---------------------------------------------|
+| Diagram | jak wyglądają komponenty, przepływy danych i granice zaufania | diagram architektury i przepływu danych, aktualny |
+| Środowiska | czy są rozdzielone środowiska deweloperskie, testowe i produkcyjne | konfiguracja kont chmurowych, polityka dostępu |
+| Infrastruktura jako kod | czy infrastruktura jest opisana kodem i wersjonowana | repozytorium IaC |
+| Dane | gdzie leżą dane spraw, dowody, dokumenty ofiar; jak są szyfrowane; kto zarządza kluczami | rejestr danych, konfiguracja KMS |
+| Kopie i odtwarzanie | jakie są RPO i RTO; kiedy ostatnio testowano odtworzenie | plan ciągłości działania, raport z testu |
+| Monitorowanie | jakie zdarzenia są logowane i jak długo przechowywane | konfiguracja logowania, przykładowy log audytowy |
+| Tożsamość | czy klienci mają SSO i MFA; jak zarządzane są konta śledczych | polityka IAM |
+| API | czy istnieje publiczne API dla instytucji; jak jest uwierzytelniane i limitowane | dokumentacja API |
+| Skalowanie | co jest wąskim gardłem przy 10-krotnym wzroście liczby spraw | test obciążeniowy albo analiza |
+| Koszty | ile kosztuje infrastruktura, dane i modele AI na sprawę | rachunki chmury i dostawców za ostatnie 6 miesięcy |
+| Zależności | które usługi zewnętrzne są krytyczne i co się dzieje przy ich awarii | rejestr dostawców ICT |
+| Wyjście | czy klient może wyeksportować swoje dane i przenieść je do innego dostawcy | procedura eksportu |
+
+## Skala, której wymaga plan
+
+Plan na 2030 r. to około 2 300 dochodzeń i 2 500 raportów SoF rocznie, czyli kilkanaście nowych spraw na dzień roboczy. Taka skala nie jest wyzwaniem obliczeniowym. Ograniczeniem będą koszty licencji danych na sprawę, przepustowość ludzi w kontroli jakości i wymagania bezpieczeństwa klientów regulowanych, a nie wydajność serwerów. Przegląd architektury powinien to potwierdzić, mierząc koszt i czas jednej sprawy w obecnej konfiguracji.
+
+[^a1]: Zob. [@recoveris_trust].
+[^a2]: Zob. [@bp2026, rozdz. 2.4].

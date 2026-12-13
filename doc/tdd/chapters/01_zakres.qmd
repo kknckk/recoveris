@@ -1,0 +1,73 @@
+# Zakres, metodyka i ograniczenia
+
+## Pytania badawcze
+
+TDD odpowiada na pięć pytań, które przekładają się na decyzję inwestycyjną Invento F2:
+
+1. Czy technologia istnieje w zakresie i dojrzałości deklarowanej w biznesplanie i decku?
+2. Czy technologia jest w stanie dać wzrost wydajności, na którym opiera się model finansowy 2026–2030?
+3. Czy spółka ma prawo korzystać z danych i kodu, na których buduje produkty (licencje dostawców, dane ze spraw, cesje IP)?
+4. Czy zabezpieczenia, ochrona danych i zgodność regulacyjna odpowiadają klientom, do których spółka chce sprzedawać (banki, organy ścigania, giełdy)?
+5. Czy zespół jest w stanie zbudować i utrzymać tę technologię, a środki z inwestycji w Polsce trafią do realnego zaplecza inżynierskiego?
+
+## Zakres przedmiotowy
+
+| Obszar | Co obejmuje | Rozdział |
+|-----------------|---------------------------------------------|--------------------------|
+| Spółka i transakcja | dane rejestrowe, struktura, historia, runda, cap table, spółka polska | Spółka, transakcja i struktura |
+| Zespół | historia założycieli i kadry kierowniczej, kompetencje techniczne, zależność od osób, formy zatrudnienia | Zespół |
+| Produkt | inwentarz komponentów, dojrzałość, dowody użycia, roadmapa | Produkt i technologia |
+| Architektura | infrastruktura, hosting, separacja klientów, skalowalność, ciągłość działania | Architektura i infrastruktura |
+| Inżynieria | proces wytwórczy, repozytoria, testy, dług techniczny, dokumentacja | Inżynieria oprogramowania |
+| AI | modele, dane treningowe, ewaluacja deklarowanej dokładności, dostawcy LLM, nadzór człowieka | Sztuczna inteligencja |
+| Dane zewnętrzne | dostawcy analityki blockchain, warunki licencji, koszty, zależność | Dane zewnętrzne i licencje |
+| Bezpieczeństwo | SOC 2, testy penetracyjne, rozszerzenie Chrome, łańcuch dowodowy, bezpieczeństwo operacyjne śledczych | Bezpieczeństwo informacji |
+| Prawo i dane osobowe | RODO, szwajcarska ustawa o ochronie danych, AI Act, DORA, status dowodowy raportów | Ochrona danych i regulacje |
+| Własność intelektualna | łańcuch praw do kodu, poprzednik Token Recovery, open source, znaki | Własność intelektualna |
+| Model finansowy | zależność przychodów i marż od technologii, spójność liczb | Technologia a model finansowy |
+| Konkurencja | AI u dostawców analityki, firmy reagowania na incydenty, trwałość przewag | Konkurencja |
+| Rynek | weryfikacja twierdzeń liczbowych z decku i biznesplanu | Weryfikacja twierdzeń rynkowych |
+
+Poza zakresem: wycena, podatki, prawo spółek w części niezwiązanej z IP i zatrudnieniem twórców, zgodność samej inwestycji z warunkami programu FENG.
+
+## Źródła i poziomy dowodu
+
+Podstawą są dwa dokumenty spółki: biznesplan przygotowany przez Invento VC (listopad 2026) i deck inwestorski (czerwiec 2026).[^z1] Każde twierdzenie zestawiono ze źródłami jawnymi: rejestrem handlowym, komunikatami prasowymi, publikacjami partnerów, regulaminami dostawców danych i aktami prawnymi. Wyniki oznaczono jednym z czterech poziomów:
+
+| Poziom | Znaczenie |
+|--------------|---------------------------------------------|
+| P | potwierdzone w źródle niezależnym od spółki |
+| D | deklaracja spółki bez niezależnego potwierdzenia |
+| S | źródła są sprzeczne |
+| N | nie udało się zweryfikować; pozycja trafia do pytań lub listy dokumentów |
+
+Materiał branżowy i komunikaty prasowe traktujemy jako dowód tego, co dany podmiot ogłosił, a nie tego, co zaszło. Profile w agregatorach (CB Insights, Dealroom, The Org) służą jako wskazówki do weryfikacji, nie jako dowód rozstrzygający.
+
+## Metoda oceny
+
+Każdy obszar dostaje ocenę w trzech stopniach:
+
+| Ocena | Znaczenie |
+|---------------|---------------------------------------------|
+| akceptowalne | brak ustaleń, które wpływają na decyzję; ewentualne uwagi trafiają do planu poinwestycyjnego |
+| wymaga wyjaśnienia | ustalenie może zmienić warunki transakcji; rozstrzygnięcie przed podpisaniem lub jako warunek wypłaty |
+| istotne ryzyko | ustalenie podważa tezę inwestycyjną albo wymaga zmiany struktury transakcji |
+
+Oceny w tym raporcie są wstępne, bo oparte na dokumentach i źródłach jawnych. Ocena końcowa wymaga czterech kroków: rozmowy z zespołem (15.12.2026), przeglądu dokumentów z listy żądanych, przeglądu kodu i infrastruktury oraz rozmów referencyjnych z klientami i partnerami.
+
+## Etapy prac
+
+| Etap | Zawartość | Wynik |
+|----------------------|---------------------------------------------|-------------------------------------------|
+| 1. Przegląd dokumentów i OSINT | biznesplan, deck, rejestry, prasa, regulaminy dostawców | niniejszy raport wstępny, pytania, lista dokumentów |
+| 2. Spotkanie z zespołem | wywiady z CEO, COO/CFO, CIO, osobą odpowiedzialną za inżynierię i AI; demonstracja produktów | notatka ze spotkania, aktualizacja rejestru ryzyk |
+| 3. Przegląd dokumentów | umowy, licencje, raport SOC 2, poprzednie DD, polityki | aktualizacja ocen |
+| 4. Przegląd techniczny | repozytoria, architektura, chmura, test ewaluacji CoTrace na zbiorze referencyjnym, przegląd rozszerzenia Chrome | ocena dojrzałości i długu technicznego |
+| 5. Referencje | Cybera, Coinbase (jeżeli możliwe), EY Szwajcaria, Guardia di Finanza, Global Ledger, EMM Legal, kancelarie partnerskie | potwierdzenie przychodów i użycia produktów |
+| 6. Raport końcowy | oceny, warunki zawieszające, zobowiązania poinwestycyjne, KPI drugiej transzy | raport dla komitetu inwestycyjnego |
+
+## Ograniczenia
+
+Raport nie opiera się na kodzie, dokumentacji technicznej, umowach ani danych finansowych innych niż zawarte w biznesplanie. Profile LinkedIn osób z zespołu nie były czytane bezpośrednio; dane o ich historii pochodzą z komunikatów prasowych, stron instytucji i agregatorów. Ustalenia dotyczące licencji dostawców danych opierają się na publicznych wzorcach umów; umowy indywidualne mogą zawierać odstępstwa. Ustalenia prawne mają charakter technicznej identyfikacji ryzyka i wymagają potwierdzenia przez prawnika.
+
+[^z1]: Zob. [@bp2026; @deck2026].

@@ -1,0 +1,245 @@
+# Pytania do zespołu na spotkanie 15.12.2026
+
+Priorytet A: zadać na spotkaniu. Priorytet B: zadać na spotkaniu, jeżeli starczy czasu, w przeciwnym razie przesłać na piśmie po spotkaniu. Kolumna „Do kogo” wskazuje osobę, która powinna odpowiedzieć.
+
+Proponowany porządek (ok. 3 godziny): wprowadzenie i lista uczestników (10 min), demonstracja produktów (45 min), produkt, AI i dane (45 min), bezpieczeństwo i IP (25 min), zespół i historia (25 min), finanse i klienci (20 min), ustalenia końcowe (10 min). Demonstracja na początku, żeby pytania odnosiły się do tego, co pokazano.
+
+Prośba do spółki przed spotkaniem: udział osoby kierującej inżynierią i osoby odpowiedzialnej za AI, konto testowe z danymi przykładowymi, dostęp do ekranu z działającym środowiskiem.
+
+## Otwarcie
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|----------------|-----------------|
+| Q001 | Kto z zespołu odpowiada za technologię i kto podejmuje decyzje o architekturze, wyborze dostawców i wydaniach? Czy ta osoba jest na spotkaniu? | CEO | A |
+| Q002 | Kto przygotował biznesplan dla Invento i kto zatwierdził jego treść po stronie spółki? | CEO | B |
+| Q003 | Czy możemy dostać raport z badania technologicznego z lipca 2026 r. z oceną „HIGH Technical Investment Confidence”? Kto go wykonał, na czyje zlecenie, jaki był zakres i czy autor miał dostęp do kodu? | CEO, COO | A |
+| Q004 | Czy możemy dostać raport z prawnego due diligence z lipca 2026 r.? Kto go wykonał i na czyje zlecenie? | COO | A |
+
+## Demonstracja
+
+| Nr | Prośba | Priorytet |
+|------------|---------------------------------------------|-----------------|
+| Q005 | Zgłoszenie sprawy przez Intake Portal partnera white-label i jej obsługa w Case Management Workspace. Pokazanie separacji danych między partnerami. | A |
+| Q006 | Analiza jednego adresu BTC i jednego ETH w AURA: wyniki co najmniej dwóch dostawców, przykład rozbieżności i sposób jej rozstrzygnięcia. | A |
+| Q007 | Tracker: instalacja, lista uprawnień w manifeście, praca z narzędziami zewnętrznymi, miejsce zapisu wyników. | A |
+| Q008 | CoTrace na sprawie, której nie użyto do trenowania: propozycje kroków, uzasadnienia, ścieżka audytowa. | A |
+| Q009 | Wygenerowanie raportu SoF i raportu dowodowego: szablon, wersjonowanie, podpis, zapis stanu atrybucji. | A |
+| Q010 | Panel administracyjny: role, logi dostępu, retencja, usuwanie danych. | B |
+
+## Spółka, runda i płynność
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|---------------|-----------------|
+| Q011 | Jaki jest stan gotówki na koniec listopada 2026 r. i na ile miesięcy wystarczy bez środków Invento? | COO/CFO | A |
+| Q012 | Deck z 06.2026 podaje rundę 3,0 mln CHF, z czego 1,5 mln „committed”. Biznesplan z 11.2026 podaje rundę 1,5 mln, w scenariuszu 1,085 mln. Które zobowiązania z czerwca wpłynęły, które wycofano i dlaczego? | COO/CFO | A |
+| Q013 | Dlaczego Invento dostaje CLA, a pozostali inwestorzy SAFE? Czy warunki SAFE z 2026 r. (cap, dyskonto) są takie same jak warunki CLA? | COO/CFO | B |
+| Q014 | Jakie są warunki SAFE z 2025 r. (cap, dyskonto, MFN)? Czy 8% VerifyVASP wynika wyłącznie z wpłaty gotówkowej, czy także z umowy handlowej? | COO/CFO | A |
+| Q015 | Deck nazywa rundę 2025 „Seed”, biznesplan „Pre-seed”. Ile dokładnie wpłynęło i od kogo? | COO/CFO | B |
+| Q016 | Czy kapitał zakładowy jest w pełni opłacony? Rejestr podaje 50 tys. CHF wpłaty na 100 tys. | COO/CFO | B |
+| Q017 | Czy spółka planuje powołać dodatkowych członków zarządu lub radę z udziałem inwestorów? | CEO | B |
+| Q018 | Czy sprawozdanie za 2025 r. zostało zatwierdzone? Czy spółka planuje badanie przez biegłego rewidenta? | COO/CFO | B |
+| Q019 | Czy istnieją inne zobowiązania finansowe niż SAFE (pożyczki od założycieli, zaległe wynagrodzenia, zobowiązania wobec Deel)? | COO/CFO | B |
+
+## Historia zespołu
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|----------------|-----------------|
+| Q020 | Jaki był związek założycieli z Token Recovery? Kto jest jej właścicielem? Dlaczego M. Zarakowski i R. Bieda odeszli? | CEO, CIO | A |
+| Q021 | Czy założycieli wiążą zakazy konkurencji, zakaz przejmowania klientów lub zobowiązania poufności wobec Token Recovery, Coinfirm, Lukka lub Bitcoin Association? Prosimy o umowy. | CEO, CIO | A |
+| Q022 | Czy którykolwiek klient, partner (w tym Cybera), narzędzie, baza danych lub kod przeszedł z Token Recovery do Recoveris? | CEO | A |
+| Q023 | Biznesplan opisuje R. Biedę jako współzałożyciela Coinfirm. Źródła publiczne wymieniają innych współzałożycieli. Jaka była rola R. Biedy w Coinfirm i w Lukka, w jakich latach? | CIO | A |
+| Q024 | Czy R. Bieda pełni obecnie rolę w Cybera (Asset Recovery Expert)? Czy otrzymuje od Cybera wynagrodzenie? | CIO | A |
+| Q025 | Agregator CB Insights wymienia „Arbitrade” w historii zatrudnienia M. Zarakowskiego. Czy chodzi o Arbitrade Ltd. (Bermudy)? Jeżeli tak, jaka była rola i okres współpracy? | CEO | A |
+| Q026 | Jakie role i w jakich okresach pełnili M. Zarakowski i P. Prinz w Lisk Foundation i Bitcoin Association? Czy pełnią tam jeszcze jakieś funkcje? | CEO, COO | B |
+| Q027 | Na czym polega rola „Virtual Asset Expert” w OBWE? Czy jest odpłatna? Jak spółka rozdziela szkolenia dla organów ścigania od sprzedaży im usług i oprogramowania? | CEO, CIO | B |
+| Q028 | S. Cinosi: jaka była jej funkcja w Prokuraturze Generalnej Prowincji Buenos Aires i czy jednostka miała charakter krajowy? | CEO | B |
+| Q029 | U. Buonora: w jakich latach i na jakim stanowisku pracował w Guardia di Finanza? Czy ma ograniczenia dotyczące pracy w sprawach, z którymi miał styczność jako funkcjonariusz? | CEO | B |
+| Q030 | Czy któryś z członków zespołu był stroną postępowań karnych, regulacyjnych lub sporów z poprzednimi pracodawcami? | CEO | A |
+
+## Zespół inżynierski
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|-------------|-----------------|
+| Q031 | Prosimy o listę osób w inżynierii i produkcie: imię i nazwisko, rola, staż w spółce, kraj, forma zatrudnienia, technologie. | CEO, inżynieria | A |
+| Q032 | Kto napisał większość obecnego kodu BIMS, AURA, Trackera i CoTrace? Czy w spółce pracują nadal? | inżynieria | A |
+| Q033 | Czy kod tworzył software house lub freelancerzy spoza spółki? Kto i na jakich umowach? | inżynieria | A |
+| Q034 | Biznesplan podaje 6 osób w inżynierii (rozdz. 5.2) i 7 (tabela 1.5), oraz 6 lub 4 śledczych. Jaki jest stan faktyczny? | COO | B |
+| Q035 | Których ról dotyczyła redukcja z 24 do 18 osób w październiku 2026 r.? Czy objęła inżynierię? Czy dostępy tych osób zostały odebrane i kiedy? | COO | A |
+| Q036 | Kto jest „specjalistą od AI” z biznesplanu? Jakie ma doświadczenie w trenowaniu i ewaluacji modeli? | inżynieria | A |
+| Q037 | Jak ma wyglądać zespół w Polsce po inwestycji: role trzech nowych osób, kto nimi kieruje, harmonogram rekrutacji? | CEO | A |
+| Q038 | Czy spółka rozważała zatrudnienie CTO? Jeżeli tak, jaki jest profil, budżet i termin? | CEO | A |
+| Q039 | Jaka część czasu inżynierów idzie na produkt, a jaka na obsługę spraw (skrypty, raporty, integracje jednorazowe)? | inżynieria | B |
+
+## Produkt: BIMS i Intake Portal
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|------------------|-----------------|
+| Q040 | Czy BIMS to własny kod, czy konfiguracja gotowej platformy (CRM, low-code)? Jaki jest stos technologiczny? | inżynieria | A |
+| Q041 | Ilu użytkowników zewnętrznych ma BIMS? Którzy klienci lub partnerzy korzystają z Case Management Workspace? | CIO | A |
+| Q042 | Ile portali partnerskich działa? Czy są to osobne instancje, czy jedna baza z konfiguracją? | inżynieria | A |
+| Q043 | Global Ledger: ok. 400 zgłoszeń w pierwszym miesiącu. Ile z nich zamieniło się w płatne sprawy? Jaka jest umowa z Global Ledger i kto jest właścicielem danych zgłaszających? | CEO | A |
+| Q044 | Jak działa asystent AI w Intake Portal? Czy informuje użytkownika, że rozmawia z AI? Który model, gdzie przetwarzane są dane? | inżynieria | A |
+| Q045 | Jak portal chroni się przed złośliwymi plikami, botami i podszywaniem się pod Recoveris? | inżynieria | B |
+| Q046 | Na czym polega pilotaż BIMS z Guardia di Finanza: zakres, okres, wersja (SaaS czy instalacja lokalna), umowa, rezultaty? | CEO | A |
+| Q047 | Czy BIMS może działać w instalacji lokalnej lub w chmurze suwerennej, czego często wymagają organy ścigania? | inżynieria | B |
+
+## AURA
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|------------------|-----------------|
+| Q048 | Których trzech dostawców integruje AURA? Na jakich licencjach: Recoveris czy klientów? | inżynieria | A |
+| Q049 | Na czym polega „uzgadnianie” wyników: reguły, wagi, model? Jak użytkownik widzi, skąd pochodzi każda informacja? | inżynieria | A |
+| Q050 | Czy dostawcy wiedzą o AURA i zgodzili się na łączenie ich danych? Prosimy o korespondencję lub zgody. | CEO | A |
+| Q051 | Czy AURA przechowuje wyniki dostawców? Jak długo? Czy te dane są używane do trenowania modeli? | inżynieria | A |
+| Q052 | Kto miałby kupować AURA jako produkt i za ile? Czy są rozmowy z klientem? | CEO | B |
+
+## Tracker
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|------------------|-----------------|
+| Q053 | Jaki jest identyfikator rozszerzenia w Chrome Web Store? Czy jest publiczne, niepubliczne czy dystrybuowane poza sklepem? Ile ma instalacji? | inżynieria | A |
+| Q054 | Jakie uprawnienia deklaruje manifest (host permissions, cookies, scripting, tabs)? | inżynieria | A |
+| Q055 | W jaki sposób Tracker pobiera dane z „ponad siedmiu narzędzi”: przez API czy z interfejsów w sesji użytkownika? Czy regulaminy tych narzędzi na to pozwalają? | inżynieria | A |
+| Q056 | Czy Tracker wysyła dane do serwerów Recoveris? Jakie? | inżynieria | A |
+| Q057 | Kto ma dostęp do konta wydawcy rozszerzenia? Czy jest MFA? Jak wygląda proces wydania nowej wersji? | inżynieria | A |
+| Q058 | Którzy czterej klienci zewnętrzni testowali Tracker? Ilu funkcjonariuszy korzysta z darmowych stanowisk? | CIO | B |
+
+## CoTrace i AI
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|--------------|-----------------|
+| Q059 | Czym jest CoTrace technicznie: agent na zewnętrznym modelu, model dostrojony, własne klasyfikatory? Które modele i w jakich wersjach? | inżynieria, AI | A |
+| Q060 | Co oznacza „dokładność 84–95%” z decku? Jakie zadanie, jaki zbiór testowy, ile przypadków, jaki punkt odniesienia? Prosimy o raport z ewaluacji. | AI | A |
+| Q061 | Jaki jest obecny wynik CoTrace na zbiorze testowym? Ile spraw obsłużono z jego udziałem? | AI | A |
+| Q062 | Deck zapowiadał wdrożenie co-pilota w 3Q2026. Co spowodowało opóźnienie? Jaki jest nowy termin i od czego zależy? | CIO, inżynieria | A |
+| Q063 | Na jakich danych trenowano lub dostrajano model? Ile spraw, z jakiego okresu, jak oznaczonych? Kto oznaczał? | AI | A |
+| Q064 | Jaka jest podstawa prawna użycia danych ze spraw (dane klientów, ofiar, wyniki dostawców) do trenowania? Czy umowy z klientami na to pozwalają? Czy jest DPIA? | CEO, AI | A |
+| Q065 | Czy dane spraw trafiają do zewnętrznego dostawcy modelu? Na jakich warunkach (retencja, zakaz trenowania, region)? | inżynieria | A |
+| Q066 | Jak CoTrace zapisuje ścieżkę audytową: prompty, odpowiedzi, użyte dane, decyzję śledczego? | inżynieria | A |
+| Q067 | Jak system chroni się przed wstrzyknięciem poleceń z danych zewnętrznych (dokumenty ofiar, strony WWW, opisy transakcji)? | inżynieria | B |
+| Q068 | Jak spółka zamierza obsłużyć łańcuchy poza BTC i ETH (Tron, Solana, łańcuchy EVM, mosty)? | AI | B |
+| Q069 | Jak spółka ocenia CoTrace wobec Co-Case Agent TRM i agentów Chainalysis, dostępnych w narzędziach, które klienci już mają? Czy robiła porównanie? | CEO, AI | A |
+| Q070 | Czy spółka zgodzi się na test ewaluacyjny na 30–50 zamkniętych sprawach z wynikiem, z wyborem zbioru testowego przez badającego? | CEO | A |
+| Q071 | Jak spółka klasyfikuje CoTrace na gruncie AI Act, gdy jest oferowany organom ścigania? Czy jest plan zgodności na grudzień 2027 r.? | CEO | B |
+| Q072 | Etap 3 decku zakłada „Digital Investigator”. Jak spółka pogodzi autonomię systemu z wymogiem, by raport dowodowy podpisywał człowiek? | CIO | B |
+| Q073 | Ile kosztuje dziś obsługa jednej sprawy przez modele AI (tokeny, infrastruktura)? | inżynieria | B |
+
+## Dane zewnętrzne i licencje
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|------------------|-----------------|
+| Q074 | Z jakimi dostawcami analityki spółka ma umowy? Ile stanowisk, jaki koszt roczny, jaki okres? | COO | A |
+| Q075 | Czy licencje pozwalają przekazywać wyniki klientom (raporty SoF, raporty dla kancelarii) i sądom? | COO | A |
+| Q076 | Biznesplan wymienia „Chainalysis wymagany dla Cybera SOW2”. Co to oznacza dla kosztu i marży tego kontraktu? Czy licencja Chainalysis jest Recoveris czy Cybera? | COO | A |
+| Q077 | Czy którykolwiek dostawca zgłaszał zastrzeżenia do sposobu korzystania z danych? | CEO | A |
+| Q078 | Na jakiej podstawie spółka uczestniczy w sieci VerifyVASP, nie będąc VASP? Jakie dane otrzymuje i czy może ich używać w dochodzeniach dla osób trzecich? | CEO | A |
+| Q079 | Co oznaczają „własne indeksy blockchain” z tabeli ryzyk? Które łańcuchy, jaka infrastruktura, jaki koszt? | inżynieria | B |
+| Q080 | Co się stanie z AURA, Trackerem i usługami, jeżeli Chainalysis lub TRM wypowie licencję? | CEO | B |
+
+## Architektura i infrastruktura
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|-------------|-----------------|
+| Q081 | Jaki jest dostawca chmury i region? Gdzie leżą dane spraw, dokumenty ofiar i kopie zapasowe? | inżynieria | A |
+| Q082 | Prosimy o diagram architektury i przepływu danych. | inżynieria | A |
+| Q083 | Czy środowiska deweloperskie, testowe i produkcyjne są rozdzielone? Kto ma dostęp do produkcji? | inżynieria | A |
+| Q084 | Jak zarządzane są klucze szyfrujące i sekrety (klucze API dostawców i modeli)? | inżynieria | A |
+| Q085 | Jakie są RPO i RTO? Kiedy ostatnio testowano odtworzenie z kopii? | inżynieria | B |
+| Q086 | Czy infrastruktura jest opisana kodem (IaC)? | inżynieria | B |
+| Q087 | Czy klienci mogą korzystać z SSO i MFA? Czy jest API dla instytucji? | inżynieria | B |
+| Q088 | Ile kosztuje miesięcznie infrastruktura, dane i modele AI? | COO, inżynieria | B |
+
+## Inżynieria i jakość kodu
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|------------------|-----------------|
+| Q089 | Gdzie są repozytoria? Czy spółka udostępni dostęp tylko do odczytu do wszystkich repozytoriów i CI/CD na potrzeby przeglądu? | inżynieria | A |
+| Q090 | Czy każda zmiana przechodzi przegląd kodu? Czy gałęzie są chronione? | inżynieria | A |
+| Q091 | Jakie jest pokrycie testami? Czy testy uruchamiają się automatycznie przed wdrożeniem? | inżynieria | B |
+| Q092 | Jak często spółka wdraża zmiany na produkcję? Jak wygląda wycofanie zmiany? | inżynieria | B |
+| Q093 | Czy spółka skanuje zależności, sekrety i licencje open source? Z jakim wynikiem? | inżynieria | B |
+| Q094 | Jaka jest polityka użycia asystentów AI do pisania kodu? | inżynieria | B |
+| Q095 | Jaki jest największy dług techniczny i ile czasu wymaga jego spłata? | inżynieria | B |
+
+## Bezpieczeństwo i SOC 2
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|------------------|-----------------|
+| Q096 | Kto wydał raport SOC 2 Type II? Jaki był okres badania, zakres systemu i czy są wyjątki? Prosimy o raport i list pomostowy. | COO | A |
+| Q097 | Czy spółka korzysta z platformy automatyzacji zgodności (np. Vanta, Drata)? | COO | B |
+| Q098 | Czy wykonano test penetracyjny Intake Portal, BIMS i Trackera? Kiedy, kto, z jakim wynikiem? | inżynieria | A |
+| Q099 | Czy od założenia wystąpił incydent bezpieczeństwa lub naruszenie ochrony danych? | COO | A |
+| Q100 | Jak spółka chroni integralność dowodów (skróty, znaczniki czasu, wersje raportów, zapis stanu atrybucji)? | CIO | A |
+| Q101 | Jakie są procedury bezpieczeństwa operacyjnego śledczych przy kontakcie z infrastrukturą przestępców (np. depozyty testowe w sprawie Zondacrypto)? | CIO | B |
+| Q102 | Czy spółka kiedykolwiek przechowuje kryptoaktywa: odzyskane środki, środki testowe, środki klientów? Kto kontroluje klucze? | CEO | A |
+| Q103 | Czy osoby z dostępem do danych spraw przechodzą weryfikację przeszłości? | COO | B |
+| Q104 | Jakie polisy ma spółka (odpowiedzialność zawodowa, cyber, D&O), na jakie sumy? | COO | A |
+
+## Dane osobowe i regulacje
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|---------------|-----------------|
+| Q105 | Jaka jest podstawa prawna przetwarzania danych dotyczących przestępstw (art. 10 RODO) w państwach, w których spółka działa? Czy jest opinia prawna? | CEO | A |
+| Q106 | Kiedy spółka jest administratorem, a kiedy podmiotem przetwarzającym? Prosimy o wzory umów powierzenia. | CEO | B |
+| Q107 | Czy spółka ma rejestr czynności przetwarzania, DPIA i inspektora ochrony danych lub przedstawiciela w UE? | CEO | B |
+| Q108 | Jak spółka przekazuje dane do USA (Coinbase, organy USA, dostawcy chmury i modeli)? | CEO | B |
+| Q109 | Czy działalność dochodzeniowa wymaga licencji w Szwajcarii, Polsce, Włoszech, Hiszpanii lub Wielkiej Brytanii? Czy spółka je ma? | CEO | A |
+| Q110 | W ilu sprawach raporty lub opinie ekspertów Recoveris przyjęto w sądzie? W jakich państwach? Czy były kwestionowane? | CIO | A |
+| Q111 | Czy wzory umów z bankami są przygotowane na wymagania DORA dla dostawców ICT? | COO | B |
+| Q112 | Czy po publikacjach o Zondacrypto spółka otrzymała pisma przedsądowe, wezwania lub pozwy? Czy publikacje przeszły kontrolę prawną? | CEO | A |
+
+## Własność intelektualna
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|-------------|-----------------|
+| Q113 | Czy wszyscy obecni i byli autorzy kodu, modeli i baz danych podpisali cesje praw na spółkę? Prosimy o komplet. | COO | A |
+| Q114 | Jak umowa z Deel reguluje prawa do utworów pracowników w każdym państwie? | COO | A |
+| Q115 | Jakie postanowienia IP ma umowa z Gora & Partners Ltd? | COO | B |
+| Q116 | Czy w spółce jest kod, narzędzie lub baza danych sprzed 02.06.2025? Skąd pochodzi? | CEO, inżynieria | A |
+| Q117 | Czy nazwy Recoveris, AURA, CoTrace, BIMS są zgłoszone jako znaki towarowe? Na kogo zarejestrowane są domeny? | COO | B |
+
+## Klienci, przychody i referencje
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|---------------|-----------------|
+| Q118 | Kto jest stroną umowy w programie Coinbase: Recoveris z Coinbase, czy Recoveris z Cybera? Prosimy o umowę i SOW. | CEO | A |
+| Q119 | Coinbase publicznie wskazuje zeroShadow jako partnera aftercare. Jaka jest relacja programu Recoveris z programem zeroShadow? Na czym opiera się określenie „pierwszy na świecie”? | CEO | A |
+| Q120 | Czy istnieje kontrakt z OKX? Biznesplan wymienia go w cenniku, a w KPI podaje jednego klienta Aftercare w 2026 r. | CEO | A |
+| Q121 | Jaki jest okres i warunki wypowiedzenia kontraktu z Cybera/Coinbase? Kiedy wygasa? | COO | A |
+| Q122 | Prosimy o przychody miesięczne od 06.2025 r. z podziałem na klientów i linie usług. Deck podaje 1,25 mln USD za 11 miesięcy; jak to się ma do 540,5 tys. CHF za 2025 r. i planu 1,206 mln CHF na 2026 r.? | COO/CFO | A |
+| Q123 | Na jakiej podstawie w decku jest logo UBS, skoro biznesplan pisze o UBS „w ocenie przez EY i PwC”? Jakie relacje stoją za logotypami Upbit, Sygnum, Sky, 1inch, ADI i Frankfurt School? | CEO | A |
+| Q124 | Jaki był udział Recoveris w sprawie Upbit („USD 38M laundering disrupted”)? Kto był klientem i jaki był wynik? | CIO | A |
+| Q125 | Jaki był udział spółki we wspólnym działaniu z US Secret Service opisanym w prasie? | CEO | B |
+| Q126 | Jak wygląda umowa ramowa z EY Szwajcaria? Ile zleceń i za jaką kwotę zrealizowano? | CEO | A |
+| Q127 | Jakie są warunki umowy z BTCS S.A. (prowizja, wyłączność)? Ilu klientów BTCS przekazała? | COO | B |
+| Q128 | Czy możemy porozmawiać z Cybera, EY Szwajcaria, Guardia di Finanza, Global Ledger, EMM Legal i dwiema kancelariami partnerskimi? | CEO | A |
+
+## Model finansowy a technologia
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|------------|-----------------|
+| Q129 | Model zakłada wzrost liczby spraw i raportów na śledczego o 8,2 razy przy produktywności 2,2 razy. Jak spółka wyjaśnia tę różnicę? Która część pracy będzie wykonywana bez udziału śledczego? | COO/CFO, CIO | A |
+| Q130 | Jak powstanie raport SoF w 2030 r. przy 2 488 raportach rocznie i 37 śledczych? Ile minut pracy człowieka zakłada model na raport? | CIO | A |
+| Q131 | Czy spółka mierzy dziś czas pracy na sprawę według typu? Od kiedy? Prosimy o dane. | COO | A |
+| Q132 | Jakie koszty obejmuje koszt wytworzenia przy marży 90,2% w 2030 r.? Gdzie są koszty licencji danych i modeli AI? | COO/CFO | A |
+| Q133 | Dlaczego cena dochodzenia spada z 10 do 4 tys. CHF, a cena raportu SoF rośnie z 18,5 do 20 tys. CHF? | COO/CFO | B |
+| Q134 | Jaki jest plan, jeżeli automatyzacja SoF się nie powiedzie? Jak wtedy wygląda zatrudnienie i marża? | CEO | A |
+
+## Spółka polska i środki Invento
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|---------------|-----------------|
+| Q135 | Kiedy powstanie spółka polska i kto będzie właścicielem IP tworzonego w Polsce? | CEO | A |
+| Q136 | Jak środki trafią z Recoveris AG do spółki polskiej i jak spółka wykaże Invento ich wydatkowanie w Polsce? | COO/CFO | A |
+| Q137 | Czy pięć osób pracujących dziś w Polsce przejdzie do spółki polskiej? Na jakich umowach pracują teraz? | COO | B |
+| Q138 | Czy spółka polska będzie prowadzić czynności dochodzeniowe, czy wyłącznie prace rozwojowe? | CEO | B |
+| Q139 | Jaki jest podział 600 tys. CHF na wynagrodzenia, infrastrukturę, dane i inne koszty? | COO/CFO | A |
+
+## Ustalenia końcowe
+
+| Nr | Prośba | Priorytet |
+|------------|---------------------------------------------|-----------------|
+| Q140 | Termin udostępnienia dokumentów z listy żądanych (dodatek „Lista żądanych dokumentów i dostępów”). | A |
+| Q141 | Zgoda na przegląd kodu i test ewaluacyjny CoTrace; termin i forma dostępu. | A |
+| Q142 | Zgoda na rozmowy referencyjne i kontakty do osób. | A |
+| Q143 | Osoba kontaktowa po stronie spółki dla TDD. | A |

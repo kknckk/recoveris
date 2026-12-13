@@ -1,0 +1,16 @@
+---
+title: "Recoveris AG: pytania do zespołu"
+subtitle: "Techniczne due diligence. Spotkanie 15.12.2026"
+author: "Opracowanie robocze dla Invento F2"
+date: "2026-12-13"
+lang: pl
+language: ../tdd/_language_pl.yml
+format:
+  docx:
+    toc: false
+    number-sections: false
+---
+
+Lista pytań pochodzi z raportu wstępnego TDD (dodatek „Pytania do zespołu”). Uzasadnienie każdego pytania jest w odpowiednim rozdziale raportu.
+
+{{< include ../tdd/chapters/90_pytania.qmd >}}

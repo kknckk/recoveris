@@ -1,0 +1,127 @@
+# Zespół
+
+Ocena wstępna: **istotne ryzyko** (brak lidera technologii; rozbieżności w opisie historii zespołu).
+
+## Kadra kierownicza według dokumentów spółki
+
+| Osoba | Funkcja (BP) | Funkcja (deck) | Udział | Rezydencja | Forma współpracy |
+|---------------|--------------------------|---------------|------------|--------------|--------------|
+| Marcin Witold Zarakowski | CEO, jedyny członek zarządu | Co-founder, CEO | 38,25% | Szwajcaria | brak danych |
+| Roman Bieda | Chief Intelligence Officer | Co-founder, Head of Product | 32,25% | Polska | brak danych |
+| Patrick Prinz | COO/CFO | Co-founder, COO/CFO | 29,50% | Szwajcaria | brak danych |
+| Aleksander Góra | Chief Business Officer | brak | 0,9% phantom shares dla Gora & Partners Ltd | Wielka Brytania | usługi przez Gora & Partners Ltd |
+| Sol Cinosi | Chief Government and Corporate Affairs Officer | brak | 0% | Hiszpania | brak danych |
+| Umberto Buonora | Head of Investigations | brak | 0% | Włochy | brak danych |
+
+Biznesplan deklaruje dla wszystkich sześciu osób 100% czasu pracy w Recoveris i brak konfliktów interesów.[^t1] Żadna z tych osób nie pełni funkcji CTO ani kierownika inżynierii. Biznesplan wskazuje, że „za obszar technologiczny odpowiada współzałożyciel Coinfirm”, czyli R. Bieda.
+
+## Historia zawodowa: deklaracje a źródła
+
+### Marcin Zarakowski
+
+| Deklaracja | Źródło deklaracji | Ustalenie | Poziom |
+|---------------------------------------------|--------------|---------------------------------------------|--------------|
+| adwokat (attorney-at-law) | deck, BP | komunikaty Token Recovery opisują go jako attorney-at-law;[^t2] wpisu na listę adwokatów nie sprawdzono | D |
+| zbudował firmę doradczą w odzyskiwaniu aktywów cyfrowych | deck | CEO Token Recovery (Zug) w 2024 r.;[^t3] spółka działa dalej, w profilu CB Insights jako były CEO[^t4] | P |
+| stanowiska kierownicze w dwóch fundacjach blockchain layer-1 w Zugu | deck, BP | legal counsel Lisk Foundation;[^t5] od 04.2021 wewnętrzny radca prawny i manager ds. polityki publicznej Bitcoin Association (stowarzyszenie promujące Bitcoin SV, nie fundacja);[^t6] obie funkcje prawnicze, nie zarządcze | P |
+| EMBA, University of Cambridge | deck, BP | nie sprawdzono | N |
+| ekspert ds. aktywów wirtualnych OBWE | deck, BP | brak wzmianki na stronach OBWE; zespół Recoveris prowadzi szkolenia na wydarzeniach OBWE | N |
+| udział w EU Blockchain Observatory and Forum, Digital Asset Task Force GCFFC, współprzewodniczący grupy roboczej ds. prywatności INATBA | komunikaty prasowe | wskazane w komunikatach Bitcoin Association i Token Recovery[^t7] | D |
+| historia zatrudnienia: BSV Association, Lisk, Patpol, Magnusson Law, DLA Piper, Arbitrade | CB Insights | agregator; nazwa „Arbitrade” jest zbieżna z nazwą spółki, wobec której SEC wniosła w 2022 r. pozew dotyczący schematu pump-and-dump z lat 2018–2019;[^t8] nie wiadomo, czy chodzi o ten sam podmiot i jaka była rola; do wyjaśnienia | N |
+
+### Roman Bieda
+
+| Deklaracja | Źródło deklaracji | Ustalenie | Poziom |
+|---------------------------------------------|-----------------|---------------------------------------------|--------------|
+| współzałożyciel Coinfirm, współautor jednego z pierwszych narzędzi analityki blockchain | BP | źródła publiczne wymieniają jako współzałożycieli Coinfirm P. Kuskowskiego, P. Aleksandra, J. Fijołka i G. Blaisdella;[^t9] R. Bieda występuje w materiałach Coinfirm jako Head of Fraud Investigation[^t10] | S |
+| Head of Asset Tracking and Investigations w Lukka i Coinfirm | deck | spójne z przejęciem Coinfirm przez Lukka w maju 2024 r.;[^t11] tytułu nie potwierdzono | D |
+| kierował rozwojem produktu u dużego dostawcy analityki danych | deck | brak potwierdzenia; materiały Coinfirm przypisują rozwój produktu innej osobie (Head of Product Development) | N |
+| globalny ekspert OBWE ds. aktywów wirtualnych; szkoli Interpol i Europol | deck, BP | agregator The Org podaje „Lead Virtual Asset Expert” przy OBWE[^t12] | D |
+| ekspert w sądzie federalnym USA; certyfikat MIT | materiały Coinfirm | deklaracja w materiałach poprzedniego pracodawcy | D |
+| Head of Investigations w Token Recovery | komunikat 12.2024 | potwierdzone | P |
+| Asset Recovery Expert w CYBERA | The Org | Cybera jest dziś głównym klientem Recoveris; jeżeli rola trwa, jest to konflikt interesów; do wyjaśnienia | D |
+| wykształcenie: magister ekonomii, licencjat z rachunkowości i controllingu (UEK Kraków); wykładowca SGH | The Org | nie sprawdzono w uczelniach | D |
+
+Profil R. Biedy to śledczy i ekspert od metodyki dochodzeń. Żadne źródło nie wskazuje na doświadczenie w kierowaniu zespołem programistów, architekturze systemów lub uczeniu maszynowym.
+
+### Patrick Prinz
+
+| Deklaracja | Źródło deklaracji | Ustalenie | Poziom |
+|---------------------------------------------|--------------|---------------------------------------------|--------------|
+| bankowość korporacyjna i inwestycyjna w Citi; doradztwo strategiczne w PwC Strategy& | deck | komunikat z 2020 r. wymienia Deutsche Bank i Citi oraz pracę konsultanta strategicznego dla banków[^t13] | P |
+| prowadził fundusz VC rodzinnego biura inwestycyjnego | deck | komunikat z 2020 r.: „senior investment advisor for a global asset management group”; inny opis funkcji | S |
+| zbudował i prowadził fundację layer-1 w Zugu | deck | od 07.2020 Europe and Operations Manager, następnie Managing Director w Bitcoin Association (stowarzyszenie, nie fundacja)[^t14] | P |
+| CFA | BP | używa tytułu w publikacjach;[^t15] w rejestrze CFA Institute nie sprawdzono | D |
+| założył społeczność fitness w Zurychu i fintech w Ugandzie | deck | nie sprawdzono | N |
+
+### Pozostałe osoby kluczowe
+
+| Osoba | Deklaracja | Ustalenie | Poziom |
+|---------------|---------------------------------------------|-----------------------------------|--------------|
+| Sol Cinosi | była prokurator w Argentynie; tworzyła krajową jednostkę ds. przestępczości kryptowalutowej | María Sol Cinosi występuje w komunikatach Prokuratury Generalnej Prowincji Buenos Aires jako członkini zespołu śledczych ds. kryptoaktywów, który wspierała w operacjach z 2024 r.;[^t16] strona Recoveris pisze o „Buenos Aires Public Prosecutor's Office”;[^t17] funkcja prokuratora i charakter krajowy jednostki nie są potwierdzone | S |
+| Umberto Buonora | były szef sekcji dochodzeń kryptowalutowych Guardia di Finanza | brak źródeł jawnych | N |
+| Aleksander Góra | Product Director i Business Unit Lead w spółkach enterprise blockchain | brak źródeł jawnych; świadczy usługi przez własną spółkę | N |
+| Frederic Buret | Blockchain Investigations Manager | kontakt sieci ICC FraudNet[^t18] | P |
+| Dominik Konopacki | analityk dochodzeń on-chain | autor analizy Zondacrypto w mediach[^t19] | P |
+
+## Zespół inżynierski
+
+Biznesplan podaje 6 osób w produkcie i inżynierii, w tym „specjalistę od sztucznej inteligencji” i „osobę prowadzącą linię produktową”, a tabela zatrudnienia na 2026 r. podaje 7. Pięć osób pracuje w Polsce. Dokumenty nie podają nazwisk, stanowisk, stażu, technologii ani tego, kto zatwierdza zmiany w kodzie i odpowiada za bezpieczeństwo. W źródłach jawnych nie znaleziono osób przedstawiających się jako inżynierowie Recoveris.
+
+Dla spółki, której tezą jest „AI-native investigations”, brak wskazanego lidera technologii jest ustaleniem kluczowym. Środki Invento mają sfinansować trzech nowych specjalistów w Polsce; nie wiadomo, kto będzie nimi kierował.
+
+## Liczebność i zmiany
+
+| Źródło | Stan zespołu |
+|--------------|----------------------------------|
+| Seedtable, 09.2025 | 6 pracowników[^t22] |
+| finews, 09.2025 | około 11 śledczych[^t20] |
+| deck, 06.2026 | 24 osoby |
+| BP, 11.2026 | 18 osób po reorganizacji z 10.2026 |
+| BP, rozdz. 5.2 | 6 inżynieria i produkt, 6 śledczych, 6 zarząd i operacje |
+| BP, tabela 1.5 | 4 śledczych, 7 inżynieria i produkt, 2 sprzedaż i operacje, 5 zarząd |
+
+Liczby są niespójne co do podziału ról (4 czy 6 śledczych). Redukcja o jedną czwartą zbiega się z wyczerpywaniem się gotówki wskazanym w decku. Należy ustalić, których ról dotyczyła i czy objęła inżynierię.
+
+## Formy zatrudnienia i ryzyka kadrowe
+
+- Do lipca 2026 r. część zespołu pracowała jako samozatrudnieni kontraktorzy, a prawne due diligence wskazało ryzyko błędnej kwalifikacji. Od lipca część osób zatrudnia Deel jako EOR.[^t21] Dla TDD oznacza to, że utwory stworzone przez kontraktorów przed lipcem 2026 r. mogą nie należeć do spółki bez odrębnych cesji.
+- A. Góra działa przez Gora & Partners Ltd, której przyznano 0,9% phantom shares, choć biznesplan opisuje program motywacyjny jako „planowany”.
+- Członkowie kadry mieszkają w pięciu państwach (Szwajcaria, Polska, Hiszpania, Włochy, Wielka Brytania). Każde ma inne zasady dotyczące praw do utworów pracowniczych.
+
+## Konflikty interesów i zobowiązania wobec poprzednich pracodawców
+
+| Relacja | Opis | Do ustalenia |
+|-------------------------|---------------------------------------------|---------------------------------------------|
+| R. Bieda – Cybera | rola Asset Recovery Expert w Cybera; Cybera jest klientem Recoveris | czy rola trwa; czy Bieda otrzymuje wynagrodzenie od Cybera; kto negocjował umowy |
+| M. Zarakowski, R. Bieda – Token Recovery | poprzednie funkcje kierownicze w firmie o tym samym profilu | zakazy konkurencji, zakaz przejmowania klientów, prawa do narzędzi i danych |
+| R. Bieda – Coinfirm/Lukka | wiedza o metodyce i bazach Coinfirm | klauzule poufności i zakazu konkurencji; brak użycia danych Coinfirm w AURA i CoTrace |
+| członkowie zespołu – OBWE, organy ścigania | szkolenia dla organów ścigania przy jednoczesnej sprzedaży usług i oprogramowania tym organom | zasady unikania konfliktu w umowach z OBWE i w zamówieniach publicznych |
+| VerifyVASP, BTCS | inwestorzy, którzy są jednocześnie partnerami handlowymi | warunki umów handlowych z inwestorami |
+
+## Wzorzec w deklaracjach
+
+W kilku miejscach biznesplan opisuje osiągnięcia mocniej niż źródła jawne: współzałożenie Coinfirm, krajowa jednostka w Argentynie, „pierwszy na świecie” program z Coinbase (zob. rozdział o produkcie), „fundacje” zamiast stowarzyszenia. Pojedynczo są to różnice w opisie. Łącznie obniżają wagę dowodową pozostałych deklaracji, które nie mają niezależnego potwierdzenia, w tym deklaracji technicznych. Dlatego w kolejnych rozdziałach deklaracje spółki traktujemy jako hipotezy do sprawdzenia.
+
+[^t1]: Zob. [@bp2026, rozdz. 5.1].
+[^t2]: Zob. [@prn_tr_cybera2024].
+[^t3]: Zob. [@prn_tr_launch2024; @prn_tr_cybera2024].
+[^t4]: Zob. [@cbi_tokenrecovery].
+[^t5]: Zob. [@lisk_zarakowski].
+[^t6]: Zob. [@prn_zarakowski2021].
+[^t7]: Zob. [@prn_zarakowski2021; @prn_tr_cybera2024].
+[^t8]: Zob. [@cbi_tokenrecovery; @sec_arbitrade]. Zbieżność nazwy nie przesądza o związku z podmiotami objętymi pozwem.
+[^t9]: Zob. [@cryptoslate_coinfirm; @dealroom_coinfirm].
+[^t10]: Zob. [@coinfirm_webinar].
+[^t11]: Zob. [@mergr_lukka].
+[^t12]: Zob. [@theorg_bieda].
+[^t13]: Zob. [@prn_prinz2020].
+[^t14]: Zob. [@prn_prinz2020; @ffnews_prinz].
+[^t15]: Zob. [@fs_prinz].
+[^t16]: Zob. [@mpba_cinosi_2024; @mpba_cinosi_b].
+[^t17]: Zob. [@recoveris_www].
+[^t18]: Zob. [@iccfraudnet_recoveris].
+[^t19]: Zob. [@comparic_zonda].
+[^t20]: Zob. [@finews_secret2025].
+[^t21]: Zob. [@bp2026, rozdz. 5.2 i „Kluczowe ryzyka”].
+[^t22]: Zob. [@seedtable_recoveris].

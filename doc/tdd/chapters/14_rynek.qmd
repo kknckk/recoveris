@@ -1,0 +1,23 @@
+# Weryfikacja twierdzeń rynkowych
+
+Rozdział ma znaczenie pomocnicze: dane rynkowe nie są przedmiotem TDD, ale ich jakość pokazuje staranność dokumentów spółki.
+
+| Twierdzenie | Źródło spółki | Ustalenie | Poziom |
+|---------------------------------------------|------------|-------------------------------------|--------------|
+| adresy powiązane z nielegalną działalnością otrzymały co najmniej 154 mld USD w 2025 r., wzrost o 162% | BP 4.1, deck s. 4 | zgodne z raportem Chainalysis; Chainalysis zaznacza, że to dolna granica, a wzrost wynika głównie z przepływów do podmiotów objętych sankcjami[^rr1] | P |
+| FBI IC3: 181 565 skarg związanych z kryptowalutami w 2025 r., straty 11,37 mld USD, 18 589 ofiar ze stratą powyżej 100 tys. USD | BP 4.1 | zgodne z raportem IC3 za 2025 r.[^rr2] | P |
+| 331 autoryzowanych CASP w rejestrze ESMA (08.2026) | BP 3.2, 4.1 | ESMA podała 335 CASP na 21.08.2026 r.[^rr3] | P |
+| wzrost oszustw z użyciem AI o 500% r/r | deck s. 4 | zgodne z raportem TRM za 2025 r. (wzrost o około 500%)[^rr4] | P |
+| tylko poniżej 15% ofiar zgłasza sprawy organom ścigania | BP 3.2, 4.1 | brak źródła w BP | N |
+| 30% dorosłych w USA posiada kryptowaluty (2026) | deck s. 2 | źródło niewskazane precyzyjnie | N |
+| 33 bln USD wolumenu rozliczeń stablecoinów w 2025 r., wzrost o 72% | deck s. 2 | nie sprawdzono | N |
+| 4,7 mln SAR w USA w 2024 r., średnio 21 godzin; 71 tys. wniosków organów ścigania do Binance w 12 miesięcy | deck s. 4 | nie sprawdzono | N |
+| Chainalysis ma ponad 1 500 klientów | BP 4.1 | nie sprawdzono | N |
+| „każde twierdzenie oparte na danych zewnętrznych zweryfikowano w minimum 3 niezależnych źródłach” | BP 7 | część źródeł z listy to przedruki tego samego raportu Chainalysis lub serwisy wtórne | S |
+
+Twierdzenia rynkowe, które sprawdzono, są prawdziwe. Wielkość rynku nie jest ograniczeniem tezy inwestycyjnej. Ograniczeniem jest zdolność spółki do obsłużenia tego rynku technologią przy marżach z planu.
+
+[^rr1]: Zob. [@theblock_chainalysis2026].
+[^rr2]: Zob. [@theblock_ic3_2026].
+[^rr3]: Zob. [@esma_fsc2026].
+[^rr4]: Zob. [@trm_march2026].

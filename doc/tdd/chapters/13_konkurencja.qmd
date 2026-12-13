@@ -1,0 +1,46 @@
+# Konkurencja i trwałość przewag technologicznych
+
+Ocena wstępna: **istotne ryzyko**.
+
+## Zmiana na rynku w 2026 roku
+
+W marcu 2026 r. dwaj najwięksi dostawcy analityki blockchain wprowadzili agentów AI do dochodzeń. TRM Labs udostępnił 25.03.2026 r. Co-Case Agent wszystkim klientom TRM Forensics, w tym organom ścigania i instytucjom finansowym.[^k1] Chainalysis ogłosił 31.03.2026 r. agentów opartych na ponad 10 milionach dochodzeń prowadzonych w Reactor, z wdrożeniem od lata 2026 r.[^k2] Według doniesień branżowych Chainalysis przygotowuje też osobną przestrzeń roboczą AI z pełnym wdrożeniem w styczniu 2027 r. (źródło wtórne).[^k3] TRM Labs pozyskał 70 mln USD w rundzie Series C przy wycenie 1 mld USD na rozwój agentów AI w dochodzeniach i compliance.[^k4]
+
+Deck Recoveris z czerwca 2026 r. przedstawia „agentic investigations” jako tezę firmy, ale nie odnosi się do tych premier.
+
+## Mapa konkurentów
+
+| Podmiot | Kategoria | Relacja z Recoveris | Znaczenie |
+|----------------|-----------------------------|--------------------------|---------------------------------------------|
+| Chainalysis | dane, narzędzia, agenci AI | dostawca danych; inwestor strategiczny VerifyVASP | konkurent dla CoTrace i AURA; licencjodawca, który może ograniczyć dostęp |
+| TRM Labs | dane, narzędzia, agent Co-Case | prawdopodobnie dostawca | jak wyżej |
+| Elliptic, Crystal, Merkle Science | dane i narzędzia | dostawcy | jak wyżej, w mniejszej skali |
+| zeroShadow | incident response, aftercare, monitoring | partner aftercare Coinbase[^k5] | bezpośredni konkurent w linii Aftercare; zespół z byłych śledczych Chainalysis[^k6] |
+| Token Recovery | odzyskiwanie aktywów | poprzednia firma CEO i CIO | bezpośredni konkurent z Zugu |
+| Global Ledger | analityka i dochodzenia | partner Intake Portal | partner i potencjalny konkurent |
+| Cybera | obsługa ofiar, wymiana danych | klient lub pośrednik | kontroluje dostęp do Coinbase |
+| firmy Wielkiej Czwórki, kancelarie, firmy dochodzeniowe | usługi forensic i SoF | partnerzy kanałowi (EY) | mogą budować własne zespoły na narzędziach dostawców z agentami AI |
+
+## Ocena „Triple MOAT” z decku
+
+| Element przewagi | Ocena | Uzasadnienie |
+|-----------------------|----------------|---------------------------------------------|
+| „Unmatched Case Volume” | słaba | 55 dochodzeń w planie 2026 r. wobec ponad 10 mln dochodzeń w Reactor; przewaga może dotyczyć tylko jakości oznaczeń zamkniętych spraw, której nie wykazano |
+| „Rare Domain Expertise” | realna, ale nieskalowalna | opiera się na kilku osobach i ich sieci kontaktów z organami ścigania; trudna do przeniesienia na produkt i podatna na odejścia |
+| „Data and Tool agnostic” | krucha | zależy od zgody dostawców danych na łączenie ich danych; dostawcy rozwijają własne agenty i mogą uznać orkiestrację za konkurencję (rozdział o danych zewnętrznych) |
+
+Trwała przewaga Recoveris może leżeć gdzie indziej niż w decku: w procesie operacyjnym dla banków (raporty SoF przyjmowane przez działy compliance), w relacjach z organami ścigania i w kanale kancelarii. Są to przewagi usługowe. Uzasadniają wycenę firmy usługowej, nie spółki AI.
+
+## Pytania strategiczne
+
+- Co CoTrace robi lepiej niż Co-Case Agent TRM i agenci Chainalysis dostępni w narzędziach, za które klienci już płacą?
+- Czy spółka testowała CoTrace na tych samych sprawach co narzędzia dostawców? Z jakim wynikiem?
+- Jak spółka zareaguje, jeżeli dostawca odmówi zgody na AURA lub wypowie licencję?
+- Dlaczego bank lub giełda ma kupić BIMS zamiast dodać agenta AI do narzędzia, które już ma?
+
+[^k1]: Zob. [@trm_cocase2026].
+[^k2]: Zob. [@theblock_chainalysis_agents; @cfi_chainalysis_agents].
+[^k3]: Zob. [@kucoin_chain].
+[^k4]: Zob. [@bis_trm_seriesc].
+[^k5]: Zob. [@coinbase_zeroshadow].
+[^k6]: Zob. [@sci_ir2026].

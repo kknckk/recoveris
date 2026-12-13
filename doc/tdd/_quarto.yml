@@ -1,0 +1,65 @@
+project:
+  type: book
+  output-dir: ../_output/tdd
+
+# Budowanie: ../build.sh  (DOCX z obróbką końcową; HTML do kontroli cytowań)
+book:
+  title: "Recoveris AG"
+  subtitle: "Techniczne badanie due diligence. Raport wstępny przed spotkaniem z zespołem"
+  author: "Opracowanie robocze dla Invento F2"
+  date: "2026-12-13"
+  output-file: "Recoveris_TDD"
+
+  chapters:
+    - index.qmd
+    - chapters/01_zakres.qmd
+    - chapters/02_spolka.qmd
+    - chapters/03_zespol.qmd
+    - chapters/04_produkt.qmd
+    - chapters/05_architektura.qmd
+    - chapters/06_inzynieria.qmd
+    - chapters/07_ai.qmd
+    - chapters/08_dane.qmd
+    - chapters/09_bezpieczenstwo.qmd
+    - chapters/10_prawo.qmd
+    - chapters/11_ip.qmd
+    - chapters/12_model.qmd
+    - chapters/13_konkurencja.qmd
+    - chapters/14_rynek.qmd
+    - chapters/15_ryzyka.qmd
+    - chapters/16_wnioski.qmd
+
+  appendices:
+    - chapters/90_pytania.qmd
+    - chapters/91_dokumenty.qmd
+    - chapters/92_rozbieznosci.qmd
+    - chapters/93_zrodla.qmd
+
+lang: pl
+language: _language_pl.yml
+
+crossref:
+  chapters: true
+  appendix-title: " "
+  appendix-delim: "."
+
+bibliography: ../assets/references.bib
+csl: ../assets/chicago-note-bibliography.csl
+citeproc: true
+link-citations: true
+notes-after-punctuation: false
+
+format:
+  docx:
+    toc: false          # spis treści wstawia ../scripts/postprocess_docx.py (bez pól Worda)
+    number-sections: false
+    lang: pl
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    lang: pl
+
+execute:
+  echo: false
+  warning: false

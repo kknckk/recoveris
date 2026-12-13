@@ -1,0 +1,60 @@
+# Technologia a model finansowy
+
+Ocena wstępna: **istotne ryzyko**.
+
+Ten rozdział nie ocenia wyceny. Sprawdza, ile z prognozy finansowej zależy od technologii i czy liczby są ze sobą spójne. Przeliczenia: `analysis/model_check.py`, wynik w `analysis/model_check_wynik.md`.
+
+## Spójność arytmetyczna
+
+Linie przychodów uzgadniają się z rachunkiem wyników:
+
+| Rok | Składniki | Suma |
+|------------|---------------------------------------------|----------------------------|
+| 2026 | 55 dochodzeń po 10 tys. CHF + 8 raportów SoF po 18,5 tys. CHF + Aftercare 508 tys. CHF | 1 206 tys. CHF, zgodnie z P&L |
+| 2030 | dochodzenia 9,14 mln + SoF 54,63 mln + Aftercare 12,96 mln + SaaS 3,45 mln CHF | 80,18 mln CHF, zgodnie z P&L |
+
+Z uzgodnienia wynikają założenia, których biznesplan nie opisuje wprost: cena raportu SoF rośnie z 18,5 do 20 tys. CHF, cena dochodzenia spada z 10 do 4 tys. CHF, a czterech klientów IR/Aftercare przynosi średnio 720 tys. CHF rocznie każdy. Obliczenia MOIC i IRR w biznesplanie są arytmetycznie poprawne.
+
+## Zależność od automatyzacji
+
+| Rok | Przychód na FTE (tys. CHF) | Sprawy i raporty na śledczego | Koszt wytworzenia na śledczego (tys. CHF) |
+|------------|------------|-------------|---------------|
+| 2026 | 67 | 15,8 | 155 |
+| 2027 | 153 | 37,0 | 201 |
+| 2028 | 293 | 55,5 | 247 |
+| 2029 | 637 | 98,0 | 214 |
+| 2030 | 1 114 | 129,0 | 212 |
+
+Liczba spraw i raportów na jednego śledczego rośnie w planie 8,2 razy, a deklarowana produktywność 2,2 razy. Przy produktywności 2,2 razy obsłużenie planowanego wolumenu w 2030 r. wymagałoby około 138 śledczych zamiast 37. Brakujące około 73% pracy musi wykonać oprogramowanie bez udziału śledczego w dzisiejszym wymiarze. Oznacza to, że większość raportów SoF w 2030 r. musiałaby powstawać prawie automatycznie, z krótką kontrolą człowieka. Takiego rozwiązania nie ma dziś nawet w wersji alfa: CoTrace obsługuje dochodzenia na BTC i ETH, a o automatyzacji SoF dokumenty nie mówią nic konkretnego.
+
+Przychód na pracownika rośnie z 67 tys. CHF w 2026 r. do 1,1 mln CHF w 2030 r., czyli 16,6 razy. Marża brutto 90,2% i marża EBITDA 80,5% są poziomami spotykanymi w spółkach oprogramowania, a nie w usługach opartych na pracy ekspertów, którymi Recoveris pozostaje według własnego planu (95,7% przychodu z usług).
+
+## Wrażliwość scenariuszy wyjścia na marżę
+
+Scenariusz bazowy (10x MOIC) wymaga EBITDA 23,5 mln CHF w 2030 r., co biznesplan przedstawia jako 36% prognozy. Wymagany przychód zależy jednak od marży, którą spółka faktycznie osiągnie:
+
+| Marża EBITDA | Przychód potrzebny w scenariuszu bazowym (mln CHF) | Przychód potrzebny w scenariuszu ambitnym (mln CHF) |
+|------------|---------------|---------------|
+| 15% (firma usługowa) | 156,7 | 235,3 |
+| 25% | 94,0 | 141,2 |
+| 40% | 58,8 | 88,2 |
+| 80,5% (plan) | 29,2 | 43,9 |
+
+Jeżeli automatyzacja nie zadziała i spółka pozostanie rentowną firmą usługową (scenariusz „downside” w biznesplanie), scenariusz bazowy wymaga przychodu wyższego niż cała prognoza na 2030 r. Teza zwrotu zależy więc przede wszystkim od technologii, a nie od wolumenu sprzedaży.
+
+## Deck a biznesplan: przychód 2026
+
+Deck podaje przychód 1,25 mln USD za pierwsze 11 miesięcy (czerwiec 2025–kwiecień 2026). Po przeliczeniu kursem z samego decku (1,025 mln CHF = 1,3 mln USD) daje to około 986 tys. CHF. Po odjęciu 540,5 tys. CHF za 2025 r. na styczeń–kwiecień 2026 r. przypada około 445 tys. CHF, czyli 111 tys. CHF miesięcznie. Do planu 1 206 tys. CHF na 2026 r. brakuje 761 tys. CHF na osiem miesięcy, czyli 95 tys. CHF miesięcznie. Plan na 2026 r. zakłada więc spadek miesięcznego przychodu w drugiej połowie roku albo deck i biznesplan liczą przychód różnie (np. zafakturowany i rozpoznany). Należy otrzymać przychody miesięczne od czerwca 2025 r. z podziałem na klientów.
+
+## Płynność
+
+Na początku 2026 r. spółka miała 852 tys. CHF gotówki, a plan zakłada EBITDA -1 153 tys. CHF w 2026 r., czyli średnio około 96 tys. CHF ubytku miesięcznie. Bez nowego finansowania gotówka wystarczała na około 9 miesięcy, do września 2026 r., co zgadza się z deckiem („secure run-rate until end of August 2026”). Bez rundy koniec 2026 r. przyniósłby saldo -301 tys. CHF. W lipcu 2026 r. BTCS wpłaciła 100 tys. CHF w formie SAFE; w październiku zespół zmniejszono o sześć osób.
+
+Biznesplan zakłada wpływ 1 085 tys. CHF w 2026 r. Pierwsza transza Invento stanowi 55% tej kwoty, a ma być wydana w Polsce na rozwój technologii. Jeżeli spółka potrzebuje tych środków na bieżącą działalność w Szwajcarii, wymóg wydatkowania w Polsce i potrzeby płynnościowe wchodzą w konflikt. Należy otrzymać wyciągi bankowe na koniec listopada 2026 r. i prognozę przepływów miesięcznych na 2027 r.
+
+## Koncentracja przychodów
+
+Według decku Coinbase przynosi 480 tys. USD rocznie, czyli około 378 tys. CHF i 31% planu na 2026 r. Linia Aftercare (wg biznesplanu z jednym klientem w 2026 r.) to 508 tys. CHF, czyli 42% planu. Biznesplan sam ocenia koncentrację jako ryzyko wysokie i łączy ją z Cybera.[^m1] Jeżeli Recoveris jest podwykonawcą Cybera, ryzyko obejmuje dwóch kontrahentów naraz: Cybera, która może zmienić dostawcę, i Coinbase, która ma też innego partnera aftercare.[^m2]
+
+[^m1]: Zob. [@bp2026, rozdz. 2.4].
+[^m2]: Zob. [@coinbase_zeroshadow].

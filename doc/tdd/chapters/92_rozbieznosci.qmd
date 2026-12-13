@@ -1,0 +1,29 @@
+# Rejestr rozbieżności między źródłami
+
+| Nr | Przedmiot | Źródło A | Źródło B | Znaczenie |
+|------------|-------------------|-------------------------------------------|---------------------------------------------|-------------------------|
+| X01 | wielkość zespołu | deck 06.2026: 24 osoby | BP 11.2026: 18 osób po reorganizacji | redukcja o 25%; zakres nieopisany |
+| X02 | podział ról | BP 5.2: 6 inżynieria, 6 śledczy, 6 zarząd i operacje | BP 1.5: 7 inżynieria, 4 śledczy, 2 sprzedaż, 5 zarząd | niespójność wewnątrz BP |
+| X03 | nazwa rundy 2025 | deck: Seed, 1,3 mln USD | BP: Pre-seed, 1,025 mln CHF | nazewnictwo; kwota spójna |
+| X04 | obecna runda | deck: Bridge to Series A, 3,0 mln CHF, 1,5 mln committed | BP: Seed, 1,5 mln CHF, w scenariuszu 1,085 mln | cel zmniejszony o połowę |
+| X05 | instrument | deck: SAFE | BP: CLA dla Invento | różne instrumenty w jednej rundzie |
+| X06 | nagłówek BP | „CHF 1 00 000 – CHF 1 50 000” | treść: 1,0–1,5 mln CHF | błąd redakcyjny |
+| X07 | rola R. Biedy | deck: Head of Product | BP: Chief Intelligence Officer; „odpowiada za obszar technologiczny” | brak jasnej odpowiedzialności za technologię |
+| X08 | R. Bieda w Coinfirm | BP: współzałożyciel | źródła publiczne: Head of Fraud Investigation; inni współzałożyciele | wiarygodność deklaracji |
+| X09 | poprzednie organizacje CEO i COO | deck: „layer-1 blockchain foundations” | źródła: Lisk Foundation; Bitcoin Association (stowarzyszenie) | precyzja opisu |
+| X10 | P. Prinz przed 2020 r. | deck: prowadził fundusz VC rodzinnego biura | komunikat 2020: senior investment advisor w grupie zarządzającej aktywami | różnica opisu |
+| X11 | S. Cinosi | BP: była prokurator, tworzyła krajową jednostkę | źródła: członkini zespołu śledczych ds. kryptoaktywów prokuratury prowincji Buenos Aires | zakres funkcji |
+| X12 | program Coinbase | BP: „pierwszy na świecie”, realizowany wspólnie z Coinbase | Coinbase: partnerem aftercare jest zeroShadow; BP: „Cybera (Coinbase)” | rola Recoveris i bezpośredniość relacji |
+| X13 | klienci Aftercare 2026 | BP 3.4: kontrakty Coinbase i OKX | BP KPI: 1 klient | niespójność wewnątrz BP |
+| X14 | UBS | deck: logo „Trusted by” | BP: UBS „w ocenie przez EY i PwC” | UBS nie jest klientem |
+| X15 | Upbit | strona WWW: „USD 38M laundering disrupted” | media: zamrożono ok. 1,77 mln USD do 8.12.2025 | skala i rola Recoveris |
+| X16 | US Secret Service | tytuł finews: „klient” | treść: wspólne zamrożenie środków ofiary | charakter relacji |
+| X17 | harmonogram co-pilota | deck: wdrożenie 3Q2026 | BP: CoTrace w alfie | opóźnienie |
+| X18 | produkty | BP: BIMS, AURA, Tracker, CoTrace | strona WWW: BIMS, Tracker, Predictive Threat Intelligence, AI Investigation, Wallet Risk Intelligence; brak AURA i CoTrace | spójność oferty |
+| X19 | przychód 2026 | deck: 1,25 mln USD za 11 mies. (ok. 986 tys. CHF) | BP: 540,5 tys. CHF w 2025 r., plan 1 206 tys. CHF w 2026 r. | plan zakłada spadek miesięcznego przychodu w II połowie 2026 r. lub inna metoda liczenia |
+| X20 | tempo przychodów | BP 1.2: powyżej 100 tys. CHF miesięcznie | plan 2026: średnio 100,5 tys. CHF miesięcznie; V–XII: 95 tys. | do wyjaśnienia |
+| X21 | program motywacyjny | BP 5.3: planowany | BP 5.1: 0,9% phantom shares przyznane Gora & Partners Ltd | stan faktyczny |
+| X22 | produktywność | BP 1.5: 2,2x w 2030 r. | KPI i zatrudnienie: 8,2x wolumenu na śledczego | luka do pokrycia automatyzacją |
+| X23 | weryfikacja źródeł rynkowych | BP 7: każde twierdzenie w min. 3 niezależnych źródłach | lista źródeł: przedruki jednego raportu | staranność |
+| X24 | dostawcy danych | BP: AURA z trzema dostawcami, Tracker z ponad siedmioma narzędziami | strona WWW: Elliptic, Merkle Science, Crystal, Chainalysis | które integracje są aktywne |
+| X25 | „vendor-neutral” | strona WWW, deck | inwestor 8% (VerifyVASP) ma inwestora strategicznego Chainalysis | percepcja neutralności |

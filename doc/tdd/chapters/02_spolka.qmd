@@ -1,0 +1,93 @@
+# Spółka, transakcja i struktura
+
+Ocena wstępna: **wymaga wyjaśnienia**.
+
+## Dane rejestrowe
+
+| Pozycja | Stan | Poziom |
+|-------------------|------------------------------------------|--------------|
+| Firma | Recoveris AG (Recoveris SA, Recoveris Ltd) | P |
+| UID / nr rejestru | CHE-198.387.148 / CH-170.3.051.167-3 | P |
+| Siedziba | Poststrasse 24, 6300 Zug | P |
+| Statut / wpis | 20.05.2025 / 02.06.2025 | P |
+| Kapitał zakładowy | 100 000 CHF, 100 000 akcji imiennych po 1 CHF | P |
+| Kapitał wpłacony | 50 000 CHF | P |
+| Zarząd (Verwaltungsrat) | M. W. Zarakowski, jedyny członek, prawo jednoosobowej reprezentacji | P |
+| Biegły rewident | rezygnacja z ograniczonej rewizji (opting-out) | P |
+| Ostatnia publikacja w SHAB | 05.06.2025 (wpis założycielski) | P |
+
+Źródło: wypis z Moneyhouse.[^s1] Cel statutowy obejmuje forensykę blockchain, doradztwo w odzyskiwaniu aktywów cyfrowych, prywatne dochodzenia, szkolenia oraz rozwój narzędzi programowych.
+
+Wnioski z rejestru:
+
+- Spółka nie ma biegłego rewidenta. Dane za 2025 r. w biznesplanie są danymi zarządczymi, a nie zbadanym sprawozdaniem.
+- Kontrola nad spółką jest skupiona w jednej osobie: jedyny członek zarządu z prawem jednoosobowej reprezentacji. Dla inwestora oznacza to potrzebę praw informacyjnych i katalogu spraw zastrzeżonych w dokumentacji CLA.
+- Od założenia nie zarejestrowano zmian kapitału. SAFE z rundy 2025 r. i z 2026 r. nie zostały skonwertowane; obecni akcjonariusze to trzej założyciele (38,25%, 32,25%, 29,50%).
+- Opłacono połowę kapitału zakładowego. Dopłata 50 tys. CHF jest zobowiązaniem akcjonariuszy wobec spółki.
+
+## Historia spółki
+
+| Data | Zdarzenie | Źródło | Poziom |
+|------------------|---------------------------------------------|--------------------|--------------|
+| 2024 | M. Zarakowski (CEO) i R. Bieda (Head of Investigations) prowadzą Token Recovery w Zugu; partnerstwo z Cybera w grudniu 2024 | [@prn_tr_cybera2024] | P |
+| 02.06.2025 | wpis Recoveris AG do rejestru | [@moneyhouse_recoveris] | P |
+| 26.06.2025 | Token Recovery ogłasza nowego szefa operacji (S. Pounder); spółka działa dalej bez założycieli Recoveris | [@prn_tr_pounder2025] | P |
+| 08.2025–11.2025 | udział w programie Venture Leaders Fintech 2025 | [@venturelab_vl2025] | P |
+| 08.09.2025 | runda 1 mln CHF prowadzona przez VerifyVASP z udziałem aniołów biznesu | [@finews_round2025] | P |
+| 04.2026 | publikacja analizy on-chain giełdy Zondacrypto w mediach | [@forbes_zonda2026] | P |
+| 06.2026 | deck: runda pomostowa 3,0 mln CHF, z czego 1,5 mln „zadeklarowane”; zespół 24 osób; finansowanie do końca 08.2026 | [@deck2026] | D |
+| 07.2026 | prawne i technologiczne due diligence (zleceniodawca i wykonawca nieznani); Deel jako EOR dla części kontraktorów | [@bp2026] | D |
+| 14.07.2026 | BTCS S.A. obejmuje SAFE za 100 tys. CHF i zawiera umowę o pozyskiwaniu klientów z udziałem w przychodach | [@bankier_btcs2026] | P |
+| 10.2026 | reorganizacja, zespół zmniejszony do 18 osób | [@bp2026] | D |
+| 11.2026 | biznesplan dla Invento, runda Seed 1,5 mln CHF (minimum 1,0 mln) | [@bp2026] | D |
+
+## Struktura transakcji
+
+| Parametr | Biznesplan (11.2026) | Deck (06.2026) |
+|----------------|---------------------------------------------|--------------|
+| Nazwa rundy | Seed | Bridge to Series A |
+| Wielkość rundy | cel 1,5 mln CHF, minimum 1,0 mln CHF; w scenariuszu cap table 1,085 mln CHF | 3,0 mln CHF, w tym 1,5 mln „committed” |
+| Instrument | CLA dla Invento; SAFE dla pozostałych | SAFE |
+| Wycena | limit 15 mln CHF pre-money; 12 mln CHF przy zapadalności bez rundy kwalifikowanej | brak |
+| Dyskonto | 20% | brak |
+| Runda kwalifikowana | co najmniej 3 mln CHF z udziałem inwestorów instytucjonalnych | brak |
+| Zapadalność | 24 miesiące | brak |
+| Udział Invento | 3,73% po konwersji (bez opcji 400 tys.) | brak |
+
+Między czerwcem a listopadem cel rundy spadł z 3,0 do 1,5 mln CHF, a kwota ujęta w scenariuszu (1,085 mln) jest niższa od kwoty „committed” w czerwcu (1,5 mln). Należy ustalić, które zobowiązania z czerwca zostały wpłacone, które wycofano i na jakich dokumentach się opierają.
+
+Przeliczenie cap table jest wewnętrznie spójne: udziały nowych inwestorów odpowiadają wycenie 15 mln CHF pre-money i rundzie 1,085 mln CHF, a sumy wynoszą 100% przed i po konwersji. Konwersja SAFE z 2025 r. daje inwestorom pre-seed 10,17%, co przy 1,025 mln CHF odpowiada wycenie post-money około 10,1 mln CHF. Udział VerifyVASP (8%) wymaga potwierdzenia warunków SAFE, w tym tego, czy część udziału nie jest wynagrodzeniem za dostęp do sieci VerifyVASP.[^s2]
+
+## Inwestorzy strategiczni i ich powiązania
+
+| Inwestor | Charakter | Znaczenie dla TDD |
+|---------------------------------------|---------------------------------------------|---------------------------------------------|
+| VerifyVASP (Singapur), 8% przed rundą | dostawca rozwiązań Travel Rule; inwestor wiodący rundy 2025 | wśród inwestorów VerifyVASP są Chainalysis (inwestycja strategiczna) i FTX Ventures;[^s3] dostęp do sieci „190+ VASP” jest argumentem przewagi Recoveris i zależy od tej relacji |
+| BTCS S.A. (Warszawa), SAFE 100 tys. CHF | spółka publiczna; umowa o przedstawianiu klientów za udział w przychodach | relacja inwestor-dostawca kanału sprzedaży; warunki prowizji nieznane[^s4] |
+| Hummingbird Capital (Zurych), dwóch aniołów (Julius Baer, Temasek) | SAFE 2025 | brak wpływu technicznego |
+| A. Bezner, Clearledger, L. Müller, Aperture | runda 2026 | do ustalenia: czy Clearledger lub Aperture mają relacje handlowe ze spółką |
+| Invento F2 | fundusz VC współfinansowany przez PFR Ventures z programu FENG[^s5] | wymóg wydatkowania 100% pierwszej transzy w Polsce |
+
+## Spółka polska i przepływ środków
+
+Spółka zależna w Polsce nie jest zarejestrowana. Pięć osób pracujących w Polsce jest więc dziś zatrudnionych przez Deel jako EOR albo pracuje na umowach cywilnoprawnych. Wymóg wydania 600 tys. CHF w Polsce rodzi pytania techniczne i prawne, które należy zamknąć przed wypłatą:
+
+- kto będzie właścicielem kodu i modeli tworzonych w Polsce: spółka polska czy Recoveris AG, i na jakiej podstawie (umowa o usługi badawczo-rozwojowe, cesja, licencja);
+- jak środki przejdą z Recoveris AG do spółki polskiej (podwyższenie kapitału, pożyczka, wynagrodzenie za usługi) i jak będą raportowane Invento;
+- czy osoby z Polski przejdą do spółki polskiej i czy ich dotychczasowe utwory są objęte cesją na Recoveris AG;
+- czy spółka polska będzie prowadzić wyłącznie prace rozwojowe, czy także czynności dochodzeniowe; w tym drugim przypadku prawnik powinien ocenić wymogi ustawy o usługach detektywistycznych.
+
+## Poprzednik: Token Recovery
+
+Token Recovery (Zug) była firmą odzyskiwania aktywów cyfrowych prowadzoną przez M. Zarakowskiego jako CEO, z R. Biedą jako Head of Investigations.[^s6] W grudniu 2024 r. zawarła partnerstwo z Cybera. Firma działa dalej: w czerwcu 2025 r. ogłosiła nowego szefa, a jej profil podaje M. Zarakowskiego jako byłego CEO.[^s7] Wypowiedzi M. Zarakowskiego jako szefa Token Recovery dotyczyły m.in. procedury odzyskiwania aktywów na blockchainie BSV.[^s8]
+
+Przychód Recoveris w pierwszych siedmiu miesiącach (540,5 tys. CHF) i szybkie pozyskanie Cybera jako klienta wskazują, że część relacji handlowych mogła przejść z Token Recovery. Należy ustalić właściciela Token Recovery, zakres zobowiązań założycieli wobec niej (zakaz konkurencji, zakaz przejmowania klientów, poufność, prawa do narzędzi i danych ze spraw) i to, czy Recoveris przejęła jakiekolwiek aktywa, kod lub bazy danych.
+
+[^s1]: Zob. [@moneyhouse_recoveris].
+[^s2]: Przeliczenia w `analysis/model_check_wynik.md`, część E.
+[^s3]: Zob. [@cbi_verifyvasp; @verifyvasp_chainalysis].
+[^s4]: Zob. [@bankier_btcs2026].
+[^s5]: Zob. [@pfr_invento].
+[^s6]: Zob. [@prn_tr_cybera2024].
+[^s7]: Zob. [@prn_tr_pounder2025; @cbi_tokenrecovery].
+[^s8]: Zob. [@bsv_tokenrecovery].

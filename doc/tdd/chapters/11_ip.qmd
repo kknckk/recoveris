@@ -1,0 +1,46 @@
+# Własność intelektualna
+
+Ocena wstępna: **istotne ryzyko** do czasu przedstawienia cesji.
+
+## Łańcuch praw do kodu i modeli
+
+| Grupa twórców | Okres | Mechanizm nabycia praw | Ryzyko |
+|------------------------------|------------------|------------------------------|---------------------------------------------|
+| założyciele | przed 02.06.2025 i później | wniesienie lub cesja na spółkę | kod, narzędzia i bazy stworzone przed założeniem spółki, w tym w Token Recovery, mogą należeć do osób trzecich |
+| kontraktorzy (samozatrudnieni) | 06.2025–07.2026 | wyłącznie umowa na piśmie | w Polsce przeniesienie autorskich praw majątkowych wymaga formy pisemnej i wskazania pól eksploatacji; bez tego prawa zostają przy twórcy |
+| osoby zatrudnione przez Deel jako EOR | od 07.2026 | umowa EOR i umowa o pracę w danym państwie | prawa najpierw nabywa formalny pracodawca (Deel lub jego spółka lokalna); potrzebne przeniesienie na Recoveris |
+| Gora & Partners Ltd | brak dat | umowa o świadczenie usług | brak informacji o postanowieniach IP |
+| przyszła spółka polska | od rejestracji | umowa o prace rozwojowe z Recoveris AG albo pozostawienie IP w Polsce | biznesplan zapowiada „rozwój własności intelektualnej w Polsce”; nie wiadomo, która spółka grupy będzie właścicielem |
+| dostawcy zewnętrzni (software house, freelancerzy) | nieznane | umowa | do ustalenia, czy w ogóle występowali |
+
+Przegląd historii repozytoriów (rozdział o inżynierii) wskaże wszystkich autorów kodu. Każdy z nich musi być objęty cesją na Recoveris AG albo przyszłą spółkę polską.
+
+## Kod open source
+
+Do sprawdzenia skanem licencji: obecność komponentów na licencjach wymagających udostępnienia kodu (GPL, AGPL) w BIMS, rozszerzeniu Tracker i w ewentualnych wersjach instalowanych u klientów. AGPL w usłudze sieciowej może wymagać udostępnienia kodu użytkownikom.
+
+## Dane i modele
+
+Prawo do modeli CoTrace zależy od praw do danych treningowych (rozdział o AI i o danych zewnętrznych). Do ustalenia: rejestr zbiorów danych użytych do trenowania i dostrajania, źródło każdego zbioru i podstawa prawna.
+
+## Znaki towarowe i domeny
+
+| Oznaczenie | Uwagi |
+|------------------|---------------------------------------------|
+| Recoveris | sprawdzić rejestrację w Szwajcarii (IGE) i UE (EUIPO) oraz kolizje z podobnymi oznaczeniami firm odzyskujących środki |
+| AURA | oznaczenie powszechne w branży bezpieczeństwa i ochrony tożsamości; wysokie ryzyko kolizji z istniejącymi znakami w klasach 9, 36, 42 i 45 |
+| BIMS | oznaczenie opisowe, trudne do ochrony |
+| CoTrace, Tracker | sprawdzić dostępność; „Tracker” jest opisowe |
+| recoveris.io, my.recoveris.io | potwierdzić, że domeny są zarejestrowane na spółkę, a nie na osobę fizyczną |
+
+## Patenty
+
+Spółka nie deklaruje zgłoszeń patentowych. W tej branży przewaga rzadko wynika z patentów; ważniejsze są prawa do danych i umowy z dostawcami.
+
+## Wymagane dokumenty
+
+- umowy i cesje od wszystkich osób, które tworzyły kod, modele, dokumentację i bazy danych, od 2024 r.;
+- umowa z Deel i wzory umów lokalnych w każdym państwie;
+- umowa z Gora & Partners Ltd;
+- oświadczenie założycieli o braku praw osób trzecich (w tym Token Recovery, Coinfirm, Lukka, Bitcoin Association) do kodu i danych wniesionych do spółki;
+- wykaz zgłoszeń znaków towarowych i rejestracji domen.

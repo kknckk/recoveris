@@ -1,0 +1,50 @@
+# Bezpieczeństwo informacji
+
+Ocena wstępna: **wymaga wyjaśnienia**.
+
+## Deklaracje
+
+Biznesplan podaje, że spółka uzyskała poświadczenie SOC 2 Type II w zakresie Security, Availability i Confidentiality „na etapie MVP”.[^b1] Strona „Trust & Security” opisuje program SOC 2 Type 2 „z niezależnym audytem” ze statusem „In place”, bez nazwy audytora, okresu badania i zakresu systemu.[^b2] Spółka nie deklaruje certyfikatu ISO/IEC 27001 ani testów penetracyjnych.
+
+## SOC 2 Type II: co sprawdzić
+
+Raport SOC 2 Type II opisuje, czy kontrole działały skutecznie przez określony okres. Spółka powstała w czerwcu 2025 r., więc okres badania mógł obejmować najwyżej kilka miesięcy. To dopuszczalne, ale ogranicza wartość raportu.
+
+| Element raportu | Pytanie |
+|-----------------|---------------------------------------------|
+| audytor | jaka firma audytorska wydała raport i czy jest uprawniona do wydawania poświadczeń AICPA |
+| okres badania | od kiedy do kiedy; czy jest list pomostowy na okres po raporcie |
+| opis systemu | czy zakres obejmuje BIMS, Intake Portal, Tracker, CoTrace i integracje z dostawcami, czy tylko infrastrukturę biurową |
+| podorganizacje | którzy dostawcy (chmura, modele AI, Deel) są wyłączeni metodą carve-out |
+| wyjątki | jakie odstępstwa audytor stwierdził i czy zostały usunięte |
+| kontrole po stronie klienta | jakie obowiązki spółka przenosi na klientów |
+| platforma | czy spółka korzysta z platformy automatyzacji zgodności i czy polityki są dostosowane, czy szablonowe |
+
+Po reorganizacji z października 2026 r. odeszło sześć osób. Należy sprawdzić, czy ich dostępy odebrano w terminie wynikającym z polityk SOC 2.
+
+## Obszary podwyższonego ryzyka
+
+| Obszar | Ryzyko | Oczekiwany dowód |
+|------------------------|---------------------------------------------|---------------------------------------------|
+| Intake Portal | publiczny formularz zbierający dokumenty tożsamości i dane finansowe ofiar; cel ataków i wycieków | test penetracyjny aplikacji, ochrona przed złośliwymi plikami, retencja dokumentów |
+| rozszerzenie Tracker | działa w przeglądarkach śledczych i funkcjonariuszy, w których są otwarte sesje narzędzi analitycznych; przejęcie kanału aktualizacji dałoby dostęp do tych sesji | manifest i lista uprawnień, kontrola konta wydawcy w Chrome Web Store, proces wydań i przeglądu kodu |
+| dane spraw w modelach AI | treść spraw przekazywana zewnętrznemu dostawcy modelu; ryzyko wstrzyknięcia poleceń z dokumentów | umowy z dostawcą, konfiguracja retencji, testy odporności na wstrzyknięcie poleceń |
+| klucze API dostawców danych | wyciek kluczy oznacza koszt i naruszenie licencji | menedżer sekretów, rotacja, wynik skanu repozytoriów |
+| integralność dowodów | atrybucje dostawców zmieniają się w czasie; raport musi być odtwarzalny na dzień sporządzenia | wersjonowanie raportów, zapis stanu atrybucji, skróty kryptograficzne i znaczniki czasu |
+| bezpieczeństwo operacyjne śledczych | kontakt z infrastrukturą przestępców, depozyty testowe (np. w sprawie Zondacrypto[^b3]) | procedury OPSEC, oddzielne tożsamości i infrastruktura, zasady posiadania kryptoaktywów |
+| środki klientów | czy spółka kiedykolwiek przechowuje odzyskane aktywa lub środki testowe | polityka przechowywania kluczy; jeżeli tak, ocena regulacyjna |
+| podszywanie się pod markę | ofiary oszustw są celem fałszywych firm „odzyskujących” środki[^b4] | konfiguracja SPF/DKIM/DMARC, monitorowanie domen, procedura dla ofiar |
+| uprawnienia osób | dane wrażliwe dla organów ścigania przetwarzane przez osoby w pięciu państwach, część jako kontraktorzy | weryfikacja przeszłości osób z dostępem, umowy poufności |
+
+## Ubezpieczenie
+
+Błędna atrybucja w raporcie może doprowadzić do zamrożenia środków niewinnej osoby lub do decyzji banku, którą klient zaskarży. Należy otrzymać polisy odpowiedzialności zawodowej i cyber, z sumami i wyłączeniami.
+
+## Odpowiedź na incydenty
+
+Do sprawdzenia: plan reagowania na incydenty, rejestr incydentów od założenia, ostatnie ćwiczenie, procedura zawiadamiania organów ochrony danych w UE i w Szwajcarii oraz klientów regulowanych (banki objęte DORA wymagają powiadomień od dostawców ICT).
+
+[^b1]: Zob. [@bp2026, rozdz. 1.2 i 2.1].
+[^b2]: Zob. [@recoveris_trust].
+[^b3]: Zob. [@forbes_zonda2026].
+[^b4]: Zob. [@bitdefender_recovery].
