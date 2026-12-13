@@ -1,0 +1,13 @@
+# Quarto i wyniki budowania
+doc/_output/
+doc/**/.quarto/
+doc/**/_freeze/
+doc/**/*_files/
+# Kopie z uwagami recenzenta (nie nadpisywać, poza gitem)
+doc/_recenzje/
+# Pliki tymczasowe
+~$*
+*.DS_Store
+__pycache__/
+*.pyc
+.venv/
