@@ -5,41 +5,43 @@
 | Przedmiot | Recoveris AG, Zug (CHE-198.387.148); planowana spółka zależna w Polsce |
 | Transakcja | pożyczka konwertowalna Invento F2: 600 tys. CHF, opcja do 400 tys. CHF; limit wyceny 15 mln CHF pre-money |
 | Rodzaj badania | techniczne due diligence (TDD): produkt, technologia, dane, AI, bezpieczeństwo, IP, zespół; powiązanie technologii z modelem finansowym |
-| Stan na | 13.12.2026 |
-| Podstawa | biznesplan Invento z 11.2026, deck inwestorski z 06.2026, źródła jawne; bez dostępu do kodu, systemów, umów i raportów audytowych |
+| Stan na | 15.12.2026 |
+| Podstawa | biznesplan Invento z 11.2026, deck inwestorski z 06.2026, dokumenty z poprzedniej rundy (dokumentacja techniczna i diagram architektury z 07.2026, potwierdzenie SOC 2 od Sensiba, raport TDD dla Aperture Capital z 26.07.2026), źródła jawne; bez dostępu do kodu, systemów, umów i pełnego raportu SOC 2 |
 | Status | raport wstępny; oceny zostaną potwierdzone lub zmienione po spotkaniu z zespołem 15.12.2026 i po przeglądzie dokumentów z dodatku „Lista żądanych dokumentów i dostępów” |
 | Poufność | poufne; zawiera dane osobowe członków zespołu ze źródeł jawnych |
 
 # Streszczenie {.unnumbered}
 
-**Czym jest dziś spółka.** Recoveris jest firmą usługową: prowadzi dochodzenia dotyczące aktywów cyfrowych, przygotowuje raporty o pochodzeniu środków (Source of Funds, SoF) i obsługuje programy reagowania na incydenty. Nawet w 2030 r. 95,7% przychodów ma pochodzić z usług, a 4,3% z oprogramowania.[^1] Technologia (BIMS, AURA, Tracker, CoTrace) służy dziś głównie własnym śledczym. CoTrace jest w wersji alfa dla Bitcoina i Ethereum, AURA w MVP z trzema dostawcami danych. Deck z czerwca 2026 r. zapowiadał wdrożenie co-pilota w 3Q2026; w listopadzie produkt pozostaje w alfie.
+**Czym jest dziś spółka.** Recoveris jest firmą usługową: prowadzi dochodzenia dotyczące aktywów cyfrowych, przygotowuje raporty o pochodzeniu środków (Source of Funds, SoF) i obsługuje programy reagowania na incydenty. Nawet w 2030 r. 95,7% przychodów ma pochodzić z usług, a 4,3% z oprogramowania.[^1] Technologia (BIMS, AURA, Tracker, CoTrace) służy dziś głównie własnym śledczym. CoTrace jest w wersji alfa dla Bitcoina i Ethereum, AURA w MVP z trzema dostawcami danych (według diagramu: Merkle Science, Elliptic, Nominis). Deck z czerwca 2026 r. zapowiadał wdrożenie co-pilota w 3Q2026; w listopadzie produkt pozostaje w alfie. Dokumentacja techniczna z lipca 2026 r. opisuje platformę bardziej rozbudowaną, niż wynikało z biznesplanu: własne węzły ośmiu sieci, lokalne modele językowe na dwóch serwerach GPU, aplikację wielodostępną. Model uczenia maszynowego CoTrace w lipcu nie działał w produkcji.
 
 **Teza inwestycyjna stoi na automatyzacji, której nie wykazano.** Model zakłada wzrost liczby spraw i raportów na jednego śledczego o 8,2 razy w latach 2026–2030, przy deklarowanym wzroście produktywności o 2,2 razy. Przy 2,2 razy w 2030 r. potrzebnych byłoby około 138 śledczych, a plan przewiduje 37. Marża brutto 90,2% i marża EBITDA 80,5% w 2030 r. dotyczą działalności w przeważającej części usługowej. Różnicę między tymi liczbami musi pokryć oprogramowanie, którego dojrzałości dokumenty nie dowodzą. Weryfikacja tej różnicy jest głównym zadaniem TDD.
 
-**Zespół nie ma lidera technologii.** Żaden z trzech założycieli nie ma udokumentowanego doświadczenia w budowie oprogramowania produkcyjnego. Biznesplan przedstawia R. Biedę jako współzałożyciela Coinfirm; źródła publiczne wymieniają innych współzałożycieli tej spółki, a sam Bieda występował tam jako Head of Fraud Investigation. W decku nosi tytuł Head of Product, w biznesplanie Chief Intelligence Officer. Nazwisko osoby kierującej inżynierią nie pada w żadnym dokumencie.
+**Zespół nie ma lidera technologii.** Żaden z trzech założycieli nie ma udokumentowanego doświadczenia w budowie oprogramowania produkcyjnego. Biznesplan przedstawia R. Biedę jako współzałożyciela Coinfirm; źródła publiczne wymieniają innych współzałożycieli tej spółki, a sam Bieda występował tam jako Head of Fraud Investigation. W decku nosi tytuł Head of Product, w biznesplanie Chief Intelligence Officer. Nazwisko osoby kierującej inżynierią nie pada w żadnym dokumencie. Raport TDD z lipca 2026 r. opiera się na rozmowach z CTO spółki, a biznesplan z listopada żadnego CTO nie wskazuje. Trzeba ustalić, kim była ta osoba i czy nadal pracuje w spółce.
 
 **Historia zespołu wymaga wyjaśnienia.** M. Zarakowski był CEO, a R. Bieda Head of Investigations w Token Recovery z Zugu, która w grudniu 2024 r. zawarła partnerstwo z Cybera. Token Recovery działa dalej pod nowym kierownictwem od czerwca 2025 r., czyli od miesiąca założenia Recoveris. Cybera jest dziś głównym kanałem przychodu Recoveris, przez który spółka obsługuje Coinbase. Do zamknięcia: przeniesienie klientów, wiedzy i narzędzi, zakazy konkurencji, prawa do IP.
 
-**Licencje dostawców danych mogą blokować AURA.** Umowa subskrypcyjna Chainalysis zabrania łączenia danych Chainalysis z innymi zbiorami i budowania usług o funkcjach zbliżonych do jej produktów; regulamin produktu Ardence TRM zabrania używania danych do trenowania modeli.[^2] AURA polega na łączeniu i uzgadnianiu wyników kilku dostawców, a CoTrace ma się uczyć na danych ze spraw. Bez pisemnych zgód dostawców oba produkty mogą być niezgodne z licencjami.
+**Licencje dostawców danych mogą blokować AURA.** Umowa subskrypcyjna Chainalysis zabrania łączenia danych Chainalysis z innymi zbiorami i budowania usług o funkcjach zbliżonych do jej produktów; regulamin produktu Ardence TRM zabrania używania danych do trenowania modeli.[^2] AURA polega na łączeniu i uzgadnianiu wyników kilku dostawców, a CoTrace ma się uczyć na danych ze spraw. Bez pisemnych zgód dostawców oba produkty mogą być niezgodne z licencjami. Według diagramu architektury AURA korzysta z API Merkle Science, Elliptic i Nominis, a Tracker działa obok interfejsów Chainalysis i TRM i zapisuje metadane śledzenia. Potrzebne są umowy wszystkich tych dostawców.
 
 **Koncentracja i relacja z Coinbase.** Pomoc techniczna Coinbase wskazuje zeroShadow jako partnera programu aftercare dla klientów.[^3] Biznesplan łączy Coinbase z Cybera i wspomina, że Cybera wymaga Chainalysis w drugim zamówieniu (SOW2). Recoveris jest prawdopodobnie podwykonawcą, a nie bezpośrednim dostawcą Coinbase. Linia Aftercare to 42% planu przychodów 2026 r.
 
 **Płynność.** Deck z czerwca 2026 r. podaje finansowanie działalności do końca sierpnia 2026 r. Biznesplan pokazuje, że bez nowej rundy gotówka na koniec 2026 r. wyniosłaby minus 301 tys. CHF. W październiku 2026 r. zespół zmniejszono z 24 do 18 osób. Stanu gotówki na grudzień 2026 r. nie znamy.
 
-**Bezpieczeństwo i dane.** Spółka deklaruje poświadczenie SOC 2 Type II, ale nie podaje audytora, okresu ani zakresu. Przetwarza dane ofiar i podejrzanych, które w UE są danymi dotyczącymi przestępstw (art. 10 RODO). Narzędzie CoTrace oferowane organom ścigania może trafić do kategorii systemów wysokiego ryzyka AI Act; obowiązki dla tej kategorii zaczną obowiązywać 2.12.2027 r.[^4]
+**Bezpieczeństwo i dane.** Sensiba LLP potwierdziła wydanie raportu SOC 2 Type 2 (Security, Availability, Confidentiality) za okres 1.04–30.06.2026 r., z opinią z 7.07.2026 r. Treści opinii, wyjątków i zakresu systemu nie znamy, a okres badania skończył się przed październikową reorganizacją. Intake Agent zapisuje pola spraw na podstawie znaczników generowanych przez model językowy z wiadomości i zrzutów ekranu od zgłaszających; dokumentacja nie opisuje zatwierdzania tych zmian przez człowieka ani ochrony przed wstrzyknięciem poleceń. Przetwarza dane ofiar i podejrzanych, które w UE są danymi dotyczącymi przestępstw (art. 10 RODO). Narzędzie CoTrace oferowane organom ścigania może trafić do kategorii systemów wysokiego ryzyka AI Act; obowiązki dla tej kategorii zaczną obowiązywać 2.12.2027 r.[^4]
 
-**Ocena wstępna.** Dostępne dowody wskazują na narzędzia wewnętrzne i MVP, nie na platformę AI zdolną do zastąpienia większości pracy śledczych. Ocena „HIGH Technical Investment Confidence” z lipca 2026 r., na którą powołuje się biznesplan, nie może zostać przyjęta bez wglądu w tamten raport, jego zakres i niezależność autora.
+**Dokumenty z poprzedniej rundy.** Raport TDD z oceną „HIGH Technical Investment Confidence”, na który powołuje się biznesplan, przygotowano 26.07.2026 r. dla Aperture Capital, inwestora tej samej rundy. Raport opiera się na rozmowach i dokumentacji spółki, bez przeglądu kodu, testów i weryfikacji modeli. Nie zawiera czterech ryzyk, które biznesplan mu przypisuje. Dla tej rundy ma wagę zapisu deklaracji spółki, nie oceny technicznej.
+
+**Ocena wstępna.** Dokumentacja spółki opisuje spójną koncepcyjnie platformę, ale jej warstwa AI w lipcu 2026 r. nie działała w produkcji, a w listopadzie pozostawała w alfie. Dowody nie wskazują na platformę AI zdolną do zastąpienia większości pracy śledczych.
 
 **Warunki przed wypłatą pierwszej transzy:**
 
 1. dostęp do repozytoriów kodu i demonstracja na żywo BIMS, AURA, Trackera i CoTrace na danych testowych;
 2. umowy z dostawcami danych i ich pisemna zgoda na model AURA oraz na trenowanie modeli;
 3. cesje praw autorskich od wszystkich twórców kodu, w tym kontraktorów sprzed lipca 2026 r., Gora & Partners Ltd i osób związanych wcześniej z Token Recovery;
-4. raport SOC 2 Type II z listem pomostowym oraz ostatni raport z testu penetracyjnego;
+4. pełny raport SOC 2 Type 2 z listem pomostowym, potwierdzenie u audytora oraz ostatni raport z testu penetracyjnego;
 5. wyjaśnienie relacji Token Recovery, Cybera i Coinbase wraz z umowami;
 6. stan gotówki i prognoza wystarczalności środków na dzień podpisania;
-7. raport z badania technologicznego i z prawnego due diligence z lipca 2026 r.;
-8. wskazanie osoby odpowiedzialnej za technologię i plan jej zatrudnienia, jeżeli takiej osoby nie ma.
+7. raport z prawnego due diligence z lipca 2026 r. oraz zgoda Aperture i autora na korzystanie z raportu TDD;
+8. wskazanie osoby odpowiedzialnej za technologię i plan jej zatrudnienia, jeżeli takiej osoby nie ma, wraz z wyjaśnieniem, kim był CTO z raportu Aperture.
 
 Druga transza (do 400 tys. CHF) powinna zależeć od mierzalnych wskaźników automatyzacji: odsetka spraw zamkniętych z użyciem CoTrace, czasu przygotowania raportu SoF i jakości wyników na zbiorze referencyjnym, a nie od samego „wprowadzenia na rynek” AURA i AI Copilot.
 
@@ -51,7 +53,7 @@ Druga transza (do 400 tys. CHF) powinna zależeć od mierzalnych wskaźników au
 # Skróty i oznaczenia {.unnumbered}
 
 | Skrót | Znaczenie |
-|------------------|---------------------------------------------|
+|------------|---------------------------------------------|
 | AURA | warstwa orkiestracji danych z wielu dostawców analityki blockchain (Recoveris) |
 | BIMS | Blockchain Investigation Management System: Intake Portal i Case Management Workspace |
 | BP | biznesplan Recoveris przygotowany przez Invento VC, listopad 2026 |
@@ -59,6 +61,7 @@ Druga transza (do 400 tys. CHF) powinna zależeć od mierzalnych wskaźników au
 | CoTrace | asystent AI śledczego (Recoveris) |
 | CP | warunek zawieszający wypłatę (condition precedent) |
 | EOR | employer of record; tu: Deel |
+| Intake Agent | usługa przyjmowania zgłoszeń z lokalnymi modelami językowymi (Recoveris) |
 | IR | incident response |
 | KYT | know your transaction, monitorowanie transakcji |
 | LE | organy ścigania (law enforcement) |

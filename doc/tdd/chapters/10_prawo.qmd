@@ -27,10 +27,14 @@ Dane o postępowaniach i sankcjach administracyjnych i karnych są w prawie szwa
 ## AI Act
 
 | Obowiązek | Dotyczy | Od kiedy |
-|---------------------------------------------|-------------------------------------|--------------------------|
-| informowanie użytkownika, że rozmawia z systemem AI | asystent AI w Intake Portal | 2.08.2026 (art. 50 ust. 1)[^r4] |
+|---------------------------------------------|---------------------------------------------|--------------------------|
+| informowanie użytkownika, że rozmawia z systemem AI | asystent AI w Intake Portal (Intake Agent) | 2.08.2026 (art. 50 ust. 1)[^r4] |
 | wymogi dla systemów wysokiego ryzyka z załącznika III | CoTrace i inne narzędzia AI oferowane organom ścigania do oceny dowodów lub profilowania | 2.12.2027[^r5] |
-| obowiązki podmiotu stosującego modele ogólnego przeznaczenia | użycie zewnętrznych modeli językowych | obecnie, w zakresie przejrzystości i umów z dostawcą |
+| obowiązki podmiotu stosującego modele ogólnego przeznaczenia | otwarte modele Gemma 4, Qwen3.6 i dostrojony gemma-3-1b-it hostowane przez spółkę | obecnie, w zakresie przejrzystości; dostrojenie może czynić spółkę dostawcą zmodyfikowanego modelu |
+
+## Klient Telegrama i kontakty ze sprawcami
+
+Diagram z 07.2026 r. pokazuje klienta Telegrama w Go i C++, który wysyła dane do „CDA Channel”.[^r10] Jeżeli działa na koncie użytkownika (TDLib) i służy do monitorowania grup lub rozmów ze sprawcami, wymaga oceny: regulamin Telegrama, podstawa przetwarzania danych osób trzecich, zasady działań pod przykryciem w jurysdykcjach klientów, wartość dowodowa tak zebranych materiałów.
 
 ## DORA
 
@@ -62,3 +66,4 @@ Raporty mają być „witness-grade” i służyć w sądach.[^r8] Ich wartość
 [^r7]: Zob. [@moneyhouse_recoveris].
 [^r8]: Zob. [@circle_recoveris; @finews_secret2025].
 [^r9]: Zob. [@chainalysis_msa].
+[^r10]: Zob. [@arch2026].

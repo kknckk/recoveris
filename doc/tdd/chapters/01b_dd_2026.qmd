@@ -1,0 +1,116 @@
+# Dokumenty due diligence z poprzedniej rundy
+
+Ocena: dokumenty z lipca 2026 r. potwierdzają istnienie raportu SOC 2 Type 2 i dają pierwszy opis architektury. Nie potwierdzają jakości kodu, wyników modeli, praw do danych ani poziomu automatyzacji, na którym opiera się model finansowy. Dla tej rundy mają wagę deklaracji spółki.
+
+## Inwentarz
+
+| Dokument | Wystawca | Odbiorca | Data | Poziom |
+|----------------------------------|-----------------|-----------------|-----------------|-------------|
+| High-Level Technical Documentation v1.0[^dd1] | Recoveris AG | inwestorzy rundy 2026 | 03.07.2026 | D |
+| General Architecture Diagram[^dd2] | Recoveris AG | jw. | 07.2026 | D |
+| Attestation Status Confirmation, SOC 2 Type 2[^dd3] | Sensiba LLP | Recoveris AG | 07.07.2026 | D |
+| Technical Due Diligence Report[^dd4] | O. Al-Kubaisi | Aperture Capital | 26.07.2026 | D |
+
+Dokumentacja (7 rozdziałów, ok. 1 100 słów) i raport Aperture (11 stron) to eksporty z Google Docs. Diagram jest plikiem draw.io bez daty; dokumentacja odsyła do niego linkiem do Google Drive. List Sensiba to jednostronicowy PDF bez podpisu elektronicznego.
+
+Wszystkie dokumenty pochodzą od spółki. Potwierdzenie SOC 2 jest dokumentem audytora, ale do czasu potwierdzenia bezpośrednio u Sensiba ma poziom D.
+
+## Potwierdzenie SOC 2 (Sensiba)
+
+List potwierdza, że Recoveris AG otrzymała raport SOC 2 Type 2 według kryteriów Security, Availability i Confidentiality za okres 1.04–30.06.2026 r., dla zakresu „Platform as a Service System”. Opinia audytora nosi datę 7.07.2026 r.
+
+Wiarygodność formy jest wysoka. Układ i treść listu, łącznie z zastrzeżeniem i polem „Report issuance date” odsyłającym do daty opinii, odpowiadają listom Sensiba publikowanym przez inne spółki.[^dd5] Metadane PDF wskazują jako autora Shane'a Donegana, który w profilu publicznym podaje stanowisko GRC Manager w Sensiba LLP.[^dd6] Sensiba jest partnerem audytowym platform automatyzacji zgodności Drata i Vanta; klienci w recenzjach odnotowują wydanie raportu kilka dni po końcu okresu badania.[^dd7] Opinia wydana tydzień po okresie badania jest więc typowa dla tej ścieżki.
+
+Czego list nie mówi:
+
+- czy opinia jest bez zastrzeżeń i ile wyjątków stwierdził audytor;
+- które komponenty obejmuje „Platform as a Service System”: FrontOffice, BIMS, Tracker, CoTrace, Intake Agent, serwery GPU, węzły na serwerach Hetzner, kopie w Wasabi;
+- którzy dostawcy są wyłączeni metodą carve-out (AWS, Hetzner, Wasabi, dostawca GPU, Deel) i jakie kontrole przeniesiono na klientów.
+
+Ograniczenia merytoryczne:
+
+- Okres badania trwał trzy miesiące, czyli minimum spotykane przy pierwszym raporcie Type 2.
+- Raport nie obejmuje kryteriów Processing Integrity i Privacy. Dla usługi, która przetwarza dane ofiar i przygotowuje materiał dowodowy, oba kryteria mają znaczenie.
+- Na dzień spotkania od końca okresu badania minęło ok. 5,5 miesiąca. W tym czasie spółka przeszła reorganizację z 24 do 18 osób. Bez listu pomostowego i drugiego okresu badania raport nie mówi nic o stanie kontroli w grudniu 2026 r.
+- SOC 2 jest poświadczeniem (attestation), a nie certyfikacją. Biznesplan i raport Aperture używają słowa „certyfikacja”.
+
+## Dokumentacja techniczna i diagram architektury
+
+Dokumentacja i diagram są pierwszym opisem technologii od spółki. Pokazują platformę bardziej rozbudowaną, niż sugerowały biznesplan i deck:
+
+- aplikacje React: FrontOffice dla zgłaszających, BIMS dla śledczych, aplikacja administracyjna z zarządzaniem najemcami (multi-tenant);
+- usługi w Go i Rust: główne API, czat, ocena ryzyka (AURA), klient Telegrama, monitorowanie łańcuchów, kursy i metadane;
+- bazy PostgreSQL, MongoDB, Redis, ClickHouse, magazyn S3, kolejka RabbitMQ, skanowanie plików ClamAV, podpis elektroniczny DocuSeal, poczta AWS SES;
+- własne węzły ośmiu sieci (ETH, Base, BSC, Arbitrum, Avalanche, BTC, LTC, Tron) na serwerach dedykowanych Hetzner, z osobną bazą PostgreSQL dla każdej sieci; węzeł Avalanche oznaczony linią przerywaną;
+- dwa serwery GPU: 96 GB VRAM dla Intake Agent (Gemma 4 31B w BF16 i model wizyjny Qwen3.6 35B przez Ollama) oraz 24 GB VRAM dla CoTrace (model prawdopodobieństwa z wartościami SHAP i dostrojony gemma-3-1b-it do opisów);
+- integracje API: Merkle Science, Elliptic i Nominis (ocena ryzyka), Arkham, Global Ledger, Etherscan, TronGrid, Infura, CoinAPI, CoinMarketCap, Google SSO i Kalendarz, Slack, Telegram.
+
+Chainalysis i TRM nie występują jako integracje API. Diagram wymienia je wśród narzędzi do budowy grafów, w których śledczy pracuje, a Tracker działa obok nich w przeglądarce.
+
+Zestawienie liczb z dokumentacji ze źródłami publicznymi jest spójne. Gemma 4 31B ma 30,7 mld parametrów, co w BF16 daje ok. 61 GB wag; domyślny wariant qwen3.6:35b w Ollama zajmuje 24 GB.[^dd8] Oba modele mieszczą się w 96 GB z niewielkim zapasem na kontekst. Oba są udostępniane na licencji Apache 2.0. Gemma 4 jest modelem multimodalnym, więc osobny model wizyjny wymaga uzasadnienia.
+
+Dokumentacja jest niespójna z diagramem i z raportem Aperture w kilku miejscach (zestawienie poniżej). Najważniejsze: dokumentacja podaje, że komponenty działają na AWS i są wysoko dostępne w wielu centrach danych, a diagram pokazuje węzły na serwerach Hetzner, po jednym węźle na sieć i po jednym serwerze GPU na każde obciążenie.
+
+Dokumentacja nie opisuje przepływów danych osobowych, retencji, zarządzania kluczami, modelu separacji najemców, RPO i RTO ani wyników testów odtworzenia.
+
+## Raport TDD dla Aperture Capital
+
+**Autor i odbiorca.** Raport przygotował O. Al-Kubaisi dla Aperture Capital. Aperture Capital to genewski fundusz VC inwestujący w fintech i AI, od marca 2026 r. platforma inwestycyjna Astir Capital.[^dd9] W pro forma cap table biznesplanu Aperture figuruje jako inwestor bieżącej rundy z kwotą 135 tys. CHF (0,84%).[^dd10] W źródłach jawnych nie znaleziono informacji o doświadczeniu zawodowym autora.
+
+**Zakres.** Raport opiera się na wywiadach z CTO i członkami zespołu, na dokumentacji spółki (w tym potwierdzeniu SOC 2) i na pokazie przepływu pracy. Wyłącza przegląd kodu, testy penetracyjne, weryfikację dokładności modeli i testy obciążeniowe. Liczby podaje za spółką. Lista kontroli w rozdziale o bezpieczeństwie powtarza listę z dokumentacji spółki.
+
+**Ocena „HIGH”.** Ocena dotyczy wyłącznie technologii i opiera się na wrażeniu z rozmów: znajomości dziedziny przez zespół, kompetencjach CTO i wczesnym SOC 2. Żadne z tych ustaleń nie zostało sprawdzone na kodzie, danych ani wynikach. Wszystkie ryzyka raport ocenia jako niskie.
+
+**Czego raport nie bada.** Licencji dostawców danych, praw do kodu i danych treningowych, RODO, AI Act, związku technologii z modelem finansowym, liczby i ról inżynierów, zależności od osób, pojedynczych punktów awarii, ryzyka wstrzyknięcia poleceń w Intake Agent, klienta Telegrama. Zastrzeżenie raportu wyklucza odpowiedzialność wobec osób trzecich i zakazuje dalszego rozpowszechniania bez zgody.
+
+**Co raport wnosi.** Zapisuje deklaracje spółki z lipca 2026 r., które można dziś sprawdzić:
+
+| Deklaracja w raporcie Aperture | Znaczenie dla tej rundy |
+|---------------------------------------------|---------------------------------------------|
+| w lipcu 2026 r. spółka miała CTO, z którym prowadzono rozmowy | biznesplan z listopada nie wskazuje CTO; za technologię ma odpowiadać R. Bieda |
+| model CoTrace trenowano na ok. 50 tys. ścieżek transakcji na sieć | źródło i oznaczenie danych nieznane; prawa do danych do ustalenia |
+| dokładność wewnętrzna: BTC ok. 98%, ETH ok. 86% | metryka i punkt odniesienia nieokreślone; BTC powyżej celu etapu 3 z decku |
+| model nie działa w produkcji; to funkcja z roadmapy | w lipcu nie było produkcyjnej warstwy ML; biznesplan z listopada: CoTrace w alfie |
+| infrastruktura GPU kosztuje ok. 5 tys. USD miesięcznie | ok. 47 tys. CHF rocznie, ok. 4% planu przychodów 2026 r. |
+| infrastruktura dzielona między AWS i serwery zewnętrzne | sprzeczne z dokumentacją („deployed on AWS”) |
+| zespół nie podał od ręki liczby dochodzeń w 2026 r. | liczba spraw jest podstawą modelu; brak raportowania operacyjnego |
+| pozycjonowanie: warstwa przepływu pracy, nie konkurent dostawców analityki | zgodne z AURA i Trackerem; słabsze uzasadnienie dla tezy „AI-native” |
+
+## Spójność z biznesplanem
+
+Biznesplan powołuje się na badanie z lipca 2026 r. w dwóch miejscach. Pisze, że „niezależne badanie technologiczne” przyznało ocenę HIGH Technical Investment Confidence, i że „badanie przedinwestycyjne” wskazało cztery główne obszary ryzyka: koncentrację przychodów, zależność od dostawców danych, długie cykle sprzedaży i zatrudnienie.[^dd11]
+
+Raport Aperture nie wymienia żadnego z tych czterech ryzyk. Pochodzą one prawdopodobnie z prawnego due diligence, którego nie otrzymaliśmy. Określenie „niezależne” jest nieścisłe: raport przygotowano dla inwestora tej samej rundy.
+
+## Wiarygodność dla tej rundy
+
+| Dokument | Co potwierdza | Czego nie potwierdza | Waga w tej rundzie |
+|------------------------|----------------------------------------|----------------------------------------|--------------------------------|
+| list Sensiba | istnienie raportu SOC 2 Type 2 za II kwartał 2026 r. | treści opinii, wyjątków, zakresu systemu, stanu kontroli po reorganizacji | średnia po potwierdzeniu u audytora; pełny raport niezbędny |
+| dokumentacja techniczna | deklarowany stos, komponenty, modele, proces wytwórczy | że opis odpowiada działającym systemom; niespójna z diagramem w hostingu i dostępności | wysoka jako mapa przeglądu; niska jako dowód |
+| diagram architektury | układ komponentów i integracji, własne węzły, lokalne modele | przepływy danych, granice zaufania, stan na grudzień 2026 r. | wysoka jako mapa przeglądu; niska jako dowód |
+| raport Aperture | deklaracje spółki z 07.2026: CTO, dane treningowe, dokładność, koszt GPU, brak ML w produkcji | jakości kodu, wyników modeli, praw do danych i kodu, zdolności do automatyzacji z modelu | niska jako ocena; średnia jako zapis deklaracji |
+
+Dokumenty nie zmieniają ustalenia głównego. Raport Aperture potwierdza, że w lipcu 2026 r. warstwa uczenia maszynowego nie działała w produkcji, a w listopadzie CoTrace pozostawał w alfie. Model finansowy wymaga, by do 2030 r. oprogramowanie przejęło ok. 73% pracy śledczych. Żaden z czterech dokumentów nie odnosi się do tej liczby.
+
+Dokumenty zmieniają ocenę stanu platformy. Opisana architektura jest spójna koncepcyjnie i wykracza poza MVP: rozdziela obciążenia, ma własne węzły i indeksatory, przetwarza dane ofiar na własnych serwerach GPU bez wysyłania ich do zewnętrznych dostawców modeli i skanuje przesyłane pliki. To wymaga potwierdzenia w przeglądzie technicznym, bo pochodzi wyłącznie od spółki.
+
+## Sposób użycia
+
+1. Wszystkie cztery dokumenty traktować jako deklaracje spółki. Raportu Aperture nie przyjmować jako podstawy oceny technicznej Invento.
+2. Pełny raport SOC 2 Type 2 i list pomostowy uzyskać od spółki; fakt wydania i treść opinii potwierdzić bezpośrednio u Sensiba za zgodą spółki.
+3. Uzyskać zgodę Aperture i autora na korzystanie z raportu oraz rozmowę z autorem. Ustalić, czy Aperture zainwestował i czy prowadził inne badania.
+4. Uzyskać raport z prawnego due diligence, z którego biznesplan przytacza cztery ryzyka.
+5. Dokumentację i diagram użyć jako agendy przeglądu technicznego. Pytania wynikające z dokumentów są w dodatku z pytaniami, w sekcji o dokumentach z poprzedniej rundy.
+
+[^dd1]: Zob. [@hltd2026].
+[^dd2]: Zob. [@arch2026].
+[^dd3]: Zob. [@sensiba2026].
+[^dd4]: Zob. [@aperture2026].
+[^dd5]: Zob. np. [@sensiba_novade].
+[^dd6]: Zob. [@linkedin_donegan].
+[^dd7]: Zob. [@drata_sensiba].
+[^dd8]: Zob. [@gemma4_nyu; @gemma4_blog; @ollama_qwen36].
+[^dd9]: Zob. [@cbi_aperture; @ffnews_aperture].
+[^dd10]: Zob. [@bp2026, część „Kwota inwestycji i struktura inwestycji”].
+[^dd11]: Zob. [@bp2026, część „Kluczowe ryzyka” i rozdz. 6].

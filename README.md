@@ -19,7 +19,8 @@ recoveris/
 │   ├── REJESTR_ZADAN.md     BIEŻĄCA lista zadań
 │   ├── model_check.py       przeliczenie liczb z biznesplanu i decku
 │   └── model_check_wynik.md wynik przeliczenia
-└── sources/spolka/          oryginały materiałów spółki (nie edytować)
+├── sources/spolka/          oryginały materiałów spółki (nie edytować)
+└── sources/dd_2026-07/      dokumenty z poprzedniej rundy, 07.2026 (nie edytować; raport Aperture poufny)
 ```
 
 ## Budowanie

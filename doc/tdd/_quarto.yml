@@ -7,12 +7,13 @@ book:
   title: "Recoveris AG"
   subtitle: "Techniczne badanie due diligence. Raport wstępny przed spotkaniem z zespołem"
   author: "Opracowanie robocze dla Invento F2"
-  date: "2026-12-13"
+  date: "2026-12-15"
   output-file: "Recoveris_TDD"
 
   chapters:
     - index.qmd
     - chapters/01_zakres.qmd
+    - chapters/01b_dd_2026.qmd
     - chapters/02_spolka.qmd
     - chapters/03_zespol.qmd
     - chapters/04_produkt.qmd

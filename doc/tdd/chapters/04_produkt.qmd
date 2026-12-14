@@ -6,11 +6,12 @@ Ocena wstępna: **wymaga wyjaśnienia**.
 
 | Komponent | Status wg BP (11.2026) | Wg decku (06.2026) | Ślad publiczny | Poziom |
 |---------------------|---------------------------------------------|---------------------------------------------|---------------------------------------------|--------------|
-| BIMS: Intake Portal | produkcja (my.recoveris.io); portale współbrandowane i white-label; asystent AI zbiera informacje | brak nazwy | strona WWW wymienia „BIMS (Case Management and Intake Portal)”[^p1] | D |
+| BIMS: Intake Portal | produkcja (my.recoveris.io); portale współbrandowane i white-label; asystent AI zbiera informacje | brak nazwy | strona WWW wymienia „BIMS (Case Management and Intake Portal)”[^p1]; dokumentacja z 07.2026: FrontOffice z logowaniem Google SSO lub e-mail, kreatorem zgłoszenia i czatem[^p8] | D |
+| Intake Agent | brak w BP | brak | dokumentacja z 07.2026: usługa czytająca wiadomości i załączniki zgłaszających, weryfikująca hashe transakcji we własnych indeksach i zapisująca pola sprawy w BIMS; modele Gemma 4 31B i Qwen3.6 35B na własnym serwerze GPU | D |
 | BIMS: Case Management Workspace | produkcja; stopniowe wdrożenia instytucjonalne | brak nazwy | jak wyżej | D |
-| AURA | MVP / API; trzech zintegrowanych dostawców | „Data and Tool agnostic” jako element przewagi | nie występuje na stronie WWW | D |
+| AURA | MVP / API; trzech zintegrowanych dostawców | „Data and Tool agnostic” jako element przewagi | nie występuje na stronie WWW; diagram z 07.2026: usługa Risk Score (Rust) z API Merkle Science, Elliptic i Nominis | D |
 | Tracker | produkcja; rozszerzenie Chrome v1.11.0 w Chrome Web Store; ponad 7 narzędzi analitycznych; testowany przez 4 klientów | brak | strona WWW: „Tracker (free seats for law enforcement)”; wpisu w Chrome Web Store nie odnaleziono wyszukiwarką | N |
-| CoTrace | wersja alfa dla Bitcoina i Ethereum; testy wewnętrzne | etap 2 „Co-pilot Integration”, wdrożenie 3Q2026, dokładność 84–95% | nie występuje na stronie WWW | D |
+| CoTrace | wersja alfa dla Bitcoina i Ethereum; testy wewnętrzne | etap 2 „Co-pilot Integration”, wdrożenie 3Q2026, dokładność 84–95% | nie występuje na stronie WWW; raport Aperture (07.2026): model na ok. 50 tys. ścieżek na sieć, dokładność wewnętrzna BTC ok. 98%, ETH ok. 86%, poza produkcją | D |
 | Model AI do dochodzeń | rozwijany równolegle; fine-tuning na danych ze spraw | etap 3 „Digital Investigator”, 2027, dokładność powyżej 95% | brak | D |
 | Inne nazwy na stronie WWW | brak w BP | brak | „Predictive Threat Intelligence”, „AI Investigation”, „Wallet Risk Intelligence”[^p1] | N |
 
@@ -86,3 +87,4 @@ Prosimy o demonstrację na żywo, na koncie testowym, w następującej kolejnoś
 [^p5]: Zob. [@coingape_upbit].
 [^p6]: Zob. [@finews_secret2025].
 [^p7]: Zob. [@forbes_zonda2026; @comparic_zonda].
+[^p8]: Zob. [@hltd2026; @arch2026; @aperture2026].

@@ -16,6 +16,29 @@ Ocena wstępna: **istotne ryzyko** (teza AI-native bez dowodów; prawa do danych
 | wzrost produktywności śledczych z 1,0 do 2,2 razy w latach 2026–2030 | BP 1.5 |
 | „agentic tracing”, triage wspomagany przez AI | strona WWW[^ai1] |
 
+## Stan według dokumentów z lipca 2026 r.
+
+Dokumentacja techniczna i raport Aperture opisują komponenty AI następująco.[^ai6]
+
+| Komponent | Według dokumentacji i raportu Aperture |
+|--------------|---------------------------------------------|
+| Intake Agent | czyta wiadomości i załączniki zgłaszających ze strumienia WebSocket BIMS; weryfikuje hashe transakcji we własnych indeksach; zapisuje dowody w sprawie; zmienia pola sprawy i leada na podstawie znaczników, które model dopisuje do odpowiedzi |
+| modele Intake Agent | Gemma 4 31B w BF16 (tekst), Qwen3.6 35B (obraz, np. zrzuty czatów); Ollama; serwer GPU 96 GB |
+| CoTrace | działa w Trackerze; dla adresu i transakcji wskazuje kandydatów na kolejny krok, wzbogaca je atrybucjami, szereguje według prawdopodobieństwa i generuje opis |
+| modele CoTrace | model prawdopodobieństwa z wartościami SHAP; dostrojony gemma-3-1b-it do opisów; serwer GPU 24 GB |
+| dane treningowe | ok. 50 tys. ścieżek transakcji na sieć; źródło nieopisane |
+| wyniki | dokładność wewnętrzna BTC ok. 98%, ETH ok. 86%; bez definicji i bez niezależnej weryfikacji |
+| status | model poza produkcją (07.2026); oceny śledczych „kciuk w górę/w dół” mają służyć poprawie modelu |
+| koszt | infrastruktura GPU ok. 5 tys. USD miesięcznie |
+
+Wnioski:
+
+- Lokalne modele rozwiązują problem przekazywania danych ofiar dostawcom modeli. Kosztem jest stała infrastruktura GPU i utrzymanie przez mały zespół.
+- Gemma 4 i Qwen3.6 są dostępne na licencji Apache 2.0.[^ai5] Dostrojony gemma-3-1b-it podlega warunkom Gemma Terms of Use, które przy instalacji u klienta trzeba przekazać dalej.
+- Dokładność 98% dla BTC przekracza cel etapu 3 z decku (powyżej 95% w 2027 r.), a mimo to model nie trafił do produkcji. Liczba mierzy więc zadanie inne niż to, które deck nazywa „dokładnością modelu”, albo zbiór testowy nie odpowiada pracy na sprawach. Przy BTC prosta heurystyka reszty transakcji daje wysoką trafność wyboru kolejnego kroku; bez wyniku tej heurystyki jako punktu odniesienia 98% nic nie mówi.
+- Intake Agent zmienia dane sprawy na podstawie wyjścia modelu, który czyta treści od zgłaszających. Zrzuty ekranu i wiadomości często pochodzą od sprawców. To typowy wektor pośredniego wstrzyknięcia poleceń. Dokumentacja nie opisuje zatwierdzania zmian przez człowieka ani listy pól, które model może zmieniać.
+- Dokumentacja wyklucza dane produkcyjne ze środowisk niższych, a modele uczono na ścieżkach ze spraw. Trzeba ustalić, gdzie i na jakich danych odbywa się trenowanie.
+
 ## Co znaczy „dokładność 84–95%”
 
 Deklaracja dokładności bez definicji zadania, zbioru testowego i punktu odniesienia nie ma wartości dowodowej. W dochodzeniach blockchain AI może pełnić co najmniej cztery różne funkcje, a każda wymaga innej miary:
@@ -47,7 +70,7 @@ Model trenowany na danych, do których spółka nie ma praw, jest aktywem obcią
 
 ## Architektura rozwiązania AI
 
-Dokumenty nie mówią, czy CoTrace to własny model, model ogólny dostrojony na danych spółki, czy model ogólny z narzędziami i pamięcią kontekstową (agent z RAG). Każda z tych opcji oznacza inne koszty, ryzyka i przewagi:
+Według dokumentacji z lipca 2026 r. CoTrace łączy własny klasyfikator prawdopodobieństwa z małym dostrojonym modelem językowym, a Intake Agent używa otwartych modeli hostowanych przez spółkę. Odpowiada to drugiemu i trzeciemu wariantowi z tabeli. Każda z opcji oznacza inne koszty, ryzyka i przewagi:
 
 | Wariant | Co oznacza dla TDD |
 |---------------------------------------------|---------------------------------------------|
@@ -55,7 +78,7 @@ Dokumenty nie mówią, czy CoTrace to własny model, model ogólny dostrojony na
 | dostrojony model otwarty, hostowany przez spółkę | wymaga zespołu ML, infrastruktury GPU i ewaluacji; daje kontrolę nad danymi |
 | własne klasyfikatory (np. heurystyki śledzenia, klasyfikacja adresów) | trwalsza przewaga, jeżeli dane są własne; wymaga udokumentowanych eksperymentów |
 
-Do ustalenia: dostawca i wersja modeli, miejsce przetwarzania, umowy powierzenia i zakaz trenowania po stronie dostawcy, koszt na sprawę, sposób zapisu promptów i odpowiedzi (ścieżka audytowa), zabezpieczenia przed wstrzyknięciem poleceń z danych zewnętrznych (np. z treści stron lub dokumentów przesłanych przez ofiary).
+Do ustalenia: miejsce przetwarzania (lokalizacja serwerów GPU), koszt na sprawę, sposób zapisu promptów i odpowiedzi (ścieżka audytowa), zabezpieczenia przed wstrzyknięciem poleceń z danych zewnętrznych (np. z treści stron lub dokumentów przesłanych przez ofiary).
 
 ## Nadzór człowieka i wartość dowodowa
 
@@ -81,3 +104,5 @@ Deklarowany wzrost produktywności z 1,0 do 2,2 razy wymaga punktu wyjścia. Nal
 [^ai2]: Zob. [@theblock_chainalysis_agents].
 [^ai3]: Zob. [@ai_act, zał. III pkt 6 lit. c i e].
 [^ai4]: Zob. [@whitecase_omnibus; @fpf_omnibus].
+[^ai5]: Zob. [@gemma4_blog; @ollama_qwen36].
+[^ai6]: Zob. [@hltd2026, rozdz. 4; @aperture2026, rozdz. 4 i 6].

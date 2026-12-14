@@ -68,6 +68,6 @@ Oceny w tym raporcie są wstępne, bo oparte na dokumentach i źródłach jawnyc
 
 ## Ograniczenia
 
-Raport nie opiera się na kodzie, dokumentacji technicznej, umowach ani danych finansowych innych niż zawarte w biznesplanie. Profile LinkedIn osób z zespołu nie były czytane bezpośrednio; dane o ich historii pochodzą z komunikatów prasowych, stron instytucji i agregatorów. Ustalenia dotyczące licencji dostawców danych opierają się na publicznych wzorcach umów; umowy indywidualne mogą zawierać odstępstwa. Ustalenia prawne mają charakter technicznej identyfikacji ryzyka i wymagają potwierdzenia przez prawnika.
+Raport nie opiera się na kodzie, umowach ani danych finansowych innych niż zawarte w biznesplanie. Dokumentacja techniczna, diagram architektury, potwierdzenie SOC 2 i raport TDD z lipca 2026 r. pochodzą od spółki; ich wiarygodność oceniono w rozdziale o dokumentach z poprzedniej rundy. Profile LinkedIn osób z zespołu nie były czytane bezpośrednio; dane o ich historii pochodzą z komunikatów prasowych, stron instytucji i agregatorów. Ustalenia dotyczące licencji dostawców danych opierają się na publicznych wzorcach umów; umowy indywidualne mogą zawierać odstępstwa. Ustalenia prawne mają charakter technicznej identyfikacji ryzyka i wymagają potwierdzenia przez prawnika.
 
 [^z1]: Zob. [@bp2026; @deck2026].

@@ -6,12 +6,13 @@
 |-------------------|------------------|---------------------------------------------|
 | Spółka i transakcja | wymaga wyjaśnienia | zmniejszenie rundy z 3,0 do 1,5 mln CHF; jednoosobowy zarząd; poprzednik Token Recovery |
 | Zespół | istotne ryzyko | brak lidera technologii; rozbieżności w opisie historii założycieli |
-| Produkt | wymaga wyjaśnienia | narzędzia wewnętrzne i MVP; zero przychodu z oprogramowania w 2026 r.; opóźniony co-pilot |
-| Architektura | wymaga wyjaśnienia | brak informacji |
-| Inżynieria | wymaga wyjaśnienia | brak informacji |
-| AI | istotne ryzyko | deklarowana dokładność bez definicji; prawa do danych treningowych niejasne; konkurencja agentów dostawców |
+| Dokumenty z poprzedniej rundy | wymaga wyjaśnienia | raport TDD dla Aperture bez weryfikacji, dla inwestora tej samej rundy; brak raportu prawnego DD |
+| Produkt | wymaga wyjaśnienia | rozbudowana platforma według dokumentacji spółki; warstwa ML poza produkcją (07.2026), CoTrace w alfie (11.2026); zero przychodu z oprogramowania w 2026 r. |
+| Architektura | wymaga wyjaśnienia | spójny podział komponentów; niespójność w hostingu i dostępności; pojedyncze punkty awarii; dane ofiar poza AWS |
+| Inżynieria | wymaga wyjaśnienia | deklaracje procesu (Jenkins, pull requesty, Dev/QA/Prod) bez dowodów; jeden inżynier infrastruktury |
+| AI | istotne ryzyko | dokładność bez definicji i punktu odniesienia; model poza produkcją; Intake Agent zapisuje dane spraw na podstawie wyjścia modelu; prawa do danych treningowych niejasne; konkurencja agentów dostawców |
 | Dane zewnętrzne | istotne ryzyko | możliwy konflikt AURA i CoTrace z licencjami dostawców |
-| Bezpieczeństwo | wymaga wyjaśnienia | SOC 2 bez szczegółów; brak testów penetracyjnych |
+| Bezpieczeństwo | wymaga wyjaśnienia | SOC 2 Type 2 za II kw. 2026 r. potwierdzony listem audytora; treść raportu nieznana; brak testów penetracyjnych |
 | Ochrona danych i regulacje | wymaga wyjaśnienia | art. 10 RODO; AI Act; DORA; licencje dochodzeniowe |
 | Własność intelektualna | istotne ryzyko | brak cesji od kontraktorów i osób spoza spółki |
 | Technologia a model | istotne ryzyko | plan wymaga zastąpienia oprogramowaniem około 73% pracy śledczych w 2030 r. |
@@ -19,28 +20,28 @@
 
 ## Wniosek
 
-Recoveris ma realną działalność usługową, rozpoznawalne kompetencje dochodzeniowe i sieć kontaktów z organami ścigania i firmami doradczymi. Technologia jest na etapie narzędzi wewnętrznych i MVP. Prognoza finansowa i wycena opierają się jednak na założeniu, że w ciągu czterech lat oprogramowanie przejmie większość pracy śledczych. Dokumenty nie dają podstaw, by to założenie uznać za prawdopodobne, a prawa spółki do danych i kodu, na których ma powstać ta technologia, nie są potwierdzone.
+Recoveris ma realną działalność usługową, rozpoznawalne kompetencje dochodzeniowe i sieć kontaktów z organami ścigania i firmami doradczymi. Dokumentacja spółki opisuje rozbudowaną platformę, ale jej warstwa AI w lipcu 2026 r. nie działała w produkcji, a w listopadzie pozostawała w alfie. Raport TDD z lipca 2026 r. nie zmienia tej oceny, bo nie weryfikował kodu ani modeli. Prognoza finansowa i wycena opierają się jednak na założeniu, że w ciągu czterech lat oprogramowanie przejmie większość pracy śledczych. Dokumenty nie dają podstaw, by to założenie uznać za prawdopodobne, a prawa spółki do danych i kodu, na których ma powstać ta technologia, nie są potwierdzone.
 
 Inwestycja w obecnym kształcie jest inwestycją w firmę usługową z opcją na produkt. Warunki transakcji powinny to odzwierciedlać: zamknięcie ryzyk prawnych przed wypłatą i powiązanie drugiej transzy z mierzalnymi wynikami automatyzacji.
 
 ## Warunki przed wypłatą pierwszej transzy
 
 | Nr | Warunek | Dowód spełnienia |
-|------------|---------------------------------------------|--------------------------|
+|------------|---------------------------------------------|---------------------------|
 | CP1 | dostęp do repozytoriów i demonstracja produktów na danych testowych | protokół z przeglądu kodu i demonstracji |
 | CP2 | umowy z dostawcami danych i pisemne potwierdzenie dopuszczalności AURA oraz trenowania modeli albo zmiana modelu AURA na pracę na licencjach klientów | umowy, zgody, opinia prawna |
 | CP3 | cesje praw do kodu, modeli i baz od wszystkich twórców od 2024 r. | komplet umów i cesji |
 | CP4 | oświadczenia i dokumenty dotyczące Token Recovery, Coinfirm/Lukka i Cybera (zakazy konkurencji, klienci, prawa do narzędzi) | dokumenty, oświadczenia w umowie inwestycyjnej |
-| CP5 | raport SOC 2 Type II z listem pomostowym i ostatni raport z testu penetracyjnego | raporty |
+| CP5 | pełny raport SOC 2 Type 2 (opis systemu, opinia, wyjątki, podorganizacje), list pomostowy, potwierdzenie u Sensiba i ostatni raport z testu penetracyjnego | raporty, potwierdzenie audytora |
 | CP6 | stan gotówki, przychody miesięczne od 06.2025 z podziałem na klientów, prognoza przepływów na 2027 r. | wyciągi, zestawienia |
-| CP7 | raporty z badania technologicznego i prawnego due diligence z 07.2026 | raporty i nazwy wykonawców |
-| CP8 | wskazanie osoby odpowiedzialnej za technologię albo plan jej zatrudnienia z terminem | umowa lub plan rekrutacji |
+| CP7 | raport z prawnego due diligence z 07.2026; zgoda Aperture i autora na użycie raportu TDD; informacja, czy Aperture zainwestował | raport, zgody |
+| CP8 | wskazanie osoby odpowiedzialnej za technologię albo plan jej zatrudnienia z terminem; tożsamość i obecny status CTO z raportu Aperture | umowa lub plan rekrutacji |
 | CP9 | umowa wewnątrzgrupowa z polską spółką zależną określająca własność IP i przepływ środków | projekt umowy |
 
 ## Zobowiązania poinwestycyjne
 
 | Nr | Zobowiązanie | Termin |
-|------------|---------------------------------------------|------------------|
+|------------|---------------------------------------------|------------|
 | ZP1 | zatrudnienie lub powołanie CTO | 3 miesiące |
 | ZP2 | rejestr zbiorów danych treningowych z podstawą prawną dla każdego | 3 miesiące |
 | ZP3 | DPIA dla dochodzeń, Intake Portal i trenowania modeli | 3 miesiące |
@@ -50,6 +51,9 @@ Inwestycja w obecnym kształcie jest inwestycją w firmę usługową z opcją na
 | ZP7 | kwartalne raporty dla Invento: przychody według klientów, gotówka, KPI produktu | od wypłaty |
 | ZP8 | badanie sprawozdania finansowego za 2026 r. | 6 miesięcy |
 | ZP9 | badanie znaków towarowych i zgłoszenie nazw produktów | 6 miesięcy |
+| ZP10 | zatwierdzanie przez człowieka zmian w sprawach proponowanych przez Intake Agent; dziennik zmian; testy odporności na wstrzyknięcie poleceń | 3 miesiące |
+| ZP11 | lista podprzetwarzających z lokalizacją danych (AWS, Hetzner, Wasabi, serwery GPU) | 3 miesiące |
+| ZP12 | kolejny raport SOC 2 Type 2 za okres co najmniej 6 miesięcy; ocena rozszerzenia o Processing Integrity i Privacy | 12 miesięcy |
 
 ## Wskaźniki drugiej transzy
 
@@ -59,7 +63,7 @@ Druga transza (do 400 tys. CHF) jest w biznesplanie uzależniona od „wprowadze
 |------------------------------------------|----------------|------------------------|
 | udział spraw zamkniętych z użyciem CoTrace | test ewaluacyjny przed wypłatą | do uzgodnienia po teście |
 | mediana czasu pracy śledczego na raport SoF | pomiar z ZP6 | spadek o uzgodniony procent |
-| precyzja przypisań CoTrace na zbiorze referencyjnym | test ewaluacyjny | do uzgodnienia po teście |
+| precyzja przypisań i trafność kolejnego kroku CoTrace na zbiorze referencyjnym, względem heurystyki bazowej | test ewaluacyjny | do uzgodnienia po teście |
 | liczba płacących klientów BIMS lub AURA | 0 w 2026 r. | co najmniej jeden kontrakt licencyjny |
 | przychód z oprogramowania | 0 w 2026 r. | do uzgodnienia |
 | zgody dostawców danych na model produktu | CP2 | utrzymane |

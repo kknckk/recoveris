@@ -1,6 +1,6 @@
 # Lista żądanych dokumentów i dostępów
 
-Priorytet 1: potrzebne do raportu końcowego i warunków przed wypłatą. Priorytet 2: potrzebne do pełnej oceny.
+Priorytet 1: potrzebne do raportu końcowego i warunków przed wypłatą. Priorytet 2: potrzebne do pełnej oceny. Stan na 15.12.2026: otrzymano dokumentację techniczną z 07.2026, diagram architektury, list Sensiba i raport TDD dla Aperture (rozdział o dokumentach z poprzedniej rundy).
 
 ## Spółka i finanse
 
@@ -13,7 +13,7 @@ Priorytet 1: potrzebne do raportu końcowego i warunków przed wypłatą. Priory
 | DRL05 | sprawozdanie finansowe za 2025 r. i dane zarządcze za 2026 r. | 1 |
 | DRL06 | model finansowy w arkuszu (nie PDF), z założeniami dotyczącymi produktywności i kosztów danych | 1 |
 | DRL07 | raport z prawnego due diligence z 07.2026 | 1 |
-| DRL08 | raport z badania technologicznego z 07.2026 | 1 |
+| DRL08 | raport z badania technologicznego z 07.2026: otrzymano 14.12.2026 (raport dla Aperture Capital); brak zgody Aperture i autora na użycie | 1 |
 
 ## Klienci i partnerzy
 
@@ -43,8 +43,8 @@ Priorytet 1: potrzebne do raportu końcowego i warunków przed wypłatą. Priory
 |-------------|---------------------------------------------|-----------------|
 | DRL21 | dostęp tylko do odczytu do wszystkich repozytoriów, w tym archiwalnych | 1 |
 | DRL22 | dostęp tylko do odczytu do CI/CD i konsoli chmury (lub zrzuty konfiguracji) | 1 |
-| DRL23 | diagram architektury i przepływu danych | 1 |
-| DRL24 | dokumentacja techniczna BIMS, AURA, Trackera, CoTrace; dokumentacja API | 1 |
+| DRL23 | diagram architektury i przepływu danych: otrzymano diagram komponentów z 07.2026; potrzebny aktualny diagram przepływu danych osobowych z granicami zaufania i plik źródłowy | 1 |
+| DRL24 | dokumentacja techniczna BIMS, AURA, Trackera, CoTrace; dokumentacja API: otrzymano opis ogólny v1.0 z 07.2026; potrzebna dokumentacja szczegółowa i API | 1 |
 | DRL25 | roadmapa produktu na 2027 r. z kamieniami milowymi | 1 |
 | DRL26 | raporty z ewaluacji CoTrace i modeli; rejestr eksperymentów | 1 |
 | DRL27 | rejestr zbiorów danych treningowych z pochodzeniem i podstawą prawną | 1 |
@@ -56,14 +56,23 @@ Priorytet 1: potrzebne do raportu końcowego i warunków przed wypłatą. Priory
 ## Bezpieczeństwo
 
 | Nr | Dokument | Priorytet |
-|-------------|-------------------------------------|-----------------|
-| DRL32 | raport SOC 2 Type II i list pomostowy | 1 |
+|-------------|---------------------------------------------|-----------------|
+| DRL32 | pełny raport SOC 2 Type 2 za 1.04–30.06.2026 (opis systemu, opinia, testy, wyjątki, podorganizacje, kontrole po stronie klienta) i list pomostowy; otrzymano tylko list Sensiba | 1 |
 | DRL33 | raporty z testów penetracyjnych | 1 |
 | DRL34 | polityki bezpieczeństwa (dostęp, zmiany, kopie, incydenty, OPSEC) | 2 |
 | DRL35 | rejestr incydentów od założenia | 1 |
 | DRL36 | plan ciągłości działania i raport z ostatniego testu odtworzenia | 2 |
 | DRL37 | lista podprzetwarzających | 1 |
 | DRL38 | polisy OC zawodowej, cyber i D&O | 1 |
+| DRL52 | zgoda spółki na bezpośredni kontakt z Sensiba w celu potwierdzenia raportu SOC 2 | 1 |
+| DRL53 | opis Intake Agent: lista pól zapisywanych przez model, zatwierdzanie zmian, dziennik zmian, testy wstrzyknięcia poleceń | 1 |
+| DRL54 | umowy z Hetzner, Wasabi, dostawcą serwerów GPU i AWS (w tym umowy powierzenia); lokalizacje danych | 1 |
+| DRL55 | opis klienta Telegrama i „CDA Channel”: konto, cel, zakres danych | 1 |
+| DRL56 | zgoda Aperture Capital i autora na korzystanie z raportu TDD; informacja o inwestycji Aperture | 1 |
+| DRL57 | umowy z Merkle Science, Elliptic, Nominis, Arkham i Global Ledger (API) | 1 |
+| DRL58 | raport z ewaluacji modelu CoTrace z lipca 2026 r.: definicja metryki, zbiór, podział, punkt odniesienia, wyniki | 1 |
+| DRL59 | koszty infrastruktury miesięcznie od 01.2026: AWS, Hetzner, GPU, Wasabi, API | 2 |
+| DRL60 | wykaz komponentów open source z licencjami (SBOM) | 2 |
 
 ## Dane osobowe i regulacje
 

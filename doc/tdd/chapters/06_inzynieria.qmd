@@ -1,10 +1,10 @@
 # Inżynieria oprogramowania
 
-Ocena wstępna: **wymaga wyjaśnienia** (brak informacji).
+Ocena wstępna: **wymaga wyjaśnienia** (deklaracje bez dowodów).
 
 ## Stan wiedzy
 
-Dokumenty nie opisują procesu wytwarzania oprogramowania, narzędzi, repozytoriów, testów ani odpowiedzialności za kod. Tracker ma numer wersji 1.11.0, co sugeruje regularne wydania, ale nie mówi nic o procesie.[^i1] Sam deck stawia tezę, że koszt krańcowy oprogramowania zmierza do zera, a produktem są dane i wyniki.[^i2] Jeżeli tak, kod Recoveris nie jest źródłem przewagi, a wartość tkwi w danych ze spraw i w prawie do ich użycia. To przesuwa ciężar TDD z jakości kodu na prawa do danych (rozdział o danych zewnętrznych i o IP).
+Biznesplan i deck nie opisują procesu wytwarzania oprogramowania. Dokumentacja techniczna z 07.2026 r. deklaruje: potok CI/CD w Jenkinsie z budowaniem, testami automatycznymi i kontrolami bezpieczeństwa; zmiany kodu przez pull requesty; rozdzielone środowiska Dev, QA i Prod z osobnymi poświadczeniami; brak danych produkcyjnych w środowiskach niższych; centralne logowanie, metryki i alerty.[^i3] Języki: TypeScript, Go, Rust, w kliencie Telegrama także C++. Deklaracje nie mówią, ile osób zatwierdza zmiany, jakie jest pokrycie testami ani kto ma dostęp do produkcji. Tracker ma numer wersji 1.11.0, co sugeruje regularne wydania, ale nie mówi nic o procesie.[^i1] Sam deck stawia tezę, że koszt krańcowy oprogramowania zmierza do zera, a produktem są dane i wyniki.[^i2] Jeżeli tak, kod Recoveris nie jest źródłem przewagi, a wartość tkwi w danych ze spraw i w prawie do ich użycia. To przesuwa ciężar TDD z jakości kodu na prawa do danych (rozdział o danych zewnętrznych i o IP).
 
 ## Zakres przeglądu kodu
 
@@ -44,3 +44,4 @@ Przegląd wymaga dostępu tylko do odczytu do wszystkich repozytoriów, w tym ar
 
 [^i1]: Zob. [@bp2026, rozdz. 1.2 i 2.1].
 [^i2]: Zob. [@deck2026, s. 7].
+[^i3]: Zob. [@hltd2026, rozdz. 3 i 7].

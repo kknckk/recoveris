@@ -6,16 +6,19 @@ Ocena wstępna: **wymaga wyjaśnienia**.
 
 Biznesplan podaje, że spółka uzyskała poświadczenie SOC 2 Type II w zakresie Security, Availability i Confidentiality „na etapie MVP”.[^b1] Strona „Trust & Security” opisuje program SOC 2 Type 2 „z niezależnym audytem” ze statusem „In place”, bez nazwy audytora, okresu badania i zakresu systemu.[^b2] Spółka nie deklaruje certyfikatu ISO/IEC 27001 ani testów penetracyjnych.
 
+List Sensiba LLP z 7.07.2026 r. potwierdza wydanie raportu SOC 2 Type 2 według kryteriów Security, Availability i Confidentiality za okres 1.04–30.06.2026 r., dla zakresu „Platform as a Service System”, z opinią datowaną 7.07.2026 r.[^b5] Forma listu odpowiada listom Sensiba publikowanym przez inne spółki. Dokumentacja techniczna z 3.07.2026 r. opisywała SOC 2 jako „w trakcie” i wymieniała kontrole: RBAC z zasadą najmniejszych uprawnień, TLS 1.2+, AES-256 w spoczynku, skanowanie podatności, polityki bezpieczeństwa, rozdzielenie środowisk.[^b6] Raport Aperture powtarza tę listę bez weryfikacji.
+
 ## SOC 2 Type II: co sprawdzić
 
-Raport SOC 2 Type II opisuje, czy kontrole działały skutecznie przez określony okres. Spółka powstała w czerwcu 2025 r., więc okres badania mógł obejmować najwyżej kilka miesięcy. To dopuszczalne, ale ogranicza wartość raportu.
+Raport SOC 2 Type II opisuje, czy kontrole działały skutecznie przez określony okres. Okres badania Recoveris trwał trzy miesiące i skończył się 30.06.2026 r., przed reorganizacją z października. Raport nie obejmuje kryteriów Processing Integrity i Privacy, istotnych przy materiale dowodowym i danych ofiar. Audytor i okres są znane; pozostałe elementy wymagają pełnego raportu.
 
 | Element raportu | Pytanie |
 |-----------------|---------------------------------------------|
-| audytor | jaka firma audytorska wydała raport i czy jest uprawniona do wydawania poświadczeń AICPA |
-| okres badania | od kiedy do kiedy; czy jest list pomostowy na okres po raporcie |
-| opis systemu | czy zakres obejmuje BIMS, Intake Portal, Tracker, CoTrace i integracje z dostawcami, czy tylko infrastrukturę biurową |
-| podorganizacje | którzy dostawcy (chmura, modele AI, Deel) są wyłączeni metodą carve-out |
+| audytor | Sensiba LLP; potwierdzić fakt wydania i treść opinii bezpośrednio u audytora |
+| okres badania | 1.04–30.06.2026; czy trwa drugi okres i czy jest list pomostowy na okres po 30.06.2026 |
+| opis systemu | czy „Platform as a Service System” obejmuje FrontOffice, BIMS, Tracker, CoTrace, Intake Agent, serwery GPU, węzły Hetzner i kopie w Wasabi |
+| opinia | bez zastrzeżeń czy z zastrzeżeniami |
+| podorganizacje | którzy dostawcy (AWS, Hetzner, Wasabi, dostawca GPU, Deel) są wyłączeni metodą carve-out |
 | wyjątki | jakie odstępstwa audytor stwierdził i czy zostały usunięte |
 | kontrole po stronie klienta | jakie obowiązki spółka przenosi na klientów |
 | platforma | czy spółka korzysta z platformy automatyzacji zgodności i czy polityki są dostosowane, czy szablonowe |
@@ -25,10 +28,13 @@ Po reorganizacji z października 2026 r. odeszło sześć osób. Należy sprawdz
 ## Obszary podwyższonego ryzyka
 
 | Obszar | Ryzyko | Oczekiwany dowód |
-|------------------------|---------------------------------------------|---------------------------------------------|
+|--------------------|---------------------------------------------|---------------------------------------------|
 | Intake Portal | publiczny formularz zbierający dokumenty tożsamości i dane finansowe ofiar; cel ataków i wycieków | test penetracyjny aplikacji, ochrona przed złośliwymi plikami, retencja dokumentów |
 | rozszerzenie Tracker | działa w przeglądarkach śledczych i funkcjonariuszy, w których są otwarte sesje narzędzi analitycznych; przejęcie kanału aktualizacji dałoby dostęp do tych sesji | manifest i lista uprawnień, kontrola konta wydawcy w Chrome Web Store, proces wydań i przeglądu kodu |
-| dane spraw w modelach AI | treść spraw przekazywana zewnętrznemu dostawcy modelu; ryzyko wstrzyknięcia poleceń z dokumentów | umowy z dostawcą, konfiguracja retencji, testy odporności na wstrzyknięcie poleceń |
+| Intake Agent | model czyta wiadomości i zrzuty ekranu od zgłaszających (często materiały sprawców) i na podstawie własnych znaczników zmienia pola sprawy w BIMS; pośrednie wstrzyknięcie poleceń może zmienić dane sprawy lub dowody | lista pól zapisywanych przez model, zatwierdzanie przez człowieka, dziennik zmian, testy odporności na wstrzyknięcie poleceń |
+| serwery poza AWS | węzły na serwerach Hetzner, serwery GPU o nieoznaczonej lokalizacji, kopie w Wasabi; dokumentacja podaje tylko AWS | lista podprzetwarzających i lokalizacji, zakres SOC 2, umowy powierzenia |
+| klient Telegrama | klient Go i C++ (prawdopodobnie TDLib) na nieznanym koncie wysyła dane do „CDA Channel” | cel, konto, zakres danych, zabezpieczenie sesji |
+| środowiska dev i qa | domeny dev- i qa-administration.recoveris.net w internecie | kontrola dostępu do środowisk niższych |
 | klucze API dostawców danych | wyciek kluczy oznacza koszt i naruszenie licencji | menedżer sekretów, rotacja, wynik skanu repozytoriów |
 | integralność dowodów | atrybucje dostawców zmieniają się w czasie; raport musi być odtwarzalny na dzień sporządzenia | wersjonowanie raportów, zapis stanu atrybucji, skróty kryptograficzne i znaczniki czasu |
 | bezpieczeństwo operacyjne śledczych | kontakt z infrastrukturą przestępców, depozyty testowe (np. w sprawie Zondacrypto[^b3]) | procedury OPSEC, oddzielne tożsamości i infrastruktura, zasady posiadania kryptoaktywów |
@@ -48,3 +54,5 @@ Do sprawdzenia: plan reagowania na incydenty, rejestr incydentów od założenia
 [^b2]: Zob. [@recoveris_trust].
 [^b3]: Zob. [@forbes_zonda2026].
 [^b4]: Zob. [@bitdefender_recovery].
+[^b5]: Zob. [@sensiba2026; @sensiba_novade].
+[^b6]: Zob. [@hltd2026, rozdz. 6; @aperture2026, rozdz. 7].

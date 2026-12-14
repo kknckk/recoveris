@@ -65,7 +65,7 @@ Przeliczenie cap table jest wewnętrznie spójne: udziały nowych inwestorów od
 | VerifyVASP (Singapur), 8% przed rundą | dostawca rozwiązań Travel Rule; inwestor wiodący rundy 2025 | wśród inwestorów VerifyVASP są Chainalysis (inwestycja strategiczna) i FTX Ventures;[^s3] dostęp do sieci „190+ VASP” jest argumentem przewagi Recoveris i zależy od tej relacji |
 | BTCS S.A. (Warszawa), SAFE 100 tys. CHF | spółka publiczna; umowa o przedstawianiu klientów za udział w przychodach | relacja inwestor-dostawca kanału sprzedaży; warunki prowizji nieznane[^s4] |
 | Hummingbird Capital (Zurych), dwóch aniołów (Julius Baer, Temasek) | SAFE 2025 | brak wpływu technicznego |
-| A. Bezner, Clearledger, L. Müller, Aperture | runda 2026 | do ustalenia: czy Clearledger lub Aperture mają relacje handlowe ze spółką |
+| A. Bezner, Clearledger, L. Müller, Aperture Capital (Genewa, 135 tys. CHF) | runda 2026 | Aperture zamówił raport TDD z 26.07.2026 r., na który powołuje się biznesplan; do ustalenia: czy inwestycja Aperture doszła do skutku oraz czy Clearledger lub Aperture mają relacje handlowe ze spółką[^s20] |
 | Invento F2 | fundusz VC współfinansowany przez PFR Ventures z programu FENG[^s5] | wymóg wydatkowania 100% pierwszej transzy w Polsce |
 
 ## Spółka polska i przepływ środków
@@ -91,3 +91,4 @@ Przychód Recoveris w pierwszych siedmiu miesiącach (540,5 tys. CHF) i szybkie 
 [^s6]: Zob. [@prn_tr_cybera2024].
 [^s7]: Zob. [@prn_tr_pounder2025; @cbi_tokenrecovery].
 [^s8]: Zob. [@bsv_tokenrecovery].
+[^s20]: Zob. [@aperture2026; @cbi_aperture].

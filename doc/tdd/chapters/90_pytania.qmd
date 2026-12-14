@@ -2,7 +2,7 @@
 
 Priorytet A: zadać na spotkaniu. Priorytet B: zadać na spotkaniu, jeżeli starczy czasu, w przeciwnym razie przesłać na piśmie po spotkaniu. Kolumna „Do kogo” wskazuje osobę, która powinna odpowiedzieć.
 
-Proponowany porządek (ok. 3 godziny): wprowadzenie i lista uczestników (10 min), demonstracja produktów (45 min), produkt, AI i dane (45 min), bezpieczeństwo i IP (25 min), zespół i historia (25 min), finanse i klienci (20 min), ustalenia końcowe (10 min). Demonstracja na początku, żeby pytania odnosiły się do tego, co pokazano.
+Proponowany porządek (ok. 3 godziny 20 minut): wprowadzenie i lista uczestników (10 min), demonstracja produktów (45 min), dokumenty z lipca 2026 r. i architektura (20 min), produkt, AI i dane (45 min), bezpieczeństwo i IP (25 min), zespół i historia (25 min), finanse i klienci (20 min), ustalenia końcowe (10 min). Demonstracja na początku, żeby pytania odnosiły się do tego, co pokazano. Przy braku czasu z sekcji o dokumentach z lipca zadać tylko pytania A.
 
 Prośba do spółki przed spotkaniem: udział osoby kierującej inżynierią i osoby odpowiedzialnej za AI, konto testowe z danymi przykładowymi, dostęp do ekranu z działającym środowiskiem.
 
@@ -12,8 +12,45 @@ Prośba do spółki przed spotkaniem: udział osoby kierującej inżynierią i o
 |------------|---------------------------------------------|----------------|-----------------|
 | Q001 | Kto z zespołu odpowiada za technologię i kto podejmuje decyzje o architekturze, wyborze dostawców i wydaniach? Czy ta osoba jest na spotkaniu? | CEO | A |
 | Q002 | Kto przygotował biznesplan dla Invento i kto zatwierdził jego treść po stronie spółki? | CEO | B |
-| Q003 | Czy możemy dostać raport z badania technologicznego z lipca 2026 r. z oceną „HIGH Technical Investment Confidence”? Kto go wykonał, na czyje zlecenie, jaki był zakres i czy autor miał dostęp do kodu? | CEO, COO | A |
+| Q003 | Raport TDD z 26.07.2026 r. dla Aperture Capital otrzymaliśmy. Czy to jedyne badanie technologiczne z 2026 r.? Szczegółowe pytania: sekcja „Dokumenty z poprzedniej rundy”. | CEO, COO | B |
 | Q004 | Czy możemy dostać raport z prawnego due diligence z lipca 2026 r.? Kto go wykonał i na czyje zlecenie? | COO | A |
+
+## Dokumenty z poprzedniej rundy (07.2026)
+
+Dotyczy dokumentacji technicznej z 3.07.2026 r., diagramu architektury, listu Sensiba z 7.07.2026 r. i raportu TDD dla Aperture Capital z 26.07.2026 r.
+
+| Nr | Pytanie | Do kogo | Priorytet |
+|------------|---------------------------------------------|--------------|-----------------|
+| Q144 | Z kim jako „CTO” rozmawiał autor raportu Aperture? Czy ta osoba nadal pracuje w spółce, w jakim wymiarze i na jakiej umowie? Jeżeli odeszła, kiedy i kto przejął jej obowiązki? | CEO | A |
+| Q145 | Kto zlecił i kto zapłacił za raport Aperture? Czy Aperture zainwestował 135 tys. CHF i na jakich warunkach? | CEO, COO/CFO | A |
+| Q146 | Czy Aperture i autor zgodzili się na przekazanie raportu Invento? Czy możemy porozmawiać z autorem? Jakie ma doświadczenie i czy ma relacje ze spółką? | CEO | B |
+| Q147 | Biznesplan przypisuje „badaniu przedinwestycyjnemu z lipca 2026 r.” cztery ryzyka (koncentracja przychodów, dostawcy danych, cykle sprzedaży, zatrudnienie), których nie ma w raporcie Aperture. Z którego dokumentu pochodzą? | COO | A |
+| Q148 | Czy dokumentacja techniczna i diagram były aktualizowane po lipcu 2026 r.? Co zmieniło się po reorganizacji? | inżynieria | A |
+| Q149 | Prosimy o pełny raport SOC 2 Type 2 i zgodę na bezpośredni kontakt z Sensiba. Czy opinia jest bez zastrzeżeń? Ile wyjątków stwierdzono? | COO | A |
+| Q150 | Które komponenty obejmuje „Platform as a Service System”: FrontOffice, BIMS, Tracker, CoTrace, Intake Agent, serwery GPU, węzły Hetzner, kopie w Wasabi? Którzy dostawcy są wyłączeni metodą carve-out? | COO, inżynieria | A |
+| Q151 | Czy trwa drugi okres badania SOC 2? Czy jest list pomostowy? Kto po reorganizacji odpowiada za program i na jakiej platformie (Drata, Vanta, inna) jest prowadzony? Czy dostępy osób, które odeszły w październiku, odebrano w terminie? | COO | A |
+| Q152 | Dokumentacja podaje, że system działa na AWS, a diagram pokazuje węzły na serwerach Hetzner. Gdzie działają serwery GPU 96 GB i 24 GB? Jakie dane zgłaszających trafiają na serwery poza AWS? | inżynieria | A |
+| Q153 | Dokumentacja deklaruje wysoką dostępność w wielu centrach danych, a diagram pokazuje jeden węzeł na sieć i jeden serwer GPU na funkcję. Co się dzieje przy awarii serwera GPU lub węzła? Jakie są RPO i RTO? Kiedy testowano odtworzenie z Wasabi? | inżynieria | B |
+| Q154 | Węzły: pełne archiwum czy węzły przycinane? Indeks całej historii czy tylko monitorowanych adresów? Rozmiar baz, czas synchronizacji, obsługa reorganizacji łańcucha. Dlaczego węzeł Avalanche oznaczono linią przerywaną? | inżynieria | B |
+| Q155 | Jak spółka śledzi środki w sieciach bez własnego węzła (Solana, TON, XRP, Polygon)? Czy planuje kolejne sieci? | inżynieria | B |
+| Q156 | Intake Agent zmienia pola sprawy na podstawie znaczników dopisywanych przez model. Które pola może zmienić? Czy człowiek zatwierdza zmianę? Jak spółka chroni się przed wstrzyknięciem poleceń w wiadomościach i zrzutach ekranu, które często pochodzą od sprawców? | inżynieria | A |
+| Q157 | Czy Intake Agent informuje zgłaszającego, że rozmawia z systemem AI (art. 50 ust. 1 AI Act, od 2.08.2026)? | inżynieria | A |
+| Q158 | Gemma 4 31B jest modelem multimodalnym. Dlaczego zrzuty ekranu analizuje osobny model Qwen? Jak zmierzono jakość ekstrakcji danych ze zrzutów? | inżynieria | B |
+| Q159 | CoTrace: skąd pochodzi ok. 50 tys. ścieżek na sieć (sprawy własne, dane dostawców, zbiory publiczne)? Kto je oznaczył i z ilu spraw pochodzą? | inżynieria, CIO | A |
+| Q160 | Dokładność BTC ok. 98% i ETH ok. 86%: co dokładnie mierzono (pierwszy kandydat czy jeden z kilku)? Jaki wynik daje na tym zbiorze prosta heurystyka reszty transakcji? Czy zbiór testowy oddzielono według spraw, czy losowo? | inżynieria | A |
+| Q161 | Deck stawiał etapowi 2 cel 84–95%, a etapowi 3 powyżej 95%. Jeżeli model BTC miał 98% w lipcu, co blokuje wdrożenie produkcyjne? | inżynieria | A |
+| Q162 | Ile ocen „kciuk w górę/w dół” zebrano od lipca? Czy model był od tego czasu trenowany ponownie? | inżynieria | B |
+| Q163 | Gdzie i na jakich danych odbywa się trenowanie i dostrajanie modeli, skoro dokumentacja wyklucza dane produkcyjne ze środowisk niższych? | inżynieria | A |
+| Q164 | Tracker zapisuje metadane śledzenia z narzędzi takich jak Chainalysis Reactor i TRM, „aby odtworzyć ścieżkę w innych narzędziach”. Jakie dane trafiają do baz Recoveris? Czy umowy tych dostawców na to pozwalają? | inżynieria, COO | A |
+| Q165 | Diagram wskazuje w ocenie ryzyka API Merkle Science, Elliptic i Nominis. Czy to trzej dostawcy AURA z biznesplanu? Czyje to licencje i czy pozwalają łączyć wyniki w jedną ocenę i sprzedawać ją dalej? | inżynieria, COO | A |
+| Q166 | Klient Telegrama (Go i C++) wysyła dane do „CDA Channel”. Co to za kanał? Czy klient działa na koncie użytkownika (TDLib), czy jako bot? Do czego służy: powiadomienia, monitorowanie grup, kontakt ze sprawcami? | inżynieria, CIO | A |
+| Q167 | Kopie w Wasabi: region, umowa powierzenia, kto przechowuje klucze szyfrowania. | inżynieria | B |
+| Q168 | Kim jest „infrastructure engineer”, do którego trafiają alerty? Ile osób ma dostęp administracyjny do produkcji, w tym do serwerów Hetzner i GPU? | inżynieria | A |
+| Q169 | Ile miesięcznie kosztuje infrastruktura: AWS, Hetzner, GPU (raport Aperture: ok. 5 tys. USD), Wasabi, API dostawców? | COO/CFO | B |
+| Q170 | Ile dochodzeń spółka obsłużyła w 2026 r. do dziś? W lipcu zespół nie podał tej liczby autorowi raportu Aperture. | COO | A |
+| Q171 | Czy kod DocuSeal (AGPL-3.0) był modyfikowany? Czy spółka ma wykaz komponentów open source i ich licencji? | inżynieria | B |
+| Q172 | Czy środowiska dev i qa (dev- i qa-administration.recoveris.net) są dostępne z internetu? Jak są chronione? | inżynieria | B |
+| Q173 | Czy modele lub BIMS zainstalowano kiedykolwiek u klienta (instalacja lokalna, chmura prywatna), co raport Aperture podaje jako cel lokalnej infrastruktury AI? | CEO, inżynieria | B |
 
 ## Demonstracja
 
@@ -21,10 +58,11 @@ Prośba do spółki przed spotkaniem: udział osoby kierującej inżynierią i o
 |------------|---------------------------------------------|-----------------|
 | Q005 | Zgłoszenie sprawy przez Intake Portal partnera white-label i jej obsługa w Case Management Workspace. Pokazanie separacji danych między partnerami. | A |
 | Q006 | Analiza jednego adresu BTC i jednego ETH w AURA: wyniki co najmniej dwóch dostawców, przykład rozbieżności i sposób jej rozstrzygnięcia. | A |
-| Q007 | Tracker: instalacja, lista uprawnień w manifeście, praca z narzędziami zewnętrznymi, miejsce zapisu wyników. | A |
+| Q007 | Tracker: instalacja, lista uprawnień w manifeście, praca z narzędziami zewnętrznymi, miejsce zapisu wyników, w tym metadanych śledzenia z Chainalysis Reactor lub TRM. | A |
 | Q008 | CoTrace na sprawie, której nie użyto do trenowania: propozycje kroków, uzasadnienia, ścieżka audytowa. | A |
 | Q009 | Wygenerowanie raportu SoF i raportu dowodowego: szablon, wersjonowanie, podpis, zapis stanu atrybucji. | A |
 | Q010 | Panel administracyjny: role, logi dostępu, retencja, usuwanie danych. | B |
+| Q176 | Intake Agent: zgłoszenie ze zrzutem ekranu; które pola sprawy zmienia model, czy człowiek zatwierdza zmianę, gdzie jest dziennik zmian. | A |
 
 ## Spółka, runda i płynność
 
@@ -78,7 +116,7 @@ Prośba do spółki przed spotkaniem: udział osoby kierującej inżynierią i o
 | Q041 | Ilu użytkowników zewnętrznych ma BIMS? Którzy klienci lub partnerzy korzystają z Case Management Workspace? | CIO | A |
 | Q042 | Ile portali partnerskich działa? Czy są to osobne instancje, czy jedna baza z konfiguracją? | inżynieria | A |
 | Q043 | Global Ledger: ok. 400 zgłoszeń w pierwszym miesiącu. Ile z nich zamieniło się w płatne sprawy? Jaka jest umowa z Global Ledger i kto jest właścicielem danych zgłaszających? | CEO | A |
-| Q044 | Jak działa asystent AI w Intake Portal? Czy informuje użytkownika, że rozmawia z AI? Który model, gdzie przetwarzane są dane? | inżynieria | A |
+| Q044 | Czy asystent AI w Intake Portal to Intake Agent z dokumentacji z 07.2026? Pytania szczegółowe: Q156–Q158. | inżynieria | B |
 | Q045 | Jak portal chroni się przed złośliwymi plikami, botami i podszywaniem się pod Recoveris? | inżynieria | B |
 | Q046 | Na czym polega pilotaż BIMS z Guardia di Finanza: zakres, okres, wersja (SaaS czy instalacja lokalna), umowa, rezultaty? | CEO | A |
 | Q047 | Czy BIMS może działać w instalacji lokalnej lub w chmurze suwerennej, czego często wymagają organy ścigania? | inżynieria | B |
@@ -87,7 +125,7 @@ Prośba do spółki przed spotkaniem: udział osoby kierującej inżynierią i o
 
 | Nr | Pytanie | Do kogo | Priorytet |
 |------------|---------------------------------------------|------------------|-----------------|
-| Q048 | Których trzech dostawców integruje AURA? Na jakich licencjach: Recoveris czy klientów? | inżynieria | A |
+| Q048 | Czy AURA integruje tylko Merkle Science, Elliptic i Nominis (diagram z 07.2026)? Na jakich licencjach: Recoveris czy klientów? | inżynieria | A |
 | Q049 | Na czym polega „uzgadnianie” wyników: reguły, wagi, model? Jak użytkownik widzi, skąd pochodzi każda informacja? | inżynieria | A |
 | Q050 | Czy dostawcy wiedzą o AURA i zgodzili się na łączenie ich danych? Prosimy o korespondencję lub zgody. | CEO | A |
 | Q051 | Czy AURA przechowuje wyniki dostawców? Jak długo? Czy te dane są używane do trenowania modeli? | inżynieria | A |
@@ -165,8 +203,8 @@ Prośba do spółki przed spotkaniem: udział osoby kierującej inżynierią i o
 
 | Nr | Pytanie | Do kogo | Priorytet |
 |------------|---------------------------------------------|------------------|-----------------|
-| Q096 | Kto wydał raport SOC 2 Type II? Jaki był okres badania, zakres systemu i czy są wyjątki? Prosimy o raport i list pomostowy. | COO | A |
-| Q097 | Czy spółka korzysta z platformy automatyzacji zgodności (np. Vanta, Drata)? | COO | B |
+| Q096 | SOC 2: zob. Q149–Q151 (audytor i okres znane z listu Sensiba). | COO | B |
+| Q097 | Zob. Q151. | COO | B |
 | Q098 | Czy wykonano test penetracyjny Intake Portal, BIMS i Trackera? Kiedy, kto, z jakim wynikiem? | inżynieria | A |
 | Q099 | Czy od założenia wystąpił incydent bezpieczeństwa lub naruszenie ochrony danych? | COO | A |
 | Q100 | Jak spółka chroni integralność dowodów (skróty, znaczniki czasu, wersje raportów, zapis stanu atrybucji)? | CIO | A |

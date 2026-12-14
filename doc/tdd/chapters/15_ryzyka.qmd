@@ -3,10 +3,10 @@
 Prawdopodobieństwo (P) i wpływ (W) w skali: wysokie (W), średnie (Ś), niskie (N). Postępowanie: CP oznacza warunek przed wypłatą, ZP zobowiązanie poinwestycyjne, KPI wskaźnik drugiej transzy.
 
 | ID | Obszar | Ryzyko | P | W | Podstawa | Postępowanie |
-|------------|-----------------|---------------------------------------------|------------|------------|------------------------|------------------------------------------|
+|------------|------------------|---------------------------------------------|------------|------------|-------------------------|---------------------------------------------|
 | R01 | AI, model | automatyzacja nie osiągnie poziomu potrzebnego do obsłużenia planowanego wolumenu (8,2x na śledczego) | W | W | rozdz. o modelu i AI | test ewaluacyjny przed wypłatą; KPI automatyzacji |
 | R02 | dane | licencje dostawców zabraniają łączenia danych i trenowania modeli; AURA i CoTrace niezgodne z licencjami | Ś | W | publiczne wzorce Chainalysis i TRM | CP: umowy i zgody dostawców |
-| R03 | zespół | brak lidera technologii; trzech nowych inżynierów w Polsce bez kierownictwa | W | W | dokumenty nie wskazują CTO | CP: wskazanie osoby lub plan rekrutacji z terminem |
+| R03 | zespół | brak lidera technologii; trzech nowych inżynierów w Polsce bez kierownictwa | W | W | BP nie wskazuje CTO; raport Aperture z 07.2026 opisuje rozmowy z CTO | CP: wskazanie osoby lub plan rekrutacji z terminem |
 | R04 | IP | kod kontraktorów sprzed 07.2026 i kod spoza spółki bez cesji | Ś | W | prawne DD, model zatrudnienia | CP: cesje od wszystkich autorów |
 | R05 | zespół, IP | roszczenia Token Recovery lub jej właścicieli (klienci, narzędzia, zakaz konkurencji) | Ś | Ś | historia założycieli | CP: oświadczenia i dokumenty dotyczące Token Recovery |
 | R06 | przychody | koncentracja na Cybera/Coinbase; Coinbase ma innego partnera aftercare | W | W | BP, Coinbase Help Center | rozmowa referencyjna z Cybera; umowy |
@@ -15,8 +15,8 @@ Prawdopodobieństwo (P) i wpływ (W) w skali: wysokie (W), średnie (Ś), niskie
 | R09 | konflikt interesów | rola R. Biedy w Cybera; inwestorzy będący partnerami handlowymi | Ś | Ś | The Org, BTCS, VerifyVASP | ujawnienie i zasady w umowie |
 | R10 | konkurencja | agenci AI Chainalysis i TRM odbierają wartość CoTrace | W | W | premiery z 03.2026 | test porównawczy; zmiana pozycjonowania |
 | R11 | dostawcy | dostawca uzna Recoveris za konkurenta i wypowie licencję | Ś | W | wzorce umów, pozycjonowanie | plan awaryjny; dywersyfikacja |
-| R12 | bezpieczeństwo | raport SOC 2 o wąskim zakresie lub z wyjątkami; brak testów penetracyjnych | Ś | Ś | brak szczegółów | CP: raport SOC 2 i pentest |
-| R13 | bezpieczeństwo | kompromitacja rozszerzenia Tracker lub Intake Portal | N | W | architektura nieznana | przegląd kodu i uprawnień |
+| R12 | bezpieczeństwo | raport SOC 2 za trzy miesiące sprzed reorganizacji, bez Processing Integrity i Privacy; zakres i wyjątki nieznane; brak testów penetracyjnych | Ś | Ś | list Sensiba z 07.2026 | CP: pełny raport, list pomostowy, pentest |
+| R13 | bezpieczeństwo | kompromitacja rozszerzenia Tracker lub Intake Portal | N | W | dokumentacja z 07.2026 bez opisu kanału wydań | przegląd kodu i uprawnień |
 | R14 | dane osobowe | brak podstawy z art. 10 RODO dla przetwarzania danych o przestępstwach | Ś | W | charakter działalności | opinia prawna |
 | R15 | dane osobowe | trenowanie modeli na danych ofiar i klientów bez podstawy prawnej | Ś | W | deklaracje o fine-tuningu | DPIA, rejestr zbiorów treningowych |
 | R16 | regulacje AI | CoTrace dla organów ścigania w kategorii wysokiego ryzyka AI Act od 12.2027 | Ś | Ś | zał. III pkt 6 | plan zgodności, budżet |
@@ -31,3 +31,10 @@ Prawdopodobieństwo (P) i wpływ (W) w skali: wysokie (W), średnie (Ś), niskie
 | R25 | znaki | kolizja oznaczenia AURA z istniejącymi znakami | Ś | N | powszechność oznaczenia | badanie znaków |
 | R26 | roadmapa | opóźnienia produktu (co-pilot z 3Q2026 w alfie w 11.2026) | W | Ś | deck a BP | harmonogram z kamieniami milowymi w umowie |
 | R27 | dowody | raporty nieodtwarzalne po zmianie atrybucji u dostawców | Ś | Ś | charakter danych | wersjonowanie i zapis stanu atrybucji |
+| R28 | bezpieczeństwo, AI | pośrednie wstrzyknięcie poleceń w Intake Agent zmienia dane sprawy lub dowody | Ś | W | dokumentacja z 07.2026: model zapisuje pola sprawy na podstawie własnych znaczników | ZP: zatwierdzanie przez człowieka, dziennik zmian, testy |
+| R29 | infrastruktura | pojedyncze punkty awarii (jeden węzeł na sieć, jeden serwer GPU na funkcję) przy deklarowanej wysokiej dostępności | Ś | Ś | diagram a dokumentacja | przegląd architektury, plan ciągłości działania |
+| R30 | dane | Tracker zapisuje w bazach Recoveris dane z interfejsów Chainalysis i TRM | Ś | W | dokumentacja Trackera | CP2: umowy dostawców; ograniczenie zakresu zapisu |
+| R31 | wiarygodność | ocena HIGH z raportu Aperture traktowana jako dowód jakości technologii | W | Ś | raport bez weryfikacji, dla inwestora tej samej rundy, sprzed reorganizacji | własny przegląd techniczny; raport tylko jako zapis deklaracji |
+| R32 | zespół | odejście CTO z 07.2026; jeden inżynier infrastruktury | Ś | W | raport Aperture, dokumentacja | identyfikacja osób; ZP1 |
+| R33 | regulacje | klient Telegrama na koncie użytkownika: regulamin, dane osób trzecich, wartość dowodowa | Ś | Ś | diagram | opis celu; opinia prawna |
+| R34 | dane osobowe | dane ofiar na serwerach poza AWS (GPU, Wasabi) bez ujawnienia podprzetwarzających | Ś | Ś | diagram, dokumentacja | lista podprzetwarzających; umowy powierzenia |

@@ -68,6 +68,8 @@ Profil R. Biedy to śledczy i ekspert od metodyki dochodzeń. Żadne źródło n
 
 Biznesplan podaje 6 osób w produkcie i inżynierii, w tym „specjalistę od sztucznej inteligencji” i „osobę prowadzącą linię produktową”, a tabela zatrudnienia na 2026 r. podaje 7. Pięć osób pracuje w Polsce. Dokumenty nie podają nazwisk, stanowisk, stażu, technologii ani tego, kto zatwierdza zmiany w kodzie i odpowiada za bezpieczeństwo. W źródłach jawnych nie znaleziono osób przedstawiających się jako inżynierowie Recoveris.
 
+Raport TDD przygotowany 26.07.2026 r. dla Aperture Capital opiera się na rozmowach z „Chief Technology Officer” i członkami zespołu inżynierskiego. Autor ocenia kompetencje CTO wysoko: architektura, infrastruktura blockchain, uczenie maszynowe, systemy rozproszone.[^t23] Raport nie podaje nazwiska. Biznesplan z listopada nie wymienia CTO, a odpowiedzialność za technologię przypisuje R. Biedzie, który nie ma udokumentowanego doświadczenia inżynierskiego. Albo CTO odszedł między lipcem a listopadem (np. przy redukcji z 24 do 18 osób), albo tytuł CTO nosi osoba spoza listy w biznesplanie. Dokumentacja techniczna wskazuje też jednego „infrastructure engineer”, do którego trafiają alerty. Obie osoby trzeba zidentyfikować na spotkaniu.
+
 Dla spółki, której tezą jest „AI-native investigations”, brak wskazanego lidera technologii jest ustaleniem kluczowym. Środki Invento mają sfinansować trzech nowych specjalistów w Polsce; nie wiadomo, kto będzie nimi kierował.
 
 ## Liczebność i zmiany
@@ -125,3 +127,4 @@ W kilku miejscach biznesplan opisuje osiągnięcia mocniej niż źródła jawne:
 [^t20]: Zob. [@finews_secret2025].
 [^t21]: Zob. [@bp2026, rozdz. 5.2 i „Kluczowe ryzyka”].
 [^t22]: Zob. [@seedtable_recoveris].
+[^t23]: Zob. [@aperture2026, rozdz. 2, 3 i 6].

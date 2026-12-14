@@ -1,29 +1,56 @@
 # Architektura i infrastruktura
 
-Ocena wstępna: **wymaga wyjaśnienia** (brak informacji).
+Ocena wstępna: **wymaga wyjaśnienia**. Opis z lipca 2026 r. pokazuje przemyślany podział komponentów, ale jest niespójny w sprawie hostingu i dostępności i pochodzi wyłącznie od spółki.
 
 ## Stan wiedzy
 
-Dokumenty spółki nie opisują architektury. Strona „Trust & Security” podaje tylko, że dane są szyfrowane w tranzycie i w spoczynku, dostęp jest oparty na rolach z separacją danych klientów i spraw, a lista podprzetwarzających jest dostępna na żądanie. Nie wymienia dostawcy chmury, regionu przechowywania danych, dostawców modeli AI ani okresów retencji.[^a1]
+Do 14.12.2026 r. jedynym opisem była strona „Trust & Security”: szyfrowanie w tranzycie i w spoczynku, dostęp oparty na rolach, lista podprzetwarzających na żądanie, bez nazw dostawców chmury i modeli.[^a1] Biznesplan wspomina „architekturę multi-provider i własne indeksy blockchain”.[^a2]
 
-Biznesplan w tabeli ryzyk podaje, że lock-in ograniczają „architektura multi-provider i własne indeksy blockchain”.[^a2] Własne indeksy oznaczają węzły lub indeksatory łańcuchów, czyli istotny koszt infrastruktury i kompetencję inżynierską. Nie opisano ich nigdzie indziej.
+Dokumentacja techniczna z 3.07.2026 r. i diagram architektury podają szczegóły.[^a3] Ocena wiarygodności tych dokumentów jest w rozdziale o dokumentach z poprzedniej rundy.
 
-## Hipotezy robocze do potwierdzenia
+| Warstwa | Według dokumentacji i diagramu |
+|-------------|---------------------------------------------|
+| aplikacje | React/TypeScript: FrontOffice (zgłaszający), BIMS (śledczy, compliance, prokuratorzy), aplikacja administracyjna z zarządzaniem najemcami; CloudFront i S3 |
+| usługi | Go: główne API (dwie instancje), czat, monitorowanie BTC, LTC i Tron, metadane i kursy; Rust: ocena ryzyka (AURA), monitorowanie sieci EVM, moduły CoTrace; Go i C++: klient Telegrama |
+| dane | PostgreSQL (główna baza i osobna baza dla każdej sieci), MongoDB, Redis, ClickHouse (analityka, kursy), S3; kolejka RabbitMQ |
+| węzły | własne węzły ETH, Base, BSC, Arbitrum, Avalanche, BTC, LTC i Tron na serwerach dedykowanych Hetzner, po jednym na sieć; Avalanche linią przerywaną |
+| AI | serwer GPU 96 GB (Intake Agent: Gemma 4 31B w BF16 i Qwen3.6 35B przez Ollama); serwer GPU 24 GB (CoTrace: model prawdopodobieństwa i dostrojony gemma-3-1b-it) |
+| usługi pomocnicze | ClamAV dla przesyłanych plików, DocuSeal (podpis), AWS SES (poczta), Google SSO i Kalendarz, Slack |
+| integracje danych | Merkle Science, Elliptic, Nominis, Arkham, Global Ledger, Etherscan, TronGrid, Infura, CoinAPI, CoinMarketCap |
+| hosting | dokumentacja: „deployed on AWS”; diagram: AWS i Hetzner; lokalizacja serwerów GPU nieoznaczona |
+| kopie | kopie w AWS; zaszyfrowane po stronie klienta kopie w Wasabi |
+| środowiska | Dev, QA, Prod rozdzielone; domeny administracyjne administration.recoveris.io oraz dev- i qa-administration.recoveris.net |
 
-| Element | Hipoteza | Dlaczego ważne |
-|------------------|----------------------------------|---------------------------------------------|
-| Hosting | chmura publiczna, region nieznany | banki szwajcarskie i organy ścigania w UE wymagają znajomości lokalizacji danych; chmura dostawcy z USA podlega prawu USA dotyczącemu dostępu do danych |
-| Wielodostępność | Intake Portal w wersjach white-label działa na wspólnej bazie z separacją logiczną | wyciek między partnerami oznaczałby ujawnienie danych ofiar i kancelarii |
-| Integracje z dostawcami analityki | klucze API na licencjach Recoveris, wyniki zapisywane w bazie BIMS | zgodność z licencjami (rozdział o danych zewnętrznych), koszt zmienny |
-| Modele językowe | zewnętrzne API (dostawca nieznany) | dane ze spraw trafiałyby do podprzetwarzającego, często poza UE i Szwajcarią |
-| Własne indeksy | ograniczone do BTC i ETH | CoTrace w alfie obsługuje tylko te dwa łańcuchy |
-| Wdrożenia dla organów ścigania | wyłącznie SaaS | organy ścigania często wymagają instalacji lokalnej lub chmury suwerennej; brak takiej opcji ogranicza segment LE |
+## Hipotezy z wersji wstępnej a dokumenty
+
+| Hipoteza | Stan po dokumentach z 07.2026 |
+|---------------------------------------------|---------------------------------------------|
+| chmura publiczna, region nieznany | AWS i Hetzner; regiony i lokalizacja serwerów GPU nieznane |
+| Intake Portal white-label na wspólnej bazie z separacją logiczną | aplikacja administracyjna z zarządzaniem najemcami potwierdza model wielodostępny; sposób separacji nieopisany |
+| klucze API na licencjach Recoveris, wyniki w bazie BIMS | AURA wywołuje API trzech dostawców z backendu; czyje to licencje, nie wiadomo |
+| modele językowe przez zewnętrzne API | nie: modele lokalne na własnych serwerach GPU; dane zgłaszających nie trafiają do dostawców modeli |
+| własne indeksy ograniczone do BTC i ETH | osiem sieci; brak Solany, TON, XRP i Polygonu |
+| wdrożenia dla organów ścigania wyłącznie jako SaaS | lokalne modele mają umożliwić instalacje u klientów (raport Aperture); instalacji u klientów nie wykazano |
+
+## Uwagi do opisanej architektury
+
+**Mocne strony.** Obciążenia obliczeniowe (węzły, indeksacja, modele) są oddzielone od aplikacji biznesowej. Dane zgłaszających nie wychodzą do zewnętrznych dostawców modeli. Przesyłane pliki przechodzą przez skaner antywirusowy. Własne węzły zmniejszają koszt zapytań i zależność od dostawców API.
+
+**Niespójności.** Dokumentacja podaje, że wszystkie komponenty działają na AWS i są wysoko dostępne w wielu centrach danych. Diagram pokazuje węzły na serwerach Hetzner, jeden węzeł na sieć, jeden serwer GPU dla Intake Agent i jeden dla CoTrace. Awaria jednego serwera wyłącza całą funkcję. Raport SOC 2 obejmuje kryterium Availability, więc jego opis systemu powinien rozstrzygnąć, które elementy są w zakresie.
+
+**Pojedyncze osoby.** Alerty trafiają do „infrastructure engineer” w liczbie pojedynczej. Przy jednym inżynierze infrastruktury utrzymanie ośmiu węzłów, dwóch serwerów GPU i dwóch dostawców hostingu jest zależne od jednej osoby.
+
+**Przepływ danych ofiar.** Wiadomości i zrzuty ekranu zgłaszających trafiają do Intake Agent na serwer GPU. Jeżeli ten serwer jest poza AWS, dane ofiar są przetwarzane u dostawcy, którego nie wymieniono w dokumentacji. Kopie w Wasabi to kolejny podprzetwarzający.
+
+**Klient Telegrama.** Usługa w Go i C++ łączy się z API Telegrama i wysyła dane do „CDA Channel”. Użycie C++ wskazuje na bibliotekę TDLib, czyli klienta działającego na koncie użytkownika, a nie bota. Cel, konto i podstawa prawna są nieopisane.
+
+**Koszt.** Raport Aperture podaje ok. 5 tys. USD miesięcznie za infrastrukturę GPU.[^a4] Kosztów AWS, Hetzner, Wasabi i API nie podano.
 
 ## Lista kontrolna przeglądu
 
 | Obszar | Pytanie | Oczekiwany dowód |
 |-----------------|---------------------------------------------|---------------------------------------------|
-| Diagram | jak wyglądają komponenty, przepływy danych i granice zaufania | diagram architektury i przepływu danych, aktualny |
+| Diagram | przepływy danych osobowych i granice zaufania; stan na 12.2026 | aktualny diagram przepływu danych (diagram z 07.2026 pokazuje komponenty, nie przepływy) |
 | Środowiska | czy są rozdzielone środowiska deweloperskie, testowe i produkcyjne | konfiguracja kont chmurowych, polityka dostępu |
 | Infrastruktura jako kod | czy infrastruktura jest opisana kodem i wersjonowana | repozytorium IaC |
 | Dane | gdzie leżą dane spraw, dowody, dokumenty ofiar; jak są szyfrowane; kto zarządza kluczami | rejestr danych, konfiguracja KMS |
@@ -42,3 +69,5 @@ Plan na 2030 r. to około 2 300 dochodzeń i 2 500 raportów SoF rocznie, czyli 
 
 [^a1]: Zob. [@recoveris_trust].
 [^a2]: Zob. [@bp2026, rozdz. 2.4].
+[^a3]: Zob. [@hltd2026; @arch2026].
+[^a4]: Zob. [@aperture2026, rozdz. 6].

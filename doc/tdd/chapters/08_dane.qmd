@@ -5,15 +5,18 @@ Ocena wstępna: **istotne ryzyko** do czasu przedstawienia umów.
 ## Dostawcy i zależności
 
 | Dostawca | Rola wg dokumentów spółki | Źródło |
-|--------------|---------------------------------------------|----------------|
+|----------------|---------------------------------------------|------------------|
 | Chainalysis | jeden z dostawców analityki; wymagany przez Cybera w zamówieniu SOW2 | strona WWW, BP 2.4[^d1] |
-| Elliptic, Merkle Science, Crystal | dostawcy analityki | strona WWW |
-| TRM Labs | prawdopodobnie jeden z „ponad siedmiu” narzędzi w Trackerze | do potwierdzenia |
-| Global Ledger | partner Intake Portal (white-label); sam jest dostawcą analityki | BP 2.5 |
+| Elliptic, Merkle Science | dostawcy analityki; według diagramu z 07.2026 integracje API usługi oceny ryzyka (AURA) | strona WWW, diagram[^d9] |
+| Nominis | według diagramu trzecia integracja API usługi oceny ryzyka (AURA) | diagram |
+| Crystal | dostawca analityki | strona WWW; brak na diagramie |
+| Arkham, Etherscan, TronGrid, Infura, CoinAPI, CoinMarketCap | integracje API (atrybucje, dane łańcuchów, kursy) | diagram |
+| TRM Labs | narzędzie do budowy grafów, obok którego działa Tracker; brak integracji API | diagram |
+| Global Ledger | partner Intake Portal (white-label); dostawca analityki; integracja API i narzędzie do budowy grafów | BP 2.5, diagram |
 | VerifyVASP | dostęp do sieci ponad 190 VASP; inwestor (8%) | BP 2.1, 4.4 |
-| dostawcy modeli AI | nieznani | brak |
+| dostawcy modeli AI | brak zewnętrznych; modele otwarte hostowane przez spółkę (Gemma 4, Qwen3.6, gemma-3-1b-it) | dokumentacja z 07.2026 |
 
-AURA w MVP integruje trzech dostawców. Tracker korzysta z ponad siedmiu narzędzi. Biznesplan ocenia zależność od dostawców danych jako ryzyko „niskie do średniego”, a koncentrację na Chainalysis w kontrakcie z Cybera wskazuje osobno.[^d2]
+AURA w MVP integruje trzech dostawców; według diagramu są to Merkle Science, Elliptic i Nominis. Tracker korzysta z ponad siedmiu narzędzi. Biznesplan ocenia zależność od dostawców danych jako ryzyko „niskie do średniego”, a koncentrację na Chainalysis w kontrakcie z Cybera wskazuje osobno.[^d2]
 
 ## Ograniczenia w publicznych wzorcach umów
 
@@ -32,7 +35,7 @@ Wzorce publiczne mogą różnić się od umów zawartych przez Recoveris. Wniosk
 |--------------------------------------------|---------------------------------------------|---------------------------------------------|
 | AURA: agregacja, normalizacja i uzgadnianie wyników kilku dostawców | łączenie danych dostawcy z innymi zbiorami; produkt o funkcjach zbliżonych do produktów dostawcy | rdzeń AURA może naruszać licencje; sprzedaż AURA jako produktu wymaga zgody każdego dostawcy |
 | CoTrace: trenowanie na danych ze spraw | dane ze spraw zawierają wyniki narzędzi dostawców; zakaz trenowania modeli | model może być obciążony prawami dostawców |
-| Tracker: równoległe porównanie atrybucji z siedmiu narzędzi | automatyczny dostęp do interfejsów, łączenie wyników | ryzyko wypowiedzenia dostępu |
+| Tracker: równoległe porównanie atrybucji z siedmiu narzędzi; zapis metadanych śledzenia z interfejsu Chainalysis, TRM lub innego narzędzia, „aby odtworzyć ścieżkę w innych narzędziach” | automatyczny dostęp do interfejsów, wynoszenie danych z narzędzia do bazy Recoveris, łączenie wyników | ryzyko wypowiedzenia dostępu; to Tracker, a nie AURA, styka się z danymi Chainalysis i TRM |
 | raporty SoF dla banków i raporty dowodowe | przekazywanie danych dostawcy osobom trzecim | potrzebne licencje pozwalające na przekazywanie wyników klientom |
 | pozycjonowanie „vendor-neutral orchestrator” | dostawcy rozwijają własne agenty AI (rozdział o konkurencji) | rosnące prawdopodobieństwo, że dostawca uzna Recoveris za konkurenta |
 
@@ -62,3 +65,4 @@ Dostęp do sieci ponad 190 VASP jest jednym z argumentów przewagi.[^d8] Sieć s
 [^d6]: Zob. [@arkham_tos].
 [^d7]: Przeliczenie w `analysis/model_check_wynik.md`, część B.
 [^d8]: Zob. [@bp2026, rozdz. 2.1 i 4.4].
+[^d9]: Zob. [@arch2026; @hltd2026, rozdz. 1].

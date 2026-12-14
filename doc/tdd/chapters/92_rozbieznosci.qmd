@@ -1,7 +1,7 @@
 # Rejestr rozbieżności między źródłami
 
 | Nr | Przedmiot | Źródło A | Źródło B | Znaczenie |
-|------------|-------------------|-------------------------------------------|---------------------------------------------|-------------------------|
+|------------|-------------------|---------------------------------------------|---------------------------------------------|------------------------------|
 | X01 | wielkość zespołu | deck 06.2026: 24 osoby | BP 11.2026: 18 osób po reorganizacji | redukcja o 25%; zakres nieopisany |
 | X02 | podział ról | BP 5.2: 6 inżynieria, 6 śledczy, 6 zarząd i operacje | BP 1.5: 7 inżynieria, 4 śledczy, 2 sprzedaż, 5 zarząd | niespójność wewnątrz BP |
 | X03 | nazwa rundy 2025 | deck: Seed, 1,3 mln USD | BP: Pre-seed, 1,025 mln CHF | nazewnictwo; kwota spójna |
@@ -27,3 +27,13 @@
 | X23 | weryfikacja źródeł rynkowych | BP 7: każde twierdzenie w min. 3 niezależnych źródłach | lista źródeł: przedruki jednego raportu | staranność |
 | X24 | dostawcy danych | BP: AURA z trzema dostawcami, Tracker z ponad siedmioma narzędziami | strona WWW: Elliptic, Merkle Science, Crystal, Chainalysis | które integracje są aktywne |
 | X25 | „vendor-neutral” | strona WWW, deck | inwestor 8% (VerifyVASP) ma inwestora strategicznego Chainalysis | percepcja neutralności |
+| X26 | hosting | dokumentacja 07.2026: „System components are deployed on AWS” | diagram: węzły na serwerach Hetzner; raport Aperture: AWS i serwery zewnętrzne | lista podprzetwarzających, zakres SOC 2 |
+| X27 | dostępność | dokumentacja: wysoka dostępność w wielu centrach danych | diagram: jeden węzeł na sieć, jeden serwer GPU na funkcję | pojedyncze punkty awarii |
+| X28 | dane w środowiskach | dokumentacja: dane produkcyjne nigdy w środowiskach niższych | raport Aperture: model uczony na ok. 50 tys. ścieżek ze spraw | gdzie odbywa się trenowanie |
+| X29 | CTO | raport Aperture 07.2026: rozmowy z CTO | BP 11.2026: brak CTO; za technologię odpowiada R. Bieda | odejście kluczowej osoby albo nieujawniona rola |
+| X30 | dokładność modelu | deck 06.2026: cel etapu 2 84–95% (3Q2026), etapu 3 powyżej 95% (2027) | raport Aperture 07.2026: BTC ok. 98%, ETH ok. 86%, model poza produkcją | metryka nieporównywalna lub nieokreślona |
+| X31 | ryzyka z badania z 07.2026 | BP: cztery ryzyka (przychody, dostawcy, sprzedaż, zatrudnienie) | raport Aperture: pięć niskich ryzyk technicznych, żadne z czterech | źródło przytoczeń w BP |
+| X32 | niezależność badania | BP: „niezależne badanie technologiczne” | raport przygotowany dla Aperture Capital, inwestora rundy 2026 | waga oceny HIGH |
+| X33 | SOC 2 | BP i raport Aperture: „certyfikacja” | list Sensiba: raport poświadczający (attestation) za trzy miesiące | terminologia; zakres |
+| X34 | status SOC 2 | dokumentacja 03.07.2026: „in the process of obtaining” | list Sensiba: opinia z 7.07.2026 | spójne w czasie; dokumentacji nie zaktualizowano |
+| X35 | liczba dochodzeń | BP: plan 55 dochodzeń w 2026 r., 120 faktur od założenia | raport Aperture: zespół nie podał liczby dochodzeń w 2026 r. | raportowanie operacyjne |

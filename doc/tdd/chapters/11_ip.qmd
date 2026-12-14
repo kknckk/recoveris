@@ -17,11 +17,11 @@ Przegląd historii repozytoriów (rozdział o inżynierii) wskaże wszystkich au
 
 ## Kod open source
 
-Do sprawdzenia skanem licencji: obecność komponentów na licencjach wymagających udostępnienia kodu (GPL, AGPL) w BIMS, rozszerzeniu Tracker i w ewentualnych wersjach instalowanych u klientów. AGPL w usłudze sieciowej może wymagać udostępnienia kodu użytkownikom.
+Do sprawdzenia skanem licencji: obecność komponentów na licencjach wymagających udostępnienia kodu (GPL, AGPL) w BIMS, rozszerzeniu Tracker i w ewentualnych wersjach instalowanych u klientów. AGPL w usłudze sieciowej może wymagać udostępnienia kodu użytkownikom. Diagram z 07.2026 r. wymienia DocuSeal, dystrybuowany na licencji AGPL-3.0, oraz ClamAV (GPL). Przy niezmodyfikowanym DocuSeal uruchomionym jako osobna usługa obowiązki są ograniczone; zmiany w jego kodzie trzeba udostępnić użytkownikom.[^ip1]
 
 ## Dane i modele
 
-Prawo do modeli CoTrace zależy od praw do danych treningowych (rozdział o AI i o danych zewnętrznych). Do ustalenia: rejestr zbiorów danych użytych do trenowania i dostrajania, źródło każdego zbioru i podstawa prawna.
+Prawo do modeli CoTrace zależy od praw do danych treningowych (rozdział o AI i o danych zewnętrznych). Modele bazowe: Gemma 4 i Qwen3.6 na licencji Apache 2.0; gemma-3-1b-it na Gemma Terms of Use, które wymagają przekazania warunków przy dystrybucji modelu pochodnego, np. w instalacji u klienta. Do ustalenia: rejestr zbiorów danych użytych do trenowania i dostrajania, źródło każdego zbioru i podstawa prawna.
 
 ## Znaki towarowe i domeny
 
@@ -44,3 +44,4 @@ Spółka nie deklaruje zgłoszeń patentowych. W tej branży przewaga rzadko wyn
 - umowa z Gora & Partners Ltd;
 - oświadczenie założycieli o braku praw osób trzecich (w tym Token Recovery, Coinfirm, Lukka, Bitcoin Association) do kodu i danych wniesionych do spółki;
 - wykaz zgłoszeń znaków towarowych i rejestracji domen.
+[^ip1]: Zob. [@arch2026].
